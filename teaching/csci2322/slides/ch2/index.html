@@ -320,9 +320,11 @@ Zechun (Jacob) Cao
 <li>Inverse Functions</li>
 <li>Floor and Ceiling</li>
 </ul></li>
+<li>Sequences and Summations (2.4)</li>
+<li>Matrices (2.6)</li>
 </ul>
 </div></div>
-<p>Sequences, summations, and matrices come later in the term.</p>
+<p>This chapter does not cover Section 2.5.</p>
 </section>
 <section id="how-to-read-this-deck" class="slide level2">
 <h2>How to Read This Deck</h2>
@@ -3040,6 +3042,669 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
 <tr class="even">
 <td style="text-align: left;">Is that <span class="math inline">\(f\)</span> onto <span class="math inline">\(\mathbb{Z}\)</span>?</td>
 <td style="text-align: left;"><span class="fragment ans">no, <span class="math inline">\(3\)</span> has no preimage</span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-2.4" class="slide level2 center section-divider">
+<h2>Section 2.4</h2>
+<p>Sequences and Summations</p>
+</section>
+<section id="todays-plan-3" class="slide level2">
+<h2>Today’s Plan</h2>
+<ul>
+<li>Sequences and the notation <span class="math inline">\(a_n\)</span>
+<ul>
+<li>Geometric and arithmetic progressions</li>
+<li>Strings</li>
+</ul></li>
+<li>Recurrence relations
+<ul>
+<li>The Fibonacci sequence</li>
+<li>Solving by iteration</li>
+</ul></li>
+<li>Summations and their closed forms</li>
+</ul>
+</section>
+<section id="warm-up-the-next-number" class="slide level2" data-poll="ch2-next-number">
+<h2>Warm-Up: The Next Number</h2>
+<p>A list begins <span class="math inline">\(2, 6, 18, 54\)</span>.</p>
+<p><span class="vote-prompt">Vote — what is the next number?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> <span class="math inline">\(90\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> <span class="math inline">\(162\)</span></p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>B.</strong> Every number is three times the one before it, and <span class="math inline">\(54 \cdot 3 = 162\)</span>.</p>
+</div>
+<div class="fragment">
+<p><span class="math inline">\(90\)</span> comes from adding the last gap of <span class="math inline">\(36\)</span> again. The gaps are <span class="math inline">\(4\)</span>, <span class="math inline">\(12\)</span> and <span class="math inline">\(36\)</span>, so they do not stay the same.</p>
+</div>
+</section>
+<section id="sequences" class="slide level2">
+<h2>Sequences</h2>
+<p><strong><em>Definition:</em></strong> A <strong>sequence</strong> is a function from a subset of the integers, usually <span class="math inline">\(\{0, 1, 2, \ldots\}\)</span> or <span class="math inline">\(\{1, 2, 3, \ldots\}\)</span>, to a set <span class="math inline">\(S\)</span>. The image of <span class="math inline">\(n\)</span> is written <span class="math inline">\(a_n\)</span> and called a <strong>term</strong>; <span class="math inline">\(\{a_n\}\)</span> names the whole sequence.</p>
+<div class="fragment">
+<p>This is the Section 2.3 definition of a function, with the domain fixed to the integers, so <span class="math inline">\(a_n\)</span> is another way of writing <span class="math inline">\(f(n)\)</span>.</p>
+</div>
+</section>
+<section id="sequences-1" class="slide level2">
+<h2>Sequences</h2>
+<p><strong><em>Example:</em></strong> The sequence <span class="math inline">\(\{a_n\}\)</span> with <span class="math inline">\(a_n = 1/n\)</span> for <span class="math inline">\(n \geq 1\)</span> lists as</p>
+<p><span class="math display">\[1, \quad \frac{1}{2}, \quad \frac{1}{3}, \quad \frac{1}{4}, \quad \ldots\]</span></p>
+<div class="fragment">
+<p>Position matters and a value may repeat. The sequence <span class="math inline">\(1, 0, 1, 0\)</span> has four terms, while the set <span class="math inline">\(\{1, 0, 1, 0\}\)</span> has two elements.</p>
+</div>
+</section>
+<section id="geometric-progression-must-know" class="slide level2 long-title">
+<h2>Geometric Progression <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> A <strong>geometric progression</strong> has the form</p>
+<p><span class="math display">\[a, \quad ar, \quad ar^2, \quad \ldots, \quad ar^n, \quad \ldots\]</span></p>
+<p>where the initial term <span class="math inline">\(a\)</span> and the common ratio <span class="math inline">\(r\)</span> are real numbers.</p>
+<div class="fragment">
+<p><strong><em>Examples:</em></strong></p>
+<ul>
+<li><span class="math inline">\(a = 1\)</span> and <span class="math inline">\(r = -1\)</span> give <span class="math inline">\(\;1, -1, 1, -1, 1, \ldots\)</span></li>
+<li><span class="math inline">\(a = 2\)</span> and <span class="math inline">\(r = 5\)</span> give <span class="math inline">\(\;2, 10, 50, 250, 1250, \ldots\)</span></li>
+<li><span class="math inline">\(a = 6\)</span> and <span class="math inline">\(r = \frac{1}{3}\)</span> give <span class="math inline">\(\;6, 2, \frac{2}{3}, \frac{2}{9}, \frac{2}{27}, \ldots\)</span></li>
+</ul>
+</div>
+</section>
+<section id="arithmetic-progression-must-know" class="slide level2 long-title">
+<h2>Arithmetic Progression <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> An <strong>arithmetic progression</strong> has the form</p>
+<p><span class="math display">\[a, \quad a + d, \quad a + 2d, \quad \ldots, \quad a + nd, \quad \ldots\]</span></p>
+<p>where the initial term <span class="math inline">\(a\)</span> and the common difference <span class="math inline">\(d\)</span> are real numbers.</p>
+<div class="fragment">
+<p><strong><em>Examples:</em></strong></p>
+<ul>
+<li><span class="math inline">\(a = -1\)</span> and <span class="math inline">\(d = 4\)</span> give <span class="math inline">\(\;-1, 3, 7, 11, 15, \ldots\)</span></li>
+<li><span class="math inline">\(a = 7\)</span> and <span class="math inline">\(d = -3\)</span> give <span class="math inline">\(\;7, 4, 1, -2, -5, \ldots\)</span></li>
+<li><span class="math inline">\(a = 1\)</span> and <span class="math inline">\(d = 2\)</span> give <span class="math inline">\(\;1, 3, 5, 7, 9, \ldots\)</span></li>
+</ul>
+</div>
+</section>
+<section id="comparing-the-progressions" class="slide level2">
+<h2>Comparing the Progressions</h2>
+<p>Both rows start at <span class="math inline">\(1\)</span>. The top row adds <span class="math inline">\(4\)</span> at each step and the bottom row doubles. Each click adds one term to both.</p>
+<svg class="diagram fig-xl" viewbox="0 0 980 270" role="img" aria-labelledby="grow-t">
+  <title id="grow-t">An arithmetic row and a geometric row from the same first term, filling in term by term</title>
+  <text x="14" y="88" class="lbl-gray" font-size="24">add 4</text>
+  <text x="14" y="208" class="lbl-gray" font-size="24">double</text>
+  <rect x="150" y="48" width="96" height="56" rx="5" class="cell"></rect>
+  <text x="198" y="86" text-anchor="middle" font-size="30">1</text>
+  <rect x="150" y="168" width="96" height="56" rx="5" class="cell"></rect>
+  <text x="198" y="206" text-anchor="middle" font-size="30">1</text>
+  <g class="fragment" data-fragment-index="0">
+    <rect x="296" y="48" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="344" y="86" text-anchor="middle" font-size="30" class="drop">5</text>
+    <rect x="296" y="168" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="344" y="206" text-anchor="middle" font-size="30" class="drop">2</text>
+  </g>
+  <g class="fragment" data-fragment-index="1">
+    <rect x="442" y="48" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="490" y="86" text-anchor="middle" font-size="30" class="drop">9</text>
+    <rect x="442" y="168" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="490" y="206" text-anchor="middle" font-size="30" class="drop">4</text>
+  </g>
+  <g class="fragment" data-fragment-index="2">
+    <rect x="588" y="48" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="636" y="86" text-anchor="middle" font-size="30" class="drop">13</text>
+    <rect x="588" y="168" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="636" y="206" text-anchor="middle" font-size="30" class="drop">8</text>
+  </g>
+  <g class="fragment" data-fragment-index="3">
+    <rect x="734" y="48" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="782" y="86" text-anchor="middle" font-size="30" class="drop">17</text>
+    <rect x="734" y="168" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="782" y="206" text-anchor="middle" font-size="30" class="drop">16</text>
+  </g>
+  <g class="fragment" data-fragment-index="4">
+    <rect x="880" y="48" width="96" height="56" rx="5" class="cell drop"></rect>
+    <text x="928" y="86" text-anchor="middle" font-size="30" class="drop">21</text>
+    <rect x="880" y="168" width="96" height="56" rx="5" class="cell-on drop"></rect>
+    <text x="928" y="206" text-anchor="middle" font-size="30" class="lbl-red drop">32</text>
+  </g>
+</svg>
+<p>The doubling row is not ahead until the sixth term, where <span class="math inline">\(32\)</span> passes <span class="math inline">\(21\)</span>.</p>
+</section>
+<section id="strings" class="slide level2">
+<h2>Strings</h2>
+<p><strong><em>Definition:</em></strong> A <strong>string</strong> is a finite sequence of characters from a finite set. Its <strong>length</strong> is the number of characters in it, and the <strong>empty string</strong> <span class="math inline">\(\lambda\)</span> has length <span class="math inline">\(0\)</span>.</p>
+<div class="fragment">
+<p>The string <span class="math inline">\(abcde\)</span> has length <span class="math inline">\(5\)</span>. A bit string is a string over <span class="math inline">\(\{0, 1\}\)</span>, which is how Section 2.1 counted the subsets of a set.</p>
+</div>
+</section>
+<section id="recurrence-relations" class="slide level2">
+<h2>Recurrence Relations</h2>
+<p><strong><em>Definition:</em></strong> A <strong>recurrence relation</strong> for <span class="math inline">\(\{a_n\}\)</span> is an equation that gives <span class="math inline">\(a_n\)</span> in terms of earlier terms <span class="math inline">\(a_0, a_1, \ldots, a_{n-1}\)</span> for every integer <span class="math inline">\(n \geq n_0\)</span>. A sequence whose terms satisfy that equation is a <strong>solution</strong> of the relation.</p>
+<div class="fragment">
+<p>The <strong>initial conditions</strong> supply the terms that come before the relation takes effect. A relation with no initial conditions has many solutions.</p>
+</div>
+</section>
+<section id="finding-terms-must-know" class="slide level2">
+<h2>Finding Terms <span class="ex">Must Know</span></h2>
+<p><strong><em>Example:</em></strong> Let <span class="math inline">\(a_n = a_{n-1} + 3\)</span> for <span class="math inline">\(n = 1, 2, 3, \ldots\)</span> with <span class="math inline">\(a_0 = 2\)</span>. Find <span class="math inline">\(a_1\)</span>, <span class="math inline">\(a_2\)</span> and <span class="math inline">\(a_3\)</span>.</p>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> Each term comes from the one before it.</p>
+<p><span class="math display">\[a_1 = a_0 + 3 = 5 \qquad a_2 = a_1 + 3 = 8 \qquad a_3 = a_2 + 3 = 11\]</span></p>
+</div>
+</section>
+<section id="finding-terms-must-know-1" class="slide level2">
+<h2>Finding Terms <span class="ex">Must Know</span></h2>
+<p><strong><em>Example:</em></strong> Let <span class="math inline">\(a_n = a_{n-1} - a_{n-2}\)</span> for <span class="math inline">\(n = 2, 3, 4, \ldots\)</span> with <span class="math inline">\(a_0 = 3\)</span> and <span class="math inline">\(a_1 = 5\)</span>. Find <span class="math inline">\(a_2\)</span> and <span class="math inline">\(a_3\)</span>.</p>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> This relation reaches back two terms, so it needs two initial conditions.</p>
+<p><span class="math display">\[a_2 = a_1 - a_0 = 5 - 3 = 2 \qquad a_3 = a_2 - a_1 = 2 - 5 = -3\]</span></p>
+</div>
+</section>
+<section id="fibonacci-sequence" class="slide level2">
+<h2>Fibonacci Sequence</h2>
+<p><strong><em>Definition:</em></strong> The <strong>Fibonacci sequence</strong> <span class="math inline">\(f_0, f_1, f_2, \ldots\)</span> has initial conditions <span class="math inline">\(f_0 = 0\)</span> and <span class="math inline">\(f_1 = 1\)</span>, and the recurrence relation</p>
+<p><span class="math display">\[f_n = f_{n-1} + f_{n-2} \qquad \text{for } n \geq 2 .\]</span></p>
+<div class="fragment">
+<p><strong><em>Example:</em></strong> <span class="math inline">\(f_2 = 1 + 0 = 1\)</span>, then <span class="math inline">\(f_3 = 2\)</span>, <span class="math inline">\(f_4 = 3\)</span>, <span class="math inline">\(f_5 = 5\)</span> and <span class="math inline">\(f_6 = 8\)</span>.</p>
+</div>
+</section>
+<section id="solving-a-recurrence" class="slide level2">
+<h2>Solving a Recurrence</h2>
+<p>A formula for <span class="math inline">\(a_n\)</span> that uses only <span class="math inline">\(n\)</span> is called a <strong>closed formula</strong>, and finding one is called solving the recurrence relation.</p>
+<div class="fragment">
+<p>One way to find it is iteration: apply the relation repeatedly until the pattern is clear, then read off the formula. Chapter 5 proves such a formula correct by induction, and Chapter 8 gives methods that do not rely on spotting the pattern.</p>
+</div>
+</section>
+<section id="working-upward" class="slide level2">
+<h2>Working Upward</h2>
+<p><strong><em>Problem:</em></strong> Let <span class="math inline">\(a_n = a_{n-1} + 3\)</span> for <span class="math inline">\(n = 2, 3, 4, \ldots\)</span> with <span class="math inline">\(a_1 = 2\)</span>. Substitute forward from the initial condition.</p>
+<div class="fragment">
+<p><span class="math display">\[a_2 = 2 + 3\]</span> <span class="math display">\[a_3 = a_2 + 3 = (2 + 3) + 3 = 2 + 3 \cdot 2\]</span> <span class="math display">\[a_4 = a_3 + 3 = (2 + 3 \cdot 2) + 3 = 2 + 3 \cdot 3\]</span></p>
+</div>
+<div class="fragment">
+<p>After <span class="math inline">\(n - 1\)</span> additions, <span class="math inline">\(\;a_n = 2 + 3(n - 1)\)</span>.</p>
+</div>
+</section>
+<section id="working-downward" class="slide level2">
+<h2>Working Downward</h2>
+<p>Substituting backward from <span class="math inline">\(a_n\)</span> reaches the same formula.</p>
+<p><span class="math display">\[a_n = a_{n-1} + 3 = (a_{n-2} + 3) + 3 = a_{n-2} + 3 \cdot 2\]</span></p>
+<div class="fragment">
+<p><span class="math display">\[= a_{n-3} + 3 \cdot 3 = \cdots = a_2 + 3(n - 2)\]</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[= (a_1 + 3) + 3(n - 2) = 2 + 3(n - 1)\]</span></p>
+</div>
+</section>
+<section id="compound-interest" class="slide level2">
+<h2>Compound Interest</h2>
+<p><strong><em>Example:</em></strong> Someone deposits <span class="math inline">\(\$10{,}000\)</span> in an account that pays <span class="math inline">\(11\%\)</span> a year, compounded annually. How much is in the account after <span class="math inline">\(n\)</span> years?</p>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> Write <span class="math inline">\(P_n\)</span> for the amount after <span class="math inline">\(n\)</span> years. The interest for one year is <span class="math inline">\(0.11 P_{n-1}\)</span>, so</p>
+<p><span class="math display">\[P_n = P_{n-1} + 0.11 P_{n-1} = (1.11) P_{n-1}, \qquad P_0 = 10{,}000 .\]</span></p>
+</div>
+</section>
+<section id="compound-interest-1" class="slide level2">
+<h2>Compound Interest</h2>
+<p>Iterating <span class="math inline">\(P_n = (1.11) P_{n-1}\)</span> from <span class="math inline">\(P_0\)</span> gives a geometric progression.</p>
+<p><span class="math display">\[P_1 = (1.11) P_0 \qquad P_2 = (1.11)^2 P_0 \qquad P_3 = (1.11)^3 P_0\]</span></p>
+<div class="fragment">
+<p><span class="math display">\[P_n = (1.11)^n \cdot 10{,}000\]</span></p>
+</div>
+<div class="fragment">
+<p>After 30 years, <span class="math inline">\(P_{30} = (1.11)^{30} \cdot 10{,}000 = \$228{,}922.97\)</span>.</p>
+</div>
+</section>
+<section id="reading-a-recurrence" class="slide level2" data-poll="ch2-read-recurrence" data-poll-answer="B">
+<h2>Reading a Recurrence</h2>
+<p>Let <span class="math inline">\(a_n = 2a_{n-1} - 1\)</span> for <span class="math inline">\(n \geq 1\)</span>, with <span class="math inline">\(a_0 = 3\)</span>.</p>
+<p><span class="vote-prompt">Vote — what is <span class="math inline">\(a_3\)</span>?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> <span class="math inline">\(10\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> <span class="math inline">\(17\)</span></p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>B.</strong> <span class="math inline">\(a_1 = 5\)</span>, <span class="math inline">\(a_2 = 9\)</span>, <span class="math inline">\(a_3 = 17\)</span>.</p>
+</div>
+<div class="fragment">
+<p><span class="math inline">\(10\)</span> is what <span class="math inline">\(2(a_{n-1} - 1)\)</span> gives. Doubling happens first, and the <span class="math inline">\(1\)</span> comes off afterwards.</p>
+</div>
+</section>
+<section id="summations-must-know" class="slide level2">
+<h2>Summations <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> For the terms <span class="math inline">\(a_m, a_{m+1}, \ldots, a_n\)</span> of a sequence,</p>
+<p><span class="math display">\[\sum_{j=m}^{n} a_j = a_m + a_{m+1} + \cdots + a_n .\]</span></p>
+<div class="fragment">
+<p><span class="math inline">\(j\)</span> is the <strong>index of summation</strong>, <span class="math inline">\(m\)</span> is the <strong>lower limit</strong> and <span class="math inline">\(n\)</span> is the <strong>upper limit</strong>. The index takes every integer value from <span class="math inline">\(m\)</span> to <span class="math inline">\(n\)</span>. Renaming it <span class="math inline">\(i\)</span> or <span class="math inline">\(k\)</span> gives the same sum.</p>
+</div>
+</section>
+<section id="summations" class="slide level2">
+<h2>Summations</h2>
+<p><strong><em>Example:</em></strong> A geometric series is the sum of a geometric progression.</p>
+<p><span class="math display">\[\sum_{j=0}^{n} r^j = r^0 + r^1 + r^2 + \cdots + r^n\]</span></p>
+<div class="fragment">
+<p>At <span class="math inline">\(r = 2\)</span> and <span class="math inline">\(n = 8\)</span> this is <span class="math inline">\(1 + 2 + 4 + \cdots + 256 = 511\)</span>.</p>
+</div>
+</section>
+<section id="summing-over-a-set" class="slide level2">
+<h2>Summing Over a Set</h2>
+<p>The index may instead run over the elements of a set <span class="math inline">\(S\)</span>.</p>
+<p><span class="math display">\[\sum_{j \in S} a_j\]</span></p>
+<div class="fragment">
+<p>For <span class="math inline">\(S = \{2, 5, 7, 10\}\)</span>, this sum is <span class="math inline">\(a_2 + a_5 + a_7 + a_{10}\)</span>. The four terms are added in any order, because addition is commutative.</p>
+</div>
+</section>
+<section id="closed-forms-must-know" class="slide level2">
+<h2>Closed Forms <span class="ex">Must Know</span></h2>
+<p>Three sums have a short closed form.</p>
+<p><span class="math display">\[\sum_{k=0}^{n} ar^k = \frac{ar^{n+1} - a}{r - 1} \quad (r \neq 1)\]</span></p>
+<p><span class="math display">\[\sum_{k=1}^{n} k = \frac{n(n+1)}{2} \qquad \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}\]</span></p>
+<div class="fragment">
+<p><strong><em>Example:</em></strong> <span class="math inline">\(\displaystyle\sum_{k=1}^{100} k = \frac{100 \cdot 101}{2} = 5050\)</span>, without adding the hundred terms one at a time.</p>
+</div>
+</section>
+<section id="your-turn-must-know-2" class="slide level2">
+<h2>Your Turn <span class="ex">Must Know</span></h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5th term of <span class="math inline">\(3, 6, 12, \ldots\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(48\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4th term of <span class="math inline">\(2, 7, 12, \ldots\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(17\)</span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a_3\)</span> for <span class="math inline">\(a_n = 3a_{n-1}\)</span> with <span class="math inline">\(a_0 = 2\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(54\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sum_{j=1}^{4} (2j + 1)\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(24\)</span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum_{k=1}^{10} k\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(55\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Length of the empty string</td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(0\)</span></span></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-2.6" class="slide level2 center section-divider">
+<h2>Section 2.6</h2>
+<p>Matrices</p>
+</section>
+<section id="todays-plan-4" class="slide level2">
+<h2>Today’s Plan</h2>
+<ul>
+<li>What a matrix is, and the notation <span class="math inline">\([a_{ij}]\)</span></li>
+<li>Matrix arithmetic
+<ul>
+<li>Addition</li>
+<li>Multiplication, and why order matters</li>
+<li>The identity matrix and powers</li>
+</ul></li>
+<li>Transposes and symmetric matrices</li>
+<li>Zero-one matrices, joins and meets</li>
+<li>Where the arithmetic is used: a classifier</li>
+</ul>
+</section>
+<section id="warm-up-shops-and-prices" class="slide level2" data-poll="ch2-shops-prices">
+<h2>Warm-Up: Shops and Prices</h2>
+<p>A table records how many of each of four products three shops sold last week. A separate list gives the price of each product.</p>
+<p><span class="vote-prompt">Vote — to get one shop’s revenue, what do you pair with the price list?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> That shop’s row of quantities</p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> One product’s column of quantities</p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>A.</strong> Multiply each quantity in the shop’s row by the price of that product and add the four results.</p>
+</div>
+<div class="fragment">
+<p>Pairing a row with a column and adding the products is the operation this section defines.</p>
+</div>
+</section>
+<section id="matrices" class="slide level2">
+<h2>Matrices</h2>
+<p><strong><em>Definition:</em></strong> A <strong>matrix</strong> is a rectangular array of numbers. A matrix with <span class="math inline">\(m\)</span> rows and <span class="math inline">\(n\)</span> columns is an <span class="math inline">\(m \times n\)</span> matrix, and a matrix with as many rows as columns is <strong>square</strong>.</p>
+<div class="fragment">
+<p>Two matrices are <strong>equal</strong> when they have the same number of rows, the same number of columns, and equal entries in every position.</p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 \\ 0 &amp; 2 \\ 1 &amp; 3 \end{bmatrix} \qquad \text{a } 3 \times 2 \text{ matrix}\]</span></p>
+</div>
+</section>
+<section id="notation" class="slide level2">
+<h2>Notation</h2>
+<p>Let <span class="math inline">\(m\)</span> and <span class="math inline">\(n\)</span> be positive integers.</p>
+<p><span class="math display">\[\mathbf{A} = \begin{bmatrix} a_{11} &amp; a_{12} &amp; \cdots &amp; a_{1n} \\ a_{21} &amp; a_{22} &amp; \cdots &amp; a_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ a_{m1} &amp; a_{m2} &amp; \cdots &amp; a_{mn} \end{bmatrix}\]</span></p>
+<p>The entry in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span> is <span class="math inline">\(a_{ij}\)</span>, and <span class="math inline">\(\mathbf{A} = [a_{ij}]\)</span> is shorthand for the whole matrix.</p>
+</section>
+<section id="notation-1" class="slide level2">
+<h2>Notation</h2>
+<p>Row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{A}\)</span> is a <span class="math inline">\(1 \times n\)</span> matrix and column <span class="math inline">\(j\)</span> is an <span class="math inline">\(m \times 1\)</span> matrix.</p>
+<p><span class="math display">\[\begin{bmatrix} a_{i1} &amp; a_{i2} &amp; \cdots &amp; a_{in} \end{bmatrix}
+\qquad
+\begin{bmatrix} a_{1j} \\ a_{2j} \\ \vdots \\ a_{mj} \end{bmatrix}\]</span></p>
+<div class="fragment">
+<p>A list of numbers written as a column is an <span class="math inline">\(m \times 1\)</span> matrix, so every operation in this section applies to lists as well as to grids.</p>
+</div>
+</section>
+<section id="matrix-addition-must-know" class="slide level2 long-title">
+<h2>Matrix Addition <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> Let <span class="math inline">\(\mathbf{A} = [a_{ij}]\)</span> and <span class="math inline">\(\mathbf{B} = [b_{ij}]\)</span> be <span class="math inline">\(m \times n\)</span> matrices. Their <strong>sum</strong> <span class="math inline">\(\mathbf{A} + \mathbf{B}\)</span> is the <span class="math inline">\(m \times n\)</span> matrix with <span class="math inline">\(a_{ij} + b_{ij}\)</span> in position <span class="math inline">\((i, j)\)</span>.</p>
+<div class="fragment">
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 &amp; -1 \\ 2 &amp; 2 &amp; -3 \\ 3 &amp; 4 &amp; 0 \end{bmatrix} + \begin{bmatrix} 3 &amp; 4 &amp; -1 \\ 1 &amp; -3 &amp; 0 \\ -1 &amp; 1 &amp; 2 \end{bmatrix} = \begin{bmatrix} 4 &amp; 4 &amp; -2 \\ 3 &amp; -1 &amp; -3 \\ 2 &amp; 5 &amp; 2 \end{bmatrix}\]</span></p>
+</div>
+<div class="fragment">
+<p>Matrices of different sizes cannot be added.</p>
+</div>
+</section>
+<section id="matrix-multiplication-must-know" class="slide level2 long-title">
+<h2>Matrix Multiplication <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> Let <span class="math inline">\(\mathbf{A}\)</span> be <span class="math inline">\(m \times k\)</span> and <span class="math inline">\(\mathbf{B}\)</span> be <span class="math inline">\(k \times n\)</span>. The <strong>product</strong> <span class="math inline">\(\mathbf{AB}\)</span> is the <span class="math inline">\(m \times n\)</span> matrix whose <span class="math inline">\((i, j)\)</span> entry pairs row <span class="math inline">\(i\)</span> of <span class="math inline">\(\mathbf{A}\)</span> with column <span class="math inline">\(j\)</span> of <span class="math inline">\(\mathbf{B}\)</span>:</p>
+<p><span class="math display">\[c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \cdots + a_{ik}b_{kj}\]</span></p>
+<div class="fragment">
+<p>The product is undefined unless <span class="math inline">\(\mathbf{A}\)</span> has as many columns as <span class="math inline">\(\mathbf{B}\)</span> has rows.</p>
+</div>
+</section>
+<section id="multiplying-entry-by-entry" class="slide level2">
+<h2>Multiplying Entry by Entry</h2>
+<p>Each click pairs one row of <span class="math inline">\(\mathbf{A}\)</span> with one column of <span class="math inline">\(\mathbf{B}\)</span> and fills the entry they produce.</p>
+<svg class="diagram fig-lg" viewbox="0 0 700 300" role="img" aria-labelledby="mm-t">
+  <title id="mm-t">A two by three matrix times a three by two matrix, filling the product one entry at a time</title>
+  <rect x="70" y="88" width="62" height="62" class="cell"></rect>
+  <rect x="132" y="88" width="62" height="62" class="cell"></rect>
+  <rect x="194" y="88" width="62" height="62" class="cell"></rect>
+  <rect x="70" y="150" width="62" height="62" class="cell"></rect>
+  <rect x="132" y="150" width="62" height="62" class="cell"></rect>
+  <rect x="194" y="150" width="62" height="62" class="cell"></rect>
+  <text x="101" y="130" text-anchor="middle" font-size="30">1</text>
+  <text x="163" y="130" text-anchor="middle" font-size="30">0</text>
+  <text x="225" y="130" text-anchor="middle" font-size="30">2</text>
+  <text x="101" y="192" text-anchor="middle" font-size="30">3</text>
+  <text x="163" y="192" text-anchor="middle" font-size="30">1</text>
+  <text x="225" y="192" text-anchor="middle" font-size="30">0</text>
+  <text x="163" y="240" text-anchor="middle" class="lbl-blue" font-size="26">A</text>
+  <text x="290" y="160" text-anchor="middle" class="lbl-gray" font-size="30">×</text>
+  <rect x="330" y="57" width="62" height="62" class="cell"></rect>
+  <rect x="392" y="57" width="62" height="62" class="cell"></rect>
+  <rect x="330" y="119" width="62" height="62" class="cell"></rect>
+  <rect x="392" y="119" width="62" height="62" class="cell"></rect>
+  <rect x="330" y="181" width="62" height="62" class="cell"></rect>
+  <rect x="392" y="181" width="62" height="62" class="cell"></rect>
+  <text x="361" y="99" text-anchor="middle" font-size="30">2</text>
+  <text x="423" y="99" text-anchor="middle" font-size="30">1</text>
+  <text x="361" y="161" text-anchor="middle" font-size="30">0</text>
+  <text x="423" y="161" text-anchor="middle" font-size="30">4</text>
+  <text x="361" y="223" text-anchor="middle" font-size="30">1</text>
+  <text x="423" y="223" text-anchor="middle" font-size="30">1</text>
+  <text x="392" y="271" text-anchor="middle" class="lbl-blue" font-size="26">B</text>
+  <text x="490" y="160" text-anchor="middle" class="lbl-gray" font-size="30">=</text>
+  <rect x="530" y="88" width="62" height="62" class="cell"></rect>
+  <rect x="592" y="88" width="62" height="62" class="cell"></rect>
+  <rect x="530" y="150" width="62" height="62" class="cell"></rect>
+  <rect x="592" y="150" width="62" height="62" class="cell"></rect>
+  <text x="592" y="240" text-anchor="middle" class="lbl-blue" font-size="26">AB</text>
+  <g class="fragment fade-in-then-out" data-fragment-index="0">
+    <rect x="70" y="88" width="186" height="62" class="ring grow"></rect>
+    <rect x="330" y="57" width="62" height="186" class="ring grow"></rect>
+  </g>
+  <g class="fragment" data-fragment-index="0">
+    <text x="561" y="130" text-anchor="middle" class="lbl-blue grow" font-size="30">4</text>
+  </g>
+  <g class="fragment fade-in-then-out" data-fragment-index="1">
+    <rect x="70" y="88" width="186" height="62" class="ring grow"></rect>
+    <rect x="392" y="57" width="62" height="186" class="ring grow"></rect>
+  </g>
+  <g class="fragment" data-fragment-index="1">
+    <text x="623" y="130" text-anchor="middle" class="lbl-blue grow" font-size="30">3</text>
+  </g>
+  <g class="fragment fade-in-then-out" data-fragment-index="2">
+    <rect x="70" y="150" width="186" height="62" class="ring grow"></rect>
+    <rect x="330" y="57" width="62" height="186" class="ring grow"></rect>
+  </g>
+  <g class="fragment" data-fragment-index="2">
+    <text x="561" y="192" text-anchor="middle" class="lbl-blue grow" font-size="30">6</text>
+  </g>
+  <g class="fragment fade-in-then-out" data-fragment-index="3">
+    <rect x="70" y="150" width="186" height="62" class="ring grow"></rect>
+    <rect x="392" y="57" width="62" height="186" class="ring grow"></rect>
+  </g>
+  <g class="fragment" data-fragment-index="3">
+    <text x="623" y="192" text-anchor="middle" class="lbl-blue grow" font-size="30">7</text>
+  </g>
+</svg>
+<p>The first entry is <span class="math inline">\(1 \cdot 2 + 0 \cdot 0 + 2 \cdot 1 = 4\)</span>.</p>
+</section>
+<section id="matrix-multiplication" class="slide level2">
+<h2>Matrix Multiplication</h2>
+<p><strong><em>Example:</em></strong> A <span class="math inline">\(4 \times 3\)</span> matrix times a <span class="math inline">\(3 \times 2\)</span> matrix is <span class="math inline">\(4 \times 2\)</span>.</p>
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 0 &amp; 4 \\ 2 &amp; 1 &amp; 1 \\ 3 &amp; 1 &amp; 0 \\ 0 &amp; 2 &amp; 2 \end{bmatrix} \begin{bmatrix} 2 &amp; 4 \\ 1 &amp; 1 \\ 3 &amp; 0 \end{bmatrix} = \begin{bmatrix} 14 &amp; 4 \\ 8 &amp; 9 \\ 7 &amp; 13 \\ 8 &amp; 2 \end{bmatrix}\]</span></p>
+<div class="fragment">
+<p>The entry in the top left is <span class="math inline">\(1 \cdot 2 + 0 \cdot 1 + 4 \cdot 3 = 14\)</span>, and the inner dimension <span class="math inline">\(3\)</span> disappears from the size of the answer.</p>
+</div>
+</section>
+<section id="which-product-is-defined" class="slide level2" data-poll="ch2-product-defined" data-poll-answer="A">
+<h2>Which Product Is Defined?</h2>
+<p><span class="math inline">\(\mathbf{A}\)</span> is <span class="math inline">\(2 \times 6\)</span> and <span class="math inline">\(\mathbf{B}\)</span> is <span class="math inline">\(6 \times 3\)</span>.</p>
+<p><span class="vote-prompt">Vote — which product is defined?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> <span class="math inline">\(\mathbf{AB}\)</span> only</p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> Both <span class="math inline">\(\mathbf{AB}\)</span> and <span class="math inline">\(\mathbf{BA}\)</span></p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>A.</strong> <span class="math inline">\(\mathbf{AB}\)</span> is <span class="math inline">\(2 \times 3\)</span>. For <span class="math inline">\(\mathbf{BA}\)</span> the inner dimensions are <span class="math inline">\(3\)</span> and <span class="math inline">\(2\)</span>, so it is undefined.</p>
+</div>
+</section>
+<section id="order-matters-must-know" class="slide level2">
+<h2>Order Matters <span class="ex">Must Know</span></h2>
+<p><strong><em>Example:</em></strong> Let</p>
+<p><span class="math display">\[\mathbf{A} = \begin{bmatrix} 1 &amp; 1 \\ 2 &amp; 1 \end{bmatrix} \qquad \mathbf{B} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 1 \end{bmatrix} .\]</span></p>
+<p>Does <span class="math inline">\(\mathbf{AB} = \mathbf{BA}\)</span>?</p>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> <span class="math inline">\(\mathbf{AB} = \begin{bmatrix} 3 &amp; 2 \\ 5 &amp; 3 \end{bmatrix}\)</span> and <span class="math inline">\(\mathbf{BA} = \begin{bmatrix} 4 &amp; 3 \\ 3 &amp; 2 \end{bmatrix}\)</span>, so <span class="math inline">\(\mathbf{AB} \neq \mathbf{BA}\)</span>.</p>
+</div>
+<div class="fragment">
+<p>Both products are defined here and they still differ, so matrix multiplication is not commutative.</p>
+</div>
+</section>
+<section id="identity-and-powers" class="slide level2">
+<h2>Identity and Powers</h2>
+<p><strong><em>Definition:</em></strong> The <strong>identity matrix</strong> of order <span class="math inline">\(n\)</span> is <span class="math inline">\(\mathbf{I}_n = [\delta_{ij}]\)</span>, where <span class="math inline">\(\delta_{ij} = 1\)</span> when <span class="math inline">\(i = j\)</span> and <span class="math inline">\(\delta_{ij} = 0\)</span> otherwise.</p>
+<p><span class="math display">\[\mathbf{I}_n = \begin{bmatrix} 1 &amp; 0 &amp; \cdots &amp; 0 \\ 0 &amp; 1 &amp; \cdots &amp; 0 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; 1 \end{bmatrix}\]</span></p>
+</section>
+<section id="identity-and-powers-1" class="slide level2">
+<h2>Identity and Powers</h2>
+<p>For an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span>, <span class="math inline">\(\;\mathbf{A}\mathbf{I}_n = \mathbf{I}_m\mathbf{A} = \mathbf{A}\)</span>, which is the role <span class="math inline">\(1\)</span> plays for numbers.</p>
+<div class="fragment">
+<p>Powers are defined for square matrices:</p>
+<p><span class="math display">\[\mathbf{A}^0 = \mathbf{I}_n \qquad \mathbf{A}^r = \underbrace{\mathbf{A}\mathbf{A}\cdots\mathbf{A}}_{r \text{ times}}\]</span></p>
+</div>
+</section>
+<section id="transposes-must-know" class="slide level2">
+<h2>Transposes <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> The <strong>transpose</strong> of an <span class="math inline">\(m \times n\)</span> matrix <span class="math inline">\(\mathbf{A} = [a_{ij}]\)</span>, written <span class="math inline">\(\mathbf{A}^t\)</span>, is the <span class="math inline">\(n \times m\)</span> matrix whose <span class="math inline">\((i, j)\)</span> entry is <span class="math inline">\(a_{ji}\)</span>: rows become columns.</p>
+<div class="fragment">
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 2 &amp; 3 \\ 4 &amp; 5 &amp; 6 \end{bmatrix}^{t} = \begin{bmatrix} 1 &amp; 4 \\ 2 &amp; 5 \\ 3 &amp; 6 \end{bmatrix}\]</span></p>
+</div>
+</section>
+<section id="symmetric-matrices" class="slide level2">
+<h2>Symmetric Matrices</h2>
+<p><strong><em>Definition:</em></strong> A square matrix <span class="math inline">\(\mathbf{A}\)</span> is <strong>symmetric</strong> when <span class="math inline">\(\mathbf{A} = \mathbf{A}^t\)</span>, which holds exactly when <span class="math inline">\(a_{ij} = a_{ji}\)</span> for all <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>.</p>
+<div class="fragment">
+<p><span class="math display">\[\begin{bmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}\]</span></p>
+<p>Reflecting the entries across the main diagonal leaves this matrix unchanged.</p>
+</div>
+</section>
+<section id="zero-one-matrices" class="slide level2">
+<h2>Zero-One Matrices</h2>
+<p><strong><em>Definition:</em></strong> A <strong>zero-one matrix</strong> has every entry equal to <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. Chapter 9 represents relations with them, and Chapter 10 records which vertices of a graph an edge joins.</p>
+<div class="fragment">
+<p>Their arithmetic is built from the Boolean operations of Chapter 1.</p>
+<p><span class="math display">\[b_1 \wedge b_2 = \begin{cases} 1 &amp; \text{if } b_1 = b_2 = 1 \\ 0 &amp; \text{otherwise} \end{cases}\]</span></p>
+<p><span class="math display">\[b_1 \vee b_2 = \begin{cases} 1 &amp; \text{if } b_1 = 1 \text{ or } b_2 = 1 \\ 0 &amp; \text{otherwise} \end{cases}\]</span></p>
+</div>
+</section>
+<section id="join-and-meet-must-know" class="slide level2">
+<h2>Join and Meet <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> For <span class="math inline">\(m \times n\)</span> zero-one matrices <span class="math inline">\(\mathbf{A} = [a_{ij}]\)</span> and <span class="math inline">\(\mathbf{B} = [b_{ij}]\)</span>, the <strong>join</strong> <span class="math inline">\(\mathbf{A} \vee \mathbf{B}\)</span> has entries <span class="math inline">\(a_{ij} \vee b_{ij}\)</span> and the <strong>meet</strong> <span class="math inline">\(\mathbf{A} \wedge \mathbf{B}\)</span> has entries <span class="math inline">\(a_{ij} \wedge b_{ij}\)</span>.</p>
+<div class="fragment">
+<p>Both work position by position, the way matrix addition does.</p>
+</div>
+<div class="fragment">
+<p><strong><em>Example:</em></strong> Find the join and the meet of</p>
+<p><span class="math display">\[\mathbf{A} = \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix} \qquad \mathbf{B} = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \end{bmatrix} .\]</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[\mathbf{A} \vee \mathbf{B} = \begin{bmatrix} 1 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix} \qquad \mathbf{A} \wedge \mathbf{B} = \begin{bmatrix} 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{bmatrix}\]</span></p>
+</div>
+</section>
+<section id="a-classifier-as-a-matrix" class="slide level2">
+<h2>A Classifier as a Matrix</h2>
+<p>An AI model that sorts inputs into classes stores what it has learned as a matrix and answers by multiplying. Describe an animal by three features, each <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>: pointy ears, barks, meows.</p>
+<div class="fragment">
+<p><span class="math display">\[\mathbf{x} = \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix} \qquad
+\mathbf{W} = \begin{bmatrix} 2 &amp; -3 &amp; 3 \\ -1 &amp; 3 &amp; -2 \end{bmatrix}
+\begin{array}{l} \leftarrow \text{cat} \\ \leftarrow \text{dog} \end{array}\]</span></p>
+</div>
+<div class="fragment">
+<p><span class="math inline">\(\mathbf{x}\)</span> is a zero-one matrix with one column. <span class="math inline">\(\mathbf{W}\)</span> has one row per class, and the weights in a row say which features count for that class and which count against it.</p>
+</div>
+</section>
+<section id="a-classifier-as-a-matrix-1" class="slide level2">
+<h2>A Classifier as a Matrix</h2>
+<p><strong><em>Example:</em></strong> An animal with pointy ears that does not bark and does meow is <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 1 &amp; 0 &amp; 1 \end{bmatrix}^t\)</span>. Score it with <span class="math inline">\(\mathbf{W}\mathbf{x}\)</span>.</p>
+<div class="fragment">
+<p><span class="math display">\[\mathbf{W}\mathbf{x} = \begin{bmatrix} 2 &amp; -3 &amp; 3 \\ -1 &amp; 3 &amp; -2 \end{bmatrix} \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 2(1) + (-3)(0) + 3(1) \\ (-1)(1) + 3(0) + (-2)(1) \end{bmatrix} = \begin{bmatrix} 5 \\ -3 \end{bmatrix}\]</span></p>
+</div>
+<div class="fragment">
+<p>The cat score is <span class="math inline">\(5\)</span> and the dog score is <span class="math inline">\(-3\)</span>, so the model answers cat.</p>
+</div>
+</section>
+<section id="adding-a-bias" class="slide level2">
+<h2>Adding a Bias</h2>
+<p>Suppose dogs outnumber cats in this town. Shifting the two scores by a fixed amount is matrix addition.</p>
+<p><span class="math display">\[\mathbf{y} = \mathbf{W}\mathbf{x} + \mathbf{b} \qquad \mathbf{b} = \begin{bmatrix} -1 \\ 1 \end{bmatrix}\]</span></p>
+<div class="fragment">
+<p>An animal with all three features gives <span class="math inline">\(\mathbf{W}\mathbf{x} = \begin{bmatrix} 2 \\ 0 \end{bmatrix}\)</span>, and with the bias the scores are <span class="math inline">\(\begin{bmatrix} 1 \\ 1 \end{bmatrix}\)</span>: a tie, which matches the mixed evidence.</p>
+</div>
+</section>
+<section id="two-layers" class="slide level2">
+<h2>Two Layers</h2>
+<p>Models stack matrices. With a hidden layer of four units, <span class="math inline">\(\;\mathbf{h} = \mathbf{W}_1\mathbf{x}\;\)</span> and <span class="math inline">\(\;\mathbf{y} = \mathbf{W}_2\mathbf{h}\)</span>, where <span class="math inline">\(\mathbf{W}_1\)</span> is <span class="math inline">\(4 \times 3\)</span> and <span class="math inline">\(\mathbf{W}_2\)</span> is <span class="math inline">\(2 \times 4\)</span>.</p>
+<div class="fragment">
+<p><span class="math display">\[\mathbf{W}_1 = \begin{bmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \\ 1 &amp; -1 &amp; 1 \\ -1 &amp; 1 &amp; 0 \end{bmatrix} \qquad \mathbf{W}_2 = \begin{bmatrix} 1 &amp; 0 &amp; 2 &amp; -1 \\ 0 &amp; 1 &amp; -1 &amp; 1 \end{bmatrix}\]</span></p>
+</div>
+</section>
+<section id="two-layers-1" class="slide level2">
+<h2>Two Layers</h2>
+<p>For <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 1 &amp; 0 &amp; 1 \end{bmatrix}^t\)</span> the hidden scores are <span class="math inline">\(\mathbf{h} = \begin{bmatrix} 2 &amp; 0 &amp; 2 &amp; -1 \end{bmatrix}^t\)</span>, and <span class="math inline">\(\mathbf{y} = \mathbf{W}_2\mathbf{h} = \begin{bmatrix} 7 &amp; -3 \end{bmatrix}^t\)</span>.</p>
+<div class="fragment">
+<p>Matrix multiplication is associative, so <span class="math inline">\(\mathbf{W}_2(\mathbf{W}_1\mathbf{x}) = (\mathbf{W}_2\mathbf{W}_1)\mathbf{x}\)</span>.</p>
+<p><span class="math display">\[\mathbf{W}_2\mathbf{W}_1 = \begin{bmatrix} 4 &amp; -3 &amp; 3 \\ -2 &amp; 3 &amp; -1 \end{bmatrix}\]</span></p>
+</div>
+<div class="fragment">
+<p>One <span class="math inline">\(2 \times 3\)</span> matrix does the work of both layers. Real models insert a nonlinear step between layers, because otherwise any stack of them collapses this way.</p>
+</div>
+</section>
+<section id="which-class-wins" class="slide level2" data-poll="ch2-classifier" data-poll-answer="B">
+<h2>Which Class Wins?</h2>
+<p>The same <span class="math inline">\(\mathbf{W}\)</span>, and an animal that barks and meows but has no pointy ears: <span class="math inline">\(\mathbf{x} = \begin{bmatrix} 0 &amp; 1 &amp; 1 \end{bmatrix}^t\)</span>.</p>
+<p><span class="vote-prompt">Vote — which class does the model answer?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> Cat</p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> Dog</p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>B.</strong> <span class="math inline">\(\mathbf{W}\mathbf{x} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}\)</span>. Dog wins by one point.</p>
+</div>
+</section>
+<section id="your-turn-must-know-3" class="slide level2">
+<h2>Your Turn <span class="ex">Must Know</span></h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Size of <span class="math inline">\(\mathbf{AB}\)</span> for <span class="math inline">\(3 \times 5\)</span> and <span class="math inline">\(5 \times 2\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(3 \times 2\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbf{A}^0\)</span> for a <span class="math inline">\(4 \times 4\)</span> matrix <span class="math inline">\(\mathbf{A}\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(\mathbf{I}_4\)</span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((\mathbf{A}^t)^t\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(\mathbf{A}\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Transpose of <span class="math inline">\(\begin{bmatrix} 5 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(\begin{bmatrix} 5 \\ 0 \end{bmatrix}\)</span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Join of <span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \end{bmatrix}\)</span> and <span class="math inline">\(\begin{bmatrix} 0 &amp; 0 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(\begin{bmatrix} 1 &amp; 0 \end{bmatrix}\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Meet of <span class="math inline">\(\begin{bmatrix} 1 &amp; 1 \end{bmatrix}\)</span> and <span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \end{bmatrix}\)</span></td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(\begin{bmatrix} 0 &amp; 1 \end{bmatrix}\)</span></span></td>
 </tr>
 </tbody>
 </table>
