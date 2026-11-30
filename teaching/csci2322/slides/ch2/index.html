@@ -3280,10 +3280,13 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
 
            ## Name the Set [Must Know]{.ex} {data-poll="ch2-name-the-set" data-poll-answer="C"}
 
-         The options come from the .vote boxes already on the slide, and every
-         vote slide carries the join QR code in its right margin, under the vote
-         count and the same width as it, so a student who decides to join
-         mid-question can still reach the page.
+         The options come from the boxes already on the slide -- a .vote box, or
+         a <li> of a ul.choices list, which is how the data structures decks write
+         a four-option question under a figure. The letter is read from the
+         <strong> of a .vote and from the .k badge of a choices item. Every vote
+         slide carries the join QR code in its right margin, under the vote count
+         and the same width as it, so a student who decides to join mid-question
+         can still reach the page.
            v   show or hide the tally (and tell the phones the answer)
            l   show or hide the leaderboard
            r   twice, to start a new class: tallies and board count from now on -->
@@ -3315,8 +3318,25 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         background: rgba(0, 103, 145, 0.26);
         transition: width 420ms ease;
       }
-      .reveal .vote.poll-wrong { opacity: 0.42; }
-      .reveal .vote.poll-right { box-shadow: 0 0 0 3px #006791; }
+      .reveal .poll-wrong { opacity: 0.42; }
+      .reveal .poll-right { box-shadow: 0 0 0 3px #006791; }
+
+      /* A ul.choices item is the other shape a question takes: the letter in a
+         .k badge and the option beside it as a bare text node. A text node
+         cannot be lifted above the fill the way .vote > * is, so the fill drops
+         behind it instead, and `isolation` keeps that negative layer inside the
+         item -- above its own background, below its letter and its words. */
+      .reveal ul.choices > li {
+        position: relative; isolation: isolate; overflow: hidden;
+        transition: opacity 300ms ease;
+      }
+      .reveal ul.choices > li > .poll-fill { z-index: -1; }
+      /* An option box is also the bar its share is drawn in, so it needs a
+         track to draw in. A ul.choices.row item is otherwise only as wide as
+         its own words, and a fifth of the vote on one reads as a sliver at its
+         left edge rather than as a bar. The stacked ul.choices already fills
+         the slide's width, so only the row form needs this. */
+      .reveal section[data-poll] ul.choices.row > li { min-width: 7.5em; }
       /* The vote panel: the count on top, the join code under it, one width for
          both. It sits in the right margin, which a wired deck leaves clear --
          measured on CSCI 2322 chapter 2, slide content stops 154px short of the
@@ -3357,6 +3377,22 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         padding: 7px 7px 5px;                    /* white quiet zone, so the code still scans */
       }
       .poll-qr img { display: block; width: 100%; height: auto; }
+
+      /* A slide title ends where the panel begins. The Must Know and Reading
+         pills ride at the right end of the h2, and the h2 ends at the right
+         edge of the slide content -- x 1126 at 1280x720, which is exactly the
+         left edge of this panel. The pill and the vote badge therefore sit
+         flush, and from the back of the room they read as one overlapping
+         shape (CSCI 2322 chapter 2, slide 105, 2026-11-30). Give the pill
+         clearance on wired slides only, so an unwired slide's title keeps the
+         full width. It goes on the last pill, because a title may carry
+         Reading then Must Know and the gap belongs after the pair, not
+         between them. 26px of slide width is 24px on screen here, and it is
+         26px off the title's one-line budget: the six tagged vote slides in
+         that deck keep 192px of slack or better, against the 80px
+         deck_bottom_check.js calls tight. */
+      .reveal section[data-poll] h2 > .ex:last-child,
+      .reveal section[data-poll] h2 > .rd:last-child { margin-right: 26px; }
 
       /* The address on the join slide is there to be retyped by a student whose
          camera will not read the code, so it has to stay on one line: a URL
@@ -3434,14 +3470,16 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         }).then(function (r) { return r.json(); });
       }
 
+      var OPTS = ".vote, ul.choices > li";
+
       function letterOf(v) {
-        var s = v.querySelector("strong");
+        var s = v.querySelector("strong, .k");
         return (s ? s.textContent : "").replace(/[^A-Za-z0-9]/g, "");
       }
 
       function letters(sec) {
         var out = [];
-        sec.querySelectorAll(".vote").forEach(function (v) {
+        sec.querySelectorAll(OPTS).forEach(function (v) {
           var t = letterOf(v);
           if (t) out.push(t);
         });
@@ -3492,9 +3530,32 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         return qr;
       }
 
+      // The stylesheet gives the last pill of a tagged title 26px of clearance,
+      // which is what a 16:9 screen needs. It is not enough on a taller one: the
+      // panel is fixed in the viewport while the title is drawn in the slide's
+      // own coordinates, and as the aspect ratio approaches the deck's 3:2 the
+      // slide scales up until the title runs under the panel (-11px at 1440x900,
+      // -28px at 1512x982, -80px at 1024x768). No static CSS value sees both
+      // coordinate systems, so the rest of the clearance is measured here, with
+      // the room's actual geometry, and re-measured when the window changes.
+      var PILL_GAP = 24;                                 // viewport px of air to leave
+      function fitPill(sec) {
+        var pill = sec.querySelector("h2 > .ex:last-child, h2 > .rd:last-child");
+        if (!pill || !corner) return;
+        pill.style.marginRight = "";                     // back to the stylesheet's 26px
+        var base = parseFloat(getComputedStyle(pill).marginRight) || 0;
+        var over = (pill.getBoundingClientRect().right + PILL_GAP) - corner.getBoundingClientRect().left;
+        if (over > 0) pill.style.marginRight = (base + over / (Reveal.getScale() || 1)) + "px";
+      }
+
+      function dropPill(sec) {
+        var pill = sec && sec.querySelector("h2 > .ex:last-child, h2 > .rd:last-child");
+        if (pill) pill.style.marginRight = "";
+      }
+
       function clearBars(sec) {
         sec.querySelectorAll(".poll-fill").forEach(function (n) { n.remove(); });
-        sec.querySelectorAll(".vote").forEach(function (v) { v.classList.remove("poll-wrong", "poll-right"); });
+        sec.querySelectorAll(OPTS).forEach(function (v) { v.classList.remove("poll-wrong", "poll-right"); });
       }
 
       // A letter and its count are joined by a non-breaking space, so the badge
@@ -3514,7 +3575,7 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         badge.classList.remove("off");
         clearBars(sec);
         if (!shown) return;
-        sec.querySelectorAll(".vote").forEach(function (v) {
+        sec.querySelectorAll(OPTS).forEach(function (v) {
           var o = letterOf(v);
           var n = st.counts[o] || 0;
           var pct = st.total ? Math.round((n / st.total) * 100) : 0;
@@ -3641,6 +3702,7 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         if (badge) { badge.remove(); badge = null; }
         if (qr) { qr.remove(); qr = null; }
         dropCorner();
+        dropPill(current);
         var was = current;
         current = null;
         shown = false;
@@ -3652,6 +3714,7 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         shown = false;
         ensureQR();                                // up before the worker answers, or if it never does
         ensureBadge().textContent = "opening…";
+        fitPill(sec);                              // after the panel exists, so it can be measured
         post("/open", {
           r: ROOM, k: key, q: sec.dataset.poll, opts: letters(sec),
           answer: sec.dataset.pollAnswer || null,
@@ -3696,6 +3759,7 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         }
         onSlide(Reveal.getCurrentSlide());
         Reveal.on("slidechanged", function (e) { onSlide(e.currentSlide); });
+        Reveal.on("resize", function () { if (current) fitPill(current); });
         if (Reveal.addKeyBinding) {
           Reveal.addKeyBinding({ keyCode: 86, key: "V", description: "Show or hide the vote tally" }, toggle);
           Reveal.addKeyBinding({ keyCode: 76, key: "L", description: "Show or hide the leaderboard" }, toggleBoard);
