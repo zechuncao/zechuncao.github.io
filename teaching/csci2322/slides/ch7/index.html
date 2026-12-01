@@ -6,21 +6,27 @@
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Zechun (Jacob) Cao">
   <title>Chapter 7 — Discrete Probability</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -29,7 +35,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-43b3b42a83338c7c525edd6bf1a3044c.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-6bb696fa0cd57b339d4a40ef8613fe92.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -123,6 +129,56 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  @font-face {
+    font-family: 'Jost';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/jost-400-italic-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Jost';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/jost-400-italic-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Jost';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/jost-400-normal-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Jost';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/jost-400-normal-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  @font-face {
+    font-family: 'Abhaya Libre';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/abhaya-libre-400-normal-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  @font-face {
+    font-family: 'Abhaya Libre';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonts/abhaya-libre-400-normal-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  </style>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -135,359 +191,438 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Zechun (Jacob) Cao 
+Zechun (Jacob) Cao
 </div>
 </div>
 </div>
 
 </section>
-<section id="chapter-summary" class="slide level2">
-<h2>Chapter Summary</h2>
+<section id="vote-from-your-phone" class="slide level2">
+<h2>Vote From Your Phone</h2>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><img data-src="images/vote_qr.svg" alt="QR code that opens the class vote page" width="330"></p>
+</div><div class="column" style="width:60%;">
+<p>Scan the code to open the vote page, or type this address:</p>
+<p><span class="joinurl"><code>poll.zechuncao.workers.dev?r=csci2322</code></span></p>
+<p>Keep the page open for the whole class. The buttons become active when a vote slide is on the screen, and you can change your answer while the question is open.</p>
+<p>Votes are anonymous. A scored question needs a nickname before you can vote; it is what the leaderboard shows.</p>
+</div></div>
+<!-- Written by poll/install.sh from poll/deck/poll_join.qmd. Edit it there. -->
+</section>
+<section id="warm-up-the-two-boxes" class="slide level2" data-poll="ch7-two-boxes">
+<h2>Warm-Up: The Two Boxes</h2>
+<p>Box A holds <span class="math inline">\(3\)</span> red marbles and <span class="math inline">\(1\)</span> blue marble. Box B holds <span class="math inline">\(30\)</span> red marbles and <span class="math inline">\(10\)</span> blue marbles. You draw one marble without looking.</p>
+<p><span class="vote-prompt">Vote — which box gives you the better chance of red?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> Box A</p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> Box B</p>
+</div>
+</div></div>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>C.</strong> The same either way</p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>D.</strong> There is no way to tell</p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>C.</strong> Box A is <span class="math inline">\(3\)</span> red out of <span class="math inline">\(4\)</span> marbles and Box B is <span class="math inline">\(30\)</span> out of <span class="math inline">\(40\)</span>. Both boxes are three quarters red. Counting only the red marbles gives <strong>B</strong>.</p>
+</div>
+</section>
+<section id="warm-up-two-dice" class="slide level2" data-poll="ch7-two-dice">
+<h2>Warm-Up: Two Dice</h2>
+<p>You roll a red die and a blue die and write down both numbers.</p>
+<p><span class="vote-prompt">Vote — how many different results can you write down?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> <span class="math inline">\(11\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> <span class="math inline">\(12\)</span></p>
+</div>
+</div></div>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>C.</strong> <span class="math inline">\(21\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>D.</strong> <span class="math inline">\(36\)</span></p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>D.</strong> Each of the <span class="math inline">\(6\)</span> numbers on the red die pairs with each of the <span class="math inline">\(6\)</span> on the blue die, so there are <span class="math inline">\(6 \cdot 6 = 36\)</span> results. <strong>A</strong> counts the <span class="math inline">\(11\)</span> sums instead of the pairs.</p>
+</div>
+</section>
+<section id="where-this-chapter-goes" class="slide level2">
+<h2>Where This Chapter Goes</h2>
 <ul>
-<li>Introduction to Discrete Probability</li>
-<li>Probability Theory</li>
-<li>Bayes’ Theorem</li>
-<li>Expected Value and Variance</li>
+<li>An Introduction to Discrete Probability (7.1)
+<ul>
+<li>Experiments, sample spaces, and events</li>
+<li>Laplace’s definition of probability</li>
+<li>Counting the outcomes in a sample space</li>
+<li>Complements of events</li>
+<li>Unions of two events</li>
+</ul></li>
 </ul>
+<p>This chapter does not cover Sections 7.2, 7.3, or 7.4.</p>
+</section>
+<section id="how-to-read-this-deck" class="slide level2">
+<h2>How to Read This Deck</h2>
+<p>From here on, some slide titles carry a red mark.</p>
+<div class="fragment">
+<p><strong><span class="ex-inline">Must Know</span> — we do it in class; expect it on the exam.</strong> The definition, the law, or the worked problem a question is built from. Drill these first.</p>
+</div>
+<div class="fragment">
+<p><strong>Unmarked — we do it in class, and the exam can still ask about it.</strong> Understand it; just drill the marked slides first.</p>
+</div>
+<div class="fragment">
+<p>A topic that takes several slides carries the mark on every one of them.</p>
+</div>
 </section>
 <section id="section-7.1" class="slide level2 center section-divider">
 <h2>Section 7.1</h2>
 <p>An Introduction to Discrete Probability</p>
 </section>
-<section id="section-summary" class="slide level2">
-<h2>Section Summary</h2>
+<section id="todays-plan" class="slide level2">
+<h2>Today’s Plan</h2>
 <ul>
-<li>Finite Probability</li>
-<li>Probabilities of Complements and Unions of Events</li>
-<li>Probabilistic Reasoning</li>
+<li>Experiments, sample spaces, and events</li>
+<li>Laplace’s definition, <span class="math inline">\(p(E) = |E| / |S|\)</span></li>
+<li>Counting the outcomes in a sample space</li>
+<li>The probability of a complement</li>
+<li>The probability of a union</li>
 </ul>
 </section>
-<section id="probability-of-an-event" class="slide level2">
-<h2>Probability of an Event</h2>
+<section id="experiments-and-events-must-know" class="slide level2 long-title">
+<h2>Experiments and Events <span class="ex">Must Know</span></h2>
 <div class="columns">
-<div class="column" style="width:72%;">
-<p><em>Pierre-Simon Laplace (1749–1827)</em> first developed a classical theory of probability in the 18th century, when he analyzed games of chance.</p>
-<p>Key terms:</p>
+<div class="column" style="width:70%;">
+<p><em>Pierre-Simon Laplace (1749–1827)</em> worked out the first classical theory of probability while analysing games of chance.</p>
 <ul>
-<li>An <strong>experiment</strong> is a procedure that yields one of a given set of possible outcomes.</li>
-<li>The <strong>sample space</strong> of the experiment is the set of possible outcomes.</li>
-<li>An <strong>event</strong> is a subset of the sample space.</li>
+<li>An <strong>experiment</strong> is a procedure that yields one of a fixed set of possible outcomes.</li>
+<li>The <strong>sample space</strong> <span class="math inline">\(S\)</span> is the set of possible outcomes.</li>
+<li>An <strong>event</strong> <span class="math inline">\(E\)</span> is a subset of the sample space.</li>
 </ul>
-</div><div class="column" style="width:28%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/laplace.jpg" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
-</figure>
-</div>
+</div><div class="column" style="width:30%;">
+<p><img data-src="images/laplace.jpg" style="width:92.0%"></p>
 </div></div>
 </section>
-<section id="probability-of-an-event-1" class="slide level2">
-<h2>Probability of an Event</h2>
-<p><strong><em>Definition (Laplace):</em></strong> If <span class="math inline">\(S\)</span> is a finite sample space of equally likely outcomes, and <span class="math inline">\(E\)</span> is an event, that is, a subset of <span class="math inline">\(S\)</span>, then the probability of <span class="math inline">\(E\)</span> is</p>
+<section id="the-sample-space-of-two-dice" class="slide level2">
+<h2>The Sample Space of Two Dice</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p>Roll a red die and a blue die. One outcome is one pair of numbers, so the sample space is <span class="math inline">\(S = \{1, \ldots, 6\}^2\)</span> and <span class="math inline">\(|S| = 6^2 = 36\)</span>.</p>
+<p>Each cell holds the sum of its two numbers.</p>
+</div><div class="column" style="width:54%;">
+<svg class="diagram fig-sm" viewbox="0 0 392 380" role="img" aria-labelledby="dice-all-t">
+<title id="dice-all-t">
+Each cell holds the sum of the two numbers
+</title>
+<text x="82" y="34" text-anchor="middle" class="lbl-blue" font-size="24">1</text> <text x="136" y="34" text-anchor="middle" class="lbl-blue" font-size="24">2</text> <text x="190" y="34" text-anchor="middle" class="lbl-blue" font-size="24">3</text> <text x="244" y="34" text-anchor="middle" class="lbl-blue" font-size="24">4</text> <text x="298" y="34" text-anchor="middle" class="lbl-blue" font-size="24">5</text> <text x="352" y="34" text-anchor="middle" class="lbl-blue" font-size="24">6</text> <text x="44" y="78" text-anchor="end" class="lbl-blue" font-size="24">1</text> <text x="44" y="132" text-anchor="end" class="lbl-blue" font-size="24">2</text> <text x="44" y="186" text-anchor="end" class="lbl-blue" font-size="24">3</text> <text x="44" y="240" text-anchor="end" class="lbl-blue" font-size="24">4</text> <text x="44" y="294" text-anchor="end" class="lbl-blue" font-size="24">5</text> <text x="44" y="348" text-anchor="end" class="lbl-blue" font-size="24">6</text> <rect x="56" y="44" width="52" height="52" class="cell"></rect> <text x="82" y="78" text-anchor="middle" class="sum">2</text> <rect x="110" y="44" width="52" height="52" class="cell"></rect> <text x="136" y="78" text-anchor="middle" class="sum">3</text> <rect x="164" y="44" width="52" height="52" class="cell"></rect> <text x="190" y="78" text-anchor="middle" class="sum">4</text> <rect x="218" y="44" width="52" height="52" class="cell"></rect> <text x="244" y="78" text-anchor="middle" class="sum">5</text> <rect x="272" y="44" width="52" height="52" class="cell"></rect> <text x="298" y="78" text-anchor="middle" class="sum">6</text> <rect x="326" y="44" width="52" height="52" class="cell"></rect> <text x="352" y="78" text-anchor="middle" class="sum">7</text> <rect x="56" y="98" width="52" height="52" class="cell"></rect> <text x="82" y="132" text-anchor="middle" class="sum">3</text> <rect x="110" y="98" width="52" height="52" class="cell"></rect> <text x="136" y="132" text-anchor="middle" class="sum">4</text> <rect x="164" y="98" width="52" height="52" class="cell"></rect> <text x="190" y="132" text-anchor="middle" class="sum">5</text> <rect x="218" y="98" width="52" height="52" class="cell"></rect> <text x="244" y="132" text-anchor="middle" class="sum">6</text> <rect x="272" y="98" width="52" height="52" class="cell"></rect> <text x="298" y="132" text-anchor="middle" class="sum">7</text> <rect x="326" y="98" width="52" height="52" class="cell"></rect> <text x="352" y="132" text-anchor="middle" class="sum">8</text> <rect x="56" y="152" width="52" height="52" class="cell"></rect> <text x="82" y="186" text-anchor="middle" class="sum">4</text> <rect x="110" y="152" width="52" height="52" class="cell"></rect> <text x="136" y="186" text-anchor="middle" class="sum">5</text> <rect x="164" y="152" width="52" height="52" class="cell"></rect> <text x="190" y="186" text-anchor="middle" class="sum">6</text> <rect x="218" y="152" width="52" height="52" class="cell"></rect> <text x="244" y="186" text-anchor="middle" class="sum">7</text> <rect x="272" y="152" width="52" height="52" class="cell"></rect> <text x="298" y="186" text-anchor="middle" class="sum">8</text> <rect x="326" y="152" width="52" height="52" class="cell"></rect> <text x="352" y="186" text-anchor="middle" class="sum">9</text> <rect x="56" y="206" width="52" height="52" class="cell"></rect> <text x="82" y="240" text-anchor="middle" class="sum">5</text> <rect x="110" y="206" width="52" height="52" class="cell"></rect> <text x="136" y="240" text-anchor="middle" class="sum">6</text> <rect x="164" y="206" width="52" height="52" class="cell"></rect> <text x="190" y="240" text-anchor="middle" class="sum">7</text> <rect x="218" y="206" width="52" height="52" class="cell"></rect> <text x="244" y="240" text-anchor="middle" class="sum">8</text> <rect x="272" y="206" width="52" height="52" class="cell"></rect> <text x="298" y="240" text-anchor="middle" class="sum">9</text> <rect x="326" y="206" width="52" height="52" class="cell"></rect> <text x="352" y="240" text-anchor="middle" class="sum">10</text> <rect x="56" y="260" width="52" height="52" class="cell"></rect> <text x="82" y="294" text-anchor="middle" class="sum">6</text> <rect x="110" y="260" width="52" height="52" class="cell"></rect> <text x="136" y="294" text-anchor="middle" class="sum">7</text> <rect x="164" y="260" width="52" height="52" class="cell"></rect> <text x="190" y="294" text-anchor="middle" class="sum">8</text> <rect x="218" y="260" width="52" height="52" class="cell"></rect> <text x="244" y="294" text-anchor="middle" class="sum">9</text> <rect x="272" y="260" width="52" height="52" class="cell"></rect> <text x="298" y="294" text-anchor="middle" class="sum">10</text> <rect x="326" y="260" width="52" height="52" class="cell"></rect> <text x="352" y="294" text-anchor="middle" class="sum">11</text> <rect x="56" y="314" width="52" height="52" class="cell"></rect> <text x="82" y="348" text-anchor="middle" class="sum">7</text> <rect x="110" y="314" width="52" height="52" class="cell"></rect> <text x="136" y="348" text-anchor="middle" class="sum">8</text> <rect x="164" y="314" width="52" height="52" class="cell"></rect> <text x="190" y="348" text-anchor="middle" class="sum">9</text> <rect x="218" y="314" width="52" height="52" class="cell"></rect> <text x="244" y="348" text-anchor="middle" class="sum">10</text> <rect x="272" y="314" width="52" height="52" class="cell"></rect> <text x="298" y="348" text-anchor="middle" class="sum">11</text> <rect x="326" y="314" width="52" height="52" class="cell"></rect> <text x="352" y="348" text-anchor="middle" class="sum">12</text>
+</svg>
+</div></div>
+</section>
+<section id="laplaces-definition-must-know" class="slide level2 long-title">
+<h2>Laplace’s Definition <span class="ex">Must Know</span></h2>
+<p><strong><em>Definition:</em></strong> If <span class="math inline">\(S\)</span> is a finite sample space of equally likely outcomes and <span class="math inline">\(E\)</span> is an event, then the probability of <span class="math inline">\(E\)</span> is</p>
 <p><span class="math display">\[p(E) = \frac{|E|}{|S|}.\]</span></p>
-<p>For every event <span class="math inline">\(E\)</span> we have <span class="math inline">\(0 \leq p(E) \leq 1\)</span>, since <span class="math inline">\(0 \leq |E| \leq |S|\)</span>.</p>
-</section>
-<section id="applying-laplaces-definition" class="slide level2">
-<h2>Applying Laplace’s Definition</h2>
-<p><strong><em>Example:</em></strong> An urn contains <span class="math inline">\(4\)</span> blue balls and <span class="math inline">\(5\)</span> red balls. What is the probability that a ball chosen from the urn is blue?</p>
 <div class="fragment">
-<p><strong><em>Solution:</em></strong> There are <span class="math inline">\(9\)</span> equally likely outcomes and <span class="math inline">\(4\)</span> produce a blue ball, so <span class="math inline">\(p(\text{blue}) = 4/9\)</span>.</p>
-</div>
-<div class="fragment">
-<p><strong><em>Example:</em></strong> What is the probability that when two dice are rolled, the sum of the numbers on the two dice is <span class="math inline">\(7\)</span>?</p>
-</div>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> By the product rule there are <span class="math inline">\(6^2 = 36\)</span> equally likely outcomes. Six of these sum to <span class="math inline">\(7\)</span>, so</p>
-<p><span class="math display">\[p(\text{sum}=7) = \frac{6}{36} = \frac{1}{6}.\]</span></p>
+<p>Every outcome in <span class="math inline">\(S\)</span> has to be as likely as every other one. When they are not, this formula does not apply.</p>
 </div>
 </section>
-<section id="applying-laplaces-definition-1" class="slide level2">
-<h2>Applying Laplace’s Definition</h2>
-<p><strong><em>Example:</em></strong> In a lottery, a player wins the large prize by picking four digits that match, in correct order, four digits selected by a random mechanical process. What is the probability of winning?</p>
+<section id="the-range-of-a-probability" class="slide level2">
+<h2>The Range of a Probability</h2>
+<p>Since <span class="math inline">\(E \subseteq S\)</span>, we have <span class="math inline">\(0 \le |E| \le |S|\)</span>. Dividing through by <span class="math inline">\(|S|\)</span> gives</p>
+<p><span class="math display">\[0 \le p(E) \le 1.\]</span></p>
 <div class="fragment">
-<p><strong><em>Solution:</em></strong> By the product rule there are <span class="math inline">\(10^4 = 10{,}000\)</span> ways to pick four digits. Only one is correct, so</p>
-<p><span class="math display">\[p(\text{large prize}) = \frac{1}{10{,}000} = 0.0001.\]</span></p>
+<p><span class="math inline">\(p(\emptyset) = 0\)</span>, because the empty event contains no outcomes.</p>
+</div>
+<div class="fragment">
+<p><span class="math inline">\(p(S) = 1\)</span>, because every outcome is in <span class="math inline">\(S\)</span>.</p>
 </div>
 </section>
-<section id="applying-laplaces-definition-2" class="slide level2">
-<h2>Applying Laplace’s Definition</h2>
-<p><strong><em>Example (continued):</em></strong> A smaller prize is won if exactly three of the four digits match. What is the probability of winning a small prize?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> For the one wrong digit there are <span class="math inline">\(9\)</span> choices and <span class="math inline">\(4\)</span> positions, giving <span class="math inline">\(36\)</span> ways, so</p>
-<p><span class="math display">\[p(\text{small prize}) = \frac{36}{10{,}000} = \frac{9}{2500} = 0.0036.\]</span></p>
-</div>
-</section>
-<section id="applying-laplaces-definition-3" class="slide level2">
-<h2>Applying Laplace’s Definition</h2>
-<p><strong><em>Example:</em></strong> What is the probability that a person picks the correct six numbers out of <span class="math inline">\(40\)</span>?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> The number of ways to choose six numbers out of <span class="math inline">\(40\)</span> is</p>
-<p><span class="math display">\[C(40,6) = \frac{40!}{34!\,6!} = 3{,}838{,}380.\]</span></p>
-<p>Hence the probability of picking the winning combination is</p>
-<p><span class="math display">\[\frac{1}{3{,}838{,}380} \approx 0.00000026.\]</span></p>
-</div>
-</section>
-<section id="applying-laplaces-definition-4" class="slide level2">
-<h2>Applying Laplace’s Definition</h2>
-<p><strong><em>Example:</em></strong> What is the probability that the numbers <span class="math inline">\(11, 4, 17, 39, 23\)</span> are drawn in that order from a bin with <span class="math inline">\(50\)</span> balls labeled <span class="math inline">\(1, 2, \ldots, 50\)</span> if</p>
-<ol type="a">
-<li>the ball selected is <strong>not</strong> returned to the bin?</li>
-<li>the ball selected <strong>is</strong> returned before the next draw?</li>
-</ol>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong></p>
-<ol type="a">
-<li>Without replacement: <span class="math inline">\(50 \cdot 49 \cdot 48 \cdot 47 \cdot 46 = 254{,}251{,}200\)</span> ordered sequences, so <span class="math inline">\(p = 1/254{,}251{,}200\)</span>.</li>
-<li>With replacement: <span class="math inline">\(50^5 = 312{,}500{,}000\)</span> sequences, so <span class="math inline">\(p = 1/312{,}500{,}000\)</span>.</li>
-</ol>
-</div>
-</section>
-<section id="complements-of-events" class="slide level2">
-<h2>Complements of Events</h2>
-<p><strong><em>Theorem 1:</em></strong> Let <span class="math inline">\(E\)</span> be an event in sample space <span class="math inline">\(S\)</span>. Let <span class="math inline">\(\overline{E} = S - E\)</span> be the complementary event. Then</p>
-<p><span class="math display">\[p(\overline{E}) = 1 - p(E).\]</span></p>
-<p><strong><em>Proof:</em></strong> <span class="math inline">\(p(\overline{E}) = \dfrac{|S| - |E|}{|S|}
-= 1 - \dfrac{|E|}{|S|} = 1 - p(E).\)</span></p>
-</section>
-<section id="complement-example" class="slide level2">
-<h2>Complement Example</h2>
-<p><strong><em>Example:</em></strong> A sequence of <span class="math inline">\(10\)</span> bits is chosen randomly. What is the probability that at least one of these bits is <span class="math inline">\(0\)</span>?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> Let <span class="math inline">\(E\)</span> be the event that at least one of the <span class="math inline">\(10\)</span> bits is <span class="math inline">\(0\)</span>. Then <span class="math inline">\(\overline{E}\)</span> is the event that all bits are <span class="math inline">\(1\)</span>. The sample space has size <span class="math inline">\(2^{10} = 1024\)</span>, and <span class="math inline">\(|\overline{E}| = 1\)</span>, so</p>
-<p><span class="math display">\[p(E) = 1 - p(\overline{E}) = 1 - \frac{1}{1024} = \frac{1023}{1024}.\]</span></p>
-</div>
-</section>
-<section id="union-of-two-events" class="slide level2">
-<h2>Union of Two Events</h2>
-<p><strong><em>Theorem 2:</em></strong> Let <span class="math inline">\(E_1\)</span> and <span class="math inline">\(E_2\)</span> be events in sample space <span class="math inline">\(S\)</span>. Then</p>
-<p><span class="math display">\[p(E_1 \cup E_2) = p(E_1) + p(E_2) - p(E_1 \cap E_2).\]</span></p>
-<p><strong><em>Proof:</em></strong> By inclusion–exclusion, <span class="math inline">\(|E_1 \cup E_2| = |E_1| + |E_2| - |E_1 \cap E_2|\)</span>. Divide by <span class="math inline">\(|S|\)</span>.</p>
-</section>
-<section id="union-example" class="slide level2">
-<h2>Union Example</h2>
-<p><strong><em>Example:</em></strong> What is the probability that a positive integer selected at random from <span class="math inline">\(\{1, 2, \ldots, 100\}\)</span> is divisible by either <span class="math inline">\(2\)</span> or <span class="math inline">\(5\)</span>?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> Let <span class="math inline">\(E_1\)</span> be divisible by <span class="math inline">\(2\)</span> and <span class="math inline">\(E_2\)</span> be divisible by <span class="math inline">\(5\)</span>. Then</p>
-<p><span class="math display">\[|E_1| = 50,\quad |E_2| = 20,\quad |E_1 \cap E_2| = 10.\]</span></p>
-<p><span class="math display">\[p(E_1 \cup E_2) = \frac{50}{100} + \frac{20}{100} - \frac{10}{100}
-= \frac{60}{100} = \frac{3}{5}.\]</span></p>
-</div>
-</section>
-<section id="section-7.2" class="slide level2 center section-divider">
-<h2>Section 7.2</h2>
-<p>Probability Theory</p>
-</section>
-<section id="section-summary-1" class="slide level2">
-<h2>Section Summary</h2>
+<section id="counting-the-sample-space-must-know" class="slide level2 long-title">
+<h2>Counting the Sample Space <span class="ex">Must Know</span></h2>
+<p>Laplace’s definition needs <span class="math inline">\(|S|\)</span>, so every problem starts with a count. Chapter 2 gives the two counts this section uses.</p>
 <ul>
-<li>Assigning Probabilities</li>
-<li>Probabilities of Complements and Unions of Events</li>
-<li>Conditional Probability</li>
-<li>Independence</li>
-<li>Bernoulli Trials and the Binomial Distribution</li>
-<li>Random Variables</li>
-<li>The Birthday Problem</li>
-<li>Monte Carlo Algorithms</li>
+<li>An outcome made of two parts, one from <span class="math inline">\(A\)</span> and one from <span class="math inline">\(B\)</span>: the outcomes are the pairs in <span class="math inline">\(A \times B\)</span>, and there are <span class="math inline">\(|A| \cdot |B|\)</span> of them.</li>
+<li>An outcome made of <span class="math inline">\(n\)</span> parts, each from the same set <span class="math inline">\(A\)</span>, with repeats allowed: the outcomes are the <span class="math inline">\(n\)</span>-tuples in <span class="math inline">\(A^n\)</span>, and there are <span class="math inline">\(|A|^n\)</span> of them.</li>
 </ul>
-</section>
-<section id="assigning-probabilities" class="slide level2">
-<h2>Assigning Probabilities</h2>
-<p>Laplace’s definition assumes that all outcomes are equally likely. We now drop that restriction.</p>
-<p>Let <span class="math inline">\(S\)</span> be a sample space of an experiment with finitely (or countably) many outcomes. We assign a probability <span class="math inline">\(p(s)\)</span> to each outcome <span class="math inline">\(s \in S\)</span> such that</p>
-<p><span class="math display">\[0 \le p(s) \le 1 \quad \text{for each } s \in S,
-\qquad \sum_{s \in S} p(s) = 1.\]</span></p>
-<p>The function <span class="math inline">\(p\)</span> is called a <strong>probability distribution</strong> on <span class="math inline">\(S\)</span>.</p>
-</section>
-<section id="assigning-probabilities-1" class="slide level2">
-<h2>Assigning Probabilities</h2>
-<p><strong><em>Example:</em></strong> Assign probabilities to <span class="math inline">\(H\)</span> (heads) and <span class="math inline">\(T\)</span> (tails) for a fair coin, and for a coin biased so that heads comes up twice as often as tails.</p>
 <div class="fragment">
-<p><strong><em>Solution:</em></strong> For a fair coin, <span class="math inline">\(p(H) = p(T) = 1/2\)</span>.</p>
-<p>For the biased coin, <span class="math inline">\(p(H) = 2\,p(T)\)</span>. Since <span class="math inline">\(p(H) + p(T) = 1\)</span>,</p>
-<p><span class="math display">\[3\,p(T) = 1 \implies p(T) = \frac{1}{3},\; p(H) = \frac{2}{3}.\]</span></p>
+<p>When repeats are not allowed, each part has one fewer choice than the part before it. Drawing <span class="math inline">\(3\)</span> balls from <span class="math inline">\(10\)</span> and keeping each one out gives <span class="math inline">\(10 \cdot 9 \cdot 8 = 720\)</span> ordered draws.</p>
 </div>
 </section>
-<section id="uniform-distribution" class="slide level2">
-<h2>Uniform Distribution</h2>
-<p><strong><em>Definition:</em></strong> Suppose <span class="math inline">\(S\)</span> is a set with <span class="math inline">\(n\)</span> elements. The <strong>uniform distribution</strong> assigns probability <span class="math inline">\(1/n\)</span> to each element of <span class="math inline">\(S\)</span>. (This recovers Laplace’s definition.)</p>
-<p><strong><em>Example:</em></strong> For a fair coin, <span class="math inline">\(p(H) = p(T) = 1/2\)</span>.</p>
-</section>
-<section id="probability-of-an-event-2" class="slide level2">
-<h2>Probability of an Event</h2>
-<p><strong><em>Definition:</em></strong> The probability of an event <span class="math inline">\(E\)</span> is the sum of the probabilities of the outcomes in <span class="math inline">\(E\)</span>:</p>
-<p><span class="math display">\[p(E) = \sum_{s \in E} p(s).\]</span></p>
-<p>No assumption is made about the distribution.</p>
-</section>
-<section id="example" class="slide level2">
-<h2>Example</h2>
-<p><strong><em>Example:</em></strong> A die is biased so that <span class="math inline">\(3\)</span> appears twice as often as each other number, and the other five outcomes are equally likely. What is the probability that an odd number appears?</p>
+<section id="applying-laplaces-definition-must-know" class="slide level2 long-title">
+<h2>Applying Laplace’s Definition <span class="ex">Must Know</span></h2>
+<p><strong><em>Example:</em></strong> An urn holds <span class="math inline">\(4\)</span> blue balls and <span class="math inline">\(5\)</span> red balls. What is the probability that a ball chosen from the urn is blue?</p>
 <div class="fragment">
-<p><strong><em>Solution:</em></strong> We want <span class="math inline">\(p(E)\)</span> for <span class="math inline">\(E = \{1, 3, 5\}\)</span>. Since <span class="math inline">\(p(3) = 2p(k)\)</span> for <span class="math inline">\(k \ne 3\)</span> and the total is <span class="math inline">\(1\)</span>,</p>
-<p><span class="math display">\[p(3) = \frac{2}{7},\quad p(1) = p(2) = p(4) = p(5) = p(6) = \frac{1}{7}.\]</span></p>
-<p><span class="math display">\[p(E) = p(1) + p(3) + p(5) = \frac{1}{7} + \frac{2}{7} + \frac{1}{7}
-= \frac{4}{7}.\]</span></p>
+<p><strong><em>Solution:</em></strong> There are <span class="math inline">\(9\)</span> equally likely outcomes, and <span class="math inline">\(4\)</span> of them give a blue ball, so</p>
+<p><span class="math display">\[p(\text{blue}) = \frac{4}{9}.\]</span></p>
+</div>
+<div class="fragment">
+<p><strong><em>Example:</em></strong> What is the probability that the ball is red?</p>
+</div>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> <span class="math inline">\(5\)</span> of the <span class="math inline">\(9\)</span> outcomes give a red ball, so <span class="math inline">\(p(\text{red}) = 5/9\)</span>.</p>
 </div>
 </section>
-<section id="complements-and-unions-general" class="slide level2">
-<h2>Complements and Unions (General)</h2>
-<p><strong>Complement:</strong> <span class="math display">\[p(\overline{E}) = 1 - p(E).\]</span></p>
-<p><strong>Union:</strong> <span class="math display">\[p(E_1 \cup E_2) = p(E_1) + p(E_2) - p(E_1 \cap E_2).\]</span></p>
-<p>Both formulas carry over from the equally-likely case.</p>
-</section>
-<section id="combinations-of-events" class="slide level2">
-<h2>Combinations of Events</h2>
-<p><strong><em>Theorem:</em></strong> If <span class="math inline">\(E_1, E_2, \ldots\)</span> is a sequence of pairwise disjoint events in sample space <span class="math inline">\(S\)</span>, then</p>
-<p><span class="math display">\[p\!\left(\bigcup_{i} E_i\right) = \sum_{i} p(E_i).\]</span></p>
-</section>
-<section id="conditional-probability" class="slide level2">
-<h2>Conditional Probability</h2>
-<p><strong><em>Definition:</em></strong> Let <span class="math inline">\(E\)</span> and <span class="math inline">\(F\)</span> be events with <span class="math inline">\(p(F) &gt; 0\)</span>. The <strong>conditional probability</strong> of <span class="math inline">\(E\)</span> given <span class="math inline">\(F\)</span> is</p>
-<p><span class="math display">\[p(E \mid F) = \frac{p(E \cap F)}{p(F)}.\]</span></p>
-</section>
-<section id="conditional-probability-1" class="slide level2">
-<h2>Conditional Probability</h2>
-<p><strong><em>Example:</em></strong> A bit string of length four is generated at random (each of the <span class="math inline">\(16\)</span> strings equally likely). What is the probability that it contains at least two consecutive <span class="math inline">\(0\)</span>s, given that its first bit is a <span class="math inline">\(0\)</span>?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> Let <span class="math inline">\(E\)</span> be “at least two consecutive <span class="math inline">\(0\)</span>s” and <span class="math inline">\(F\)</span> be “first bit is <span class="math inline">\(0\)</span>.” Then</p>
-<p><span class="math display">\[E \cap F = \{0000, 0001, 0010, 0011, 0100\},\quad p(E \cap F) = \tfrac{5}{16}.\]</span></p>
-<p><span class="math display">\[p(F) = \tfrac{8}{16} = \tfrac{1}{2}.\]</span></p>
-<p><span class="math display">\[p(E \mid F) = \frac{5/16}{1/2} = \frac{5}{8}.\]</span></p>
-</div>
-</section>
-<section id="conditional-probability-2" class="slide level2">
-<h2>Conditional Probability</h2>
-<p><strong><em>Example:</em></strong> A family has two children. Assuming <span class="math inline">\(BB\)</span>, <span class="math inline">\(BG\)</span>, <span class="math inline">\(GB\)</span>, <span class="math inline">\(GG\)</span> are equally likely, what is the probability of two boys given at least one boy?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> <span class="math inline">\(E = \{BB\}\)</span>, <span class="math inline">\(F = \{BB, BG, GB\}\)</span>, <span class="math inline">\(E \cap F = \{BB\}\)</span>. So <span class="math inline">\(p(F) = 3/4\)</span> and <span class="math inline">\(p(E \cap F) = 1/4\)</span>.</p>
-<p><span class="math display">\[p(E \mid F) = \frac{1/4}{3/4} = \frac{1}{3}.\]</span></p>
-</div>
-</section>
-<section id="independence" class="slide level2">
-<h2>Independence</h2>
-<p><strong><em>Definition:</em></strong> The events <span class="math inline">\(E\)</span> and <span class="math inline">\(F\)</span> are <strong>independent</strong> if and only if</p>
-<p><span class="math display">\[p(E \cap F) = p(E)\,p(F)\]</span></p>
-</section>
-<section id="independence-1" class="slide level2">
-<h2>Independence</h2>
-<p><strong><em>Example:</em></strong> <span class="math inline">\(E\)</span> = bit string of length <span class="math inline">\(4\)</span> begins with <span class="math inline">\(1\)</span>; <span class="math inline">\(F\)</span> = bit string contains an even number of <span class="math inline">\(1\)</span>s. Are <span class="math inline">\(E\)</span> and <span class="math inline">\(F\)</span> independent?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> There are <span class="math inline">\(8\)</span> strings starting with <span class="math inline">\(1\)</span> and <span class="math inline">\(8\)</span> with an even number of <span class="math inline">\(1\)</span>s:</p>
-<p><span class="math display">\[p(E) = p(F) = \frac{8}{16} = \frac{1}{2}.\]</span></p>
-<p><span class="math inline">\(E \cap F = \{1111, 1100, 1010, 1001\}\)</span>, so <span class="math inline">\(p(E \cap F) = 4/16 = 1/4\)</span>.</p>
-<p>Since <span class="math inline">\(p(E)\,p(F) = 1/4 = p(E \cap F)\)</span>, the events are independent.</p>
-</div>
-</section>
-<section id="independence-2" class="slide level2">
-<h2>Independence</h2>
-<p><strong><em>Example:</em></strong> <span class="math inline">\(E\)</span> = two boys, <span class="math inline">\(F\)</span> = at least one boy. Are <span class="math inline">\(E\)</span> and <span class="math inline">\(F\)</span> independent?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> <span class="math inline">\(p(E) = 1/4\)</span>, <span class="math inline">\(p(F) = 3/4\)</span>, <span class="math inline">\(p(E \cap F) = 1/4\)</span>.</p>
-<p><span class="math display">\[p(E)\,p(F) = \frac{1}{4} \cdot \frac{3}{4} = \frac{3}{16}
-\ne \frac{1}{4} = p(E \cap F).\]</span></p>
-<p>So <span class="math inline">\(E\)</span> and <span class="math inline">\(F\)</span> are <strong>not</strong> independent.</p>
-</div>
-</section>
-<section id="pairwise-and-mutual-independence" class="slide level2">
-<h2>Pairwise and Mutual Independence</h2>
-<p><strong><em>Definition:</em></strong> Events <span class="math inline">\(E_1, E_2, \ldots, E_n\)</span> are <strong>pairwise independent</strong> iff</p>
-<p><span class="math display">\[p(E_i \cap E_j) = p(E_i)\,p(E_j) \quad \text{for all } 1 \le i &lt; j \le n.\]</span></p>
-<p>They are <strong>mutually independent</strong> iff for every choice of <span class="math inline">\(2 \le m \le n\)</span> and indices <span class="math inline">\(1 \le i_1 &lt; i_2 &lt; \cdots &lt; i_m \le n\)</span>,</p>
-<p><span class="math display">\[p(E_{i_1} \cap E_{i_2} \cap \cdots \cap E_{i_m})
-= p(E_{i_1})\,p(E_{i_2}) \cdots p(E_{i_m}).\]</span></p>
-</section>
-<section id="bernoulli-trials" class="slide level2">
-<h2>Bernoulli Trials</h2>
+<section id="applying-laplaces-definition-must-know-1" class="slide level2 long-title">
+<h2>Applying Laplace’s Definition <span class="ex">Must Know</span></h2>
+<p><strong><em>Example:</em></strong> Two dice are rolled. What is the probability that the two numbers sum to <span class="math inline">\(7\)</span>?</p>
 <div class="columns">
-<div class="column" style="width:72%;">
-<p><em>James Bernoulli (1654–1705)</em></p>
-<p><strong><em>Definition:</em></strong> An experiment with exactly two possible outcomes (e.g., flipping a coin) is a <strong>Bernoulli trial</strong>. One outcome is called a <strong>success</strong>, the other a <strong>failure</strong>. If <span class="math inline">\(p\)</span> is the probability of success and <span class="math inline">\(q\)</span> of failure, then <span class="math inline">\(p + q = 1\)</span>.</p>
-<p>Many problems ask for the probability of exactly <span class="math inline">\(k\)</span> successes in <span class="math inline">\(n\)</span> mutually independent Bernoulli trials.</p>
-</div><div class="column" style="width:28%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/bernoulli.jpg" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
-</figure>
+<div class="column" style="width:46%;">
+<div class="fragment" data-fragment-index="1">
+<p><strong><em>Solution:</em></strong> <span class="math inline">\(|S| = 36\)</span>, and six cells hold a <span class="math inline">\(7\)</span>, so <span class="math inline">\(|E| = 6\)</span> and <span class="math inline">\(p(E) = 6/36 = 1/6\)</span>.</p>
 </div>
+</div><div class="column" style="width:54%;">
+<svg class="diagram fig-xs" viewbox="0 0 392 380" role="img" aria-labelledby="dice-7-t">
+<title id="dice-7-t">
+The six cells that hold a sum of 7
+</title>
+<text x="82" y="34" text-anchor="middle" class="lbl-blue" font-size="24">1</text> <text x="136" y="34" text-anchor="middle" class="lbl-blue" font-size="24">2</text> <text x="190" y="34" text-anchor="middle" class="lbl-blue" font-size="24">3</text> <text x="244" y="34" text-anchor="middle" class="lbl-blue" font-size="24">4</text> <text x="298" y="34" text-anchor="middle" class="lbl-blue" font-size="24">5</text> <text x="352" y="34" text-anchor="middle" class="lbl-blue" font-size="24">6</text> <text x="44" y="78" text-anchor="end" class="lbl-blue" font-size="24">1</text> <text x="44" y="132" text-anchor="end" class="lbl-blue" font-size="24">2</text> <text x="44" y="186" text-anchor="end" class="lbl-blue" font-size="24">3</text> <text x="44" y="240" text-anchor="end" class="lbl-blue" font-size="24">4</text> <text x="44" y="294" text-anchor="end" class="lbl-blue" font-size="24">5</text> <text x="44" y="348" text-anchor="end" class="lbl-blue" font-size="24">6</text> <rect x="56" y="44" width="52" height="52" class="cell"></rect> <text x="82" y="78" text-anchor="middle" class="sum">2</text> <rect x="110" y="44" width="52" height="52" class="cell"></rect> <text x="136" y="78" text-anchor="middle" class="sum">3</text> <rect x="164" y="44" width="52" height="52" class="cell"></rect> <text x="190" y="78" text-anchor="middle" class="sum">4</text> <rect x="218" y="44" width="52" height="52" class="cell"></rect> <text x="244" y="78" text-anchor="middle" class="sum">5</text> <rect x="272" y="44" width="52" height="52" class="cell"></rect> <text x="298" y="78" text-anchor="middle" class="sum">6</text> <rect x="326" y="44" width="52" height="52" class="cell"></rect> <text x="352" y="78" text-anchor="middle" class="sum">7</text> <rect x="56" y="98" width="52" height="52" class="cell"></rect> <text x="82" y="132" text-anchor="middle" class="sum">3</text> <rect x="110" y="98" width="52" height="52" class="cell"></rect> <text x="136" y="132" text-anchor="middle" class="sum">4</text> <rect x="164" y="98" width="52" height="52" class="cell"></rect> <text x="190" y="132" text-anchor="middle" class="sum">5</text> <rect x="218" y="98" width="52" height="52" class="cell"></rect> <text x="244" y="132" text-anchor="middle" class="sum">6</text> <rect x="272" y="98" width="52" height="52" class="cell"></rect> <text x="298" y="132" text-anchor="middle" class="sum">7</text> <rect x="326" y="98" width="52" height="52" class="cell"></rect> <text x="352" y="132" text-anchor="middle" class="sum">8</text> <rect x="56" y="152" width="52" height="52" class="cell"></rect> <text x="82" y="186" text-anchor="middle" class="sum">4</text> <rect x="110" y="152" width="52" height="52" class="cell"></rect> <text x="136" y="186" text-anchor="middle" class="sum">5</text> <rect x="164" y="152" width="52" height="52" class="cell"></rect> <text x="190" y="186" text-anchor="middle" class="sum">6</text> <rect x="218" y="152" width="52" height="52" class="cell"></rect> <text x="244" y="186" text-anchor="middle" class="sum">7</text> <rect x="272" y="152" width="52" height="52" class="cell"></rect> <text x="298" y="186" text-anchor="middle" class="sum">8</text> <rect x="326" y="152" width="52" height="52" class="cell"></rect> <text x="352" y="186" text-anchor="middle" class="sum">9</text> <rect x="56" y="206" width="52" height="52" class="cell"></rect> <text x="82" y="240" text-anchor="middle" class="sum">5</text> <rect x="110" y="206" width="52" height="52" class="cell"></rect> <text x="136" y="240" text-anchor="middle" class="sum">6</text> <rect x="164" y="206" width="52" height="52" class="cell"></rect> <text x="190" y="240" text-anchor="middle" class="sum">7</text> <rect x="218" y="206" width="52" height="52" class="cell"></rect> <text x="244" y="240" text-anchor="middle" class="sum">8</text> <rect x="272" y="206" width="52" height="52" class="cell"></rect> <text x="298" y="240" text-anchor="middle" class="sum">9</text> <rect x="326" y="206" width="52" height="52" class="cell"></rect> <text x="352" y="240" text-anchor="middle" class="sum">10</text> <rect x="56" y="260" width="52" height="52" class="cell"></rect> <text x="82" y="294" text-anchor="middle" class="sum">6</text> <rect x="110" y="260" width="52" height="52" class="cell"></rect> <text x="136" y="294" text-anchor="middle" class="sum">7</text> <rect x="164" y="260" width="52" height="52" class="cell"></rect> <text x="190" y="294" text-anchor="middle" class="sum">8</text> <rect x="218" y="260" width="52" height="52" class="cell"></rect> <text x="244" y="294" text-anchor="middle" class="sum">9</text> <rect x="272" y="260" width="52" height="52" class="cell"></rect> <text x="298" y="294" text-anchor="middle" class="sum">10</text> <rect x="326" y="260" width="52" height="52" class="cell"></rect> <text x="352" y="294" text-anchor="middle" class="sum">11</text> <rect x="56" y="314" width="52" height="52" class="cell"></rect> <text x="82" y="348" text-anchor="middle" class="sum">7</text> <rect x="110" y="314" width="52" height="52" class="cell"></rect> <text x="136" y="348" text-anchor="middle" class="sum">8</text> <rect x="164" y="314" width="52" height="52" class="cell"></rect> <text x="190" y="348" text-anchor="middle" class="sum">9</text> <rect x="218" y="314" width="52" height="52" class="cell"></rect> <text x="244" y="348" text-anchor="middle" class="sum">10</text> <rect x="272" y="314" width="52" height="52" class="cell"></rect> <text x="298" y="348" text-anchor="middle" class="sum">11</text> <rect x="326" y="314" width="52" height="52" class="cell"></rect> <text x="352" y="348" text-anchor="middle" class="sum">12</text> <g class="fragment" data-fragment-index="0"> <g class="grow"> <rect x="326" y="44" width="52" height="52" class="cell-on"></rect> <text x="352" y="78" text-anchor="middle" class="sum-on">7</text> <rect x="272" y="98" width="52" height="52" class="cell-on"></rect> <text x="298" y="132" text-anchor="middle" class="sum-on">7</text> <rect x="218" y="152" width="52" height="52" class="cell-on"></rect> <text x="244" y="186" text-anchor="middle" class="sum-on">7</text> <rect x="164" y="206" width="52" height="52" class="cell-on"></rect> <text x="190" y="240" text-anchor="middle" class="sum-on">7</text> <rect x="110" y="260" width="52" height="52" class="cell-on"></rect> <text x="136" y="294" text-anchor="middle" class="sum-on">7</text> <rect x="56" y="314" width="52" height="52" class="cell-on"></rect> <text x="82" y="348" text-anchor="middle" class="sum-on">7</text> </g> </g>
+</svg>
 </div></div>
 </section>
-<section id="bernoulli-trials-1" class="slide level2">
-<h2>Bernoulli Trials</h2>
-<p><strong><em>Example:</em></strong> A coin is biased so that <span class="math inline">\(p(H) = 2/3\)</span>. What is the probability that exactly four heads occur in seven flips?</p>
-<div class="fragment">
-<p><strong><em>Solution:</em></strong> There are <span class="math inline">\(2^7 = 128\)</span> outcomes. The number of ways to pick which <span class="math inline">\(4\)</span> of the <span class="math inline">\(7\)</span> flips are heads is <span class="math inline">\(C(7, 4)\)</span>. Each such outcome has probability <span class="math inline">\((2/3)^4 (1/3)^3\)</span>. Hence</p>
-<p><span class="math display">\[C(7, 4)\,\left(\tfrac{2}{3}\right)^{\!4}\!\left(\tfrac{1}{3}\right)^{\!3}
-= \frac{35 \cdot 16}{2187} = \frac{560}{2187}.\]</span></p>
+<section id="at-least-one-five" class="slide level2" data-poll="ch7-at-least-one-five" data-poll-answer="C">
+<h2>At Least One Five</h2>
+<p><span class="vote-prompt">Vote — two dice are rolled. What is the probability that at least one of them shows a <span class="math inline">\(5\)</span>?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> <span class="math inline">\(\dfrac{1}{36}\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> <span class="math inline">\(\dfrac{10}{36}\)</span></p>
+</div>
+</div></div>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>C.</strong> <span class="math inline">\(\dfrac{11}{36}\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>D.</strong> <span class="math inline">\(\dfrac{12}{36}\)</span></p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>C.</strong> The red-<span class="math inline">\(5\)</span> row and the blue-<span class="math inline">\(5\)</span> column hold <span class="math inline">\(6\)</span> cells each, and <span class="math inline">\((5, 5)\)</span> is in both, so the event has <span class="math inline">\(6 + 6 - 1 = 11\)</span> cells.</p>
 </div>
 </section>
-<section id="binomial-distribution" class="slide level2">
-<h2>Binomial Distribution</h2>
-<p><strong><em>Theorem 2:</em></strong> The probability of exactly <span class="math inline">\(k\)</span> successes in <span class="math inline">\(n\)</span> independent Bernoulli trials, with probability of success <span class="math inline">\(p\)</span> and failure <span class="math inline">\(q = 1 - p\)</span>, is</p>
-<p><span class="math display">\[b(k; n, p) = C(n, k)\,p^{k}\,q^{n-k}.\]</span></p>
-<p><strong><em>Proof sketch:</em></strong> Each length-<span class="math inline">\(n\)</span> sequence with <span class="math inline">\(k\)</span> successes and <span class="math inline">\(n-k\)</span> failures has probability <span class="math inline">\(p^k q^{n-k}\)</span>. There are <span class="math inline">\(C(n, k)\)</span> such sequences.</p>
-<p>Viewed as a function of <span class="math inline">\(k\)</span>, <span class="math inline">\(b(k; n, p)\)</span> is the <strong>binomial distribution</strong>.</p>
+<section id="a-four-digit-lottery" class="slide level2">
+<h2>A Four-Digit Lottery</h2>
+<p><strong><em>Example:</em></strong> A lottery pays the large prize for picking four digits that match, in order, four digits drawn at random. What is the probability of winning?</p>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> An outcome is four digits, each from <span class="math inline">\(\{0, 1, \ldots, 9\}\)</span>, with repeats allowed, so</p>
+<p><span class="math display">\[|S| = 10^4 = 10{,}000.\]</span></p>
+<p>Exactly one outcome wins, so <span class="math inline">\(p = 1/10{,}000 = 0.0001\)</span>.</p>
+</div>
 </section>
-<section id="random-variables" class="slide level2">
-<h2>Random Variables</h2>
-<p><strong><em>Definition:</em></strong> A <strong>random variable</strong> is a function from the sample space of an experiment to the set of real numbers. It assigns a real number to each possible outcome.</p>
-<p>A random variable is a function — it is not a variable, and it is not random.</p>
+<section id="drawing-with-and-without-replacement" class="slide level2 long-title">
+<h2>Drawing With and Without Replacement</h2>
+<p><strong><em>Example:</em></strong> A bin holds <span class="math inline">\(50\)</span> balls labelled <span class="math inline">\(1\)</span> through <span class="math inline">\(50\)</span>. Five are drawn in order. What is the probability of drawing <span class="math inline">\(11, 4, 17, 39, 23\)</span> in that order if</p>
+<ol type="a">
+<li>each ball is <strong>not</strong> returned to the bin, and</li>
+<li>each ball <strong>is</strong> returned before the next draw?</li>
+</ol>
 </section>
-<section id="random-variables-1" class="slide level2">
-<h2>Random Variables</h2>
-<p><strong><em>Definition:</em></strong> The <strong>distribution</strong> of a random variable <span class="math inline">\(X\)</span> on a sample space <span class="math inline">\(S\)</span> is the set of pairs <span class="math inline">\((r, p(X = r))\)</span> for all <span class="math inline">\(r \in X(S)\)</span>, where <span class="math inline">\(p(X = r)\)</span> is the probability that <span class="math inline">\(X\)</span> takes the value <span class="math inline">\(r\)</span>.</p>
-<p><strong><em>Example:</em></strong> Flip a fair coin <span class="math inline">\(3\)</span> times and let <span class="math inline">\(X\)</span> be the number of heads. Each of the <span class="math inline">\(8\)</span> outcomes has probability <span class="math inline">\(1/8\)</span>, so</p>
-<p><span class="math display">\[p(X = 0) = \tfrac{1}{8},\quad p(X = 1) = \tfrac{3}{8},
-\quad p(X = 2) = \tfrac{3}{8},\quad p(X = 3) = \tfrac{1}{8}.\]</span></p>
+<section id="drawing-with-and-without-replacement-1" class="slide level2 long-title">
+<h2>Drawing With and Without Replacement</h2>
+<p><strong><em>Solution (a):</em></strong> Each draw has one fewer choice than the last, so</p>
+<p><span class="math display">\[|S| = 50 \cdot 49 \cdot 48 \cdot 47 \cdot 46 = 254{,}251{,}200,\]</span></p>
+<p>and <span class="math inline">\(p = 1/254{,}251{,}200\)</span>.</p>
+<div class="fragment">
+<p><strong><em>Solution (b):</em></strong> Every draw has all <span class="math inline">\(50\)</span> balls available, so <span class="math inline">\(|S| = 50^5 = 312{,}500{,}000\)</span> and <span class="math inline">\(p = 1/312{,}500{,}000\)</span>.</p>
+</div>
+<div class="fragment">
+<p>Returning the ball makes the sample space larger, so it makes this one sequence less likely.</p>
+</div>
 </section>
-<section id="the-birthday-problem" class="slide level2">
-<h2>The Birthday Problem</h2>
-<p>How many people must be in a room so that the probability that at least two share a birthday exceeds <span class="math inline">\(1/2\)</span>?</p>
-<p>Assume <span class="math inline">\(366\)</span> equally likely birthdays. Let <span class="math inline">\(p_n\)</span> be the probability that <span class="math inline">\(n\)</span> people all have <strong>different</strong> birthdays:</p>
-<p><span class="math display">\[p_n = \frac{365}{366} \cdot \frac{364}{366} \cdots \frac{367 - n}{366}.\]</span></p>
-<p>The probability of a shared birthday is <span class="math inline">\(1 - p_n\)</span>.</p>
+<section id="complement-of-an-event-must-know" class="slide level2 long-title">
+<h2>Complement of an Event <span class="ex">Must Know</span></h2>
+<p><strong><em>Theorem 1:</em></strong> Let <span class="math inline">\(E\)</span> be an event in the sample space <span class="math inline">\(S\)</span>, and let <span class="math inline">\(\overline{E} = S - E\)</span>. Then</p>
+<p><span class="math display">\[p(\overline{E}) = 1 - p(E).\]</span></p>
+<div class="fragment">
+<p><strong><em>Proof:</em></strong> Every outcome of <span class="math inline">\(S\)</span> is in exactly one of <span class="math inline">\(E\)</span> and <span class="math inline">\(\overline{E}\)</span>, so <span class="math inline">\(|\overline{E}| = |S| - |E|\)</span> and</p>
+<p><span class="math display">\[p(\overline{E}) = \frac{|S| - |E|}{|S|} = 1 - \frac{|E|}{|S|} = 1 - p(E). \; \blacksquare\]</span></p>
+</div>
 </section>
-<section id="birthday-problem-numerical" class="slide level2">
-<h2>Birthday Problem — Numerical</h2>
-<ul>
-<li><span class="math inline">\(n = 22\)</span>: <span class="math inline">\(1 - p_n \approx 0.457\)</span></li>
-<li><span class="math inline">\(n = 23\)</span>: <span class="math inline">\(1 - p_n \approx 0.506\)</span></li>
-</ul>
-<p>So <span class="math inline">\(\mathbf{23}\)</span> people are enough for the probability of a shared birthday to exceed <span class="math inline">\(1/2\)</span>.</p>
+<section id="shading-the-complement" class="slide level2">
+<h2>Shading the Complement</h2>
+<p><span class="math inline">\(\overline{E}\)</span> is every outcome of <span class="math inline">\(S\)</span> that is not in <span class="math inline">\(E\)</span>.</p>
+<svg class="diagram fig-lg" viewbox="0 0 600 372" role="img" aria-labelledby="comp-t">
+<title id="comp-t">
+Every outcome of S that is not in E
+</title>
+<rect x="16" y="14" width="568" height="344" rx="14" class="univ"></rect> <text x="44" y="52" class="lbl-gray" font-size="30">S</text> <g class="fragment" data-fragment-index="0"> <g class="grow"> <g class="shade"> <path fill-rule="evenodd" d="M16,14 H584 V358 H16 Z M300,192 m-108,0 a108,108 0 1,0 216,0 a108,108 0 1,0 -216,0"></path> </g> </g> </g> <circle cx="300" cy="192" r="108" class="ring"></circle> <text x="300" y="204" text-anchor="middle" class="lbl-blue" font-size="34">E</text>
+</svg>
 </section>
-<section id="monte-carlo-algorithms" class="slide level2">
-<h2>Monte Carlo Algorithms</h2>
-<p>Algorithms that make random choices at one or more steps are called <strong>probabilistic algorithms</strong>.</p>
-<p><strong>Monte Carlo algorithms</strong> are probabilistic algorithms for decision problems (answer is <em>true</em> or <em>false</em>). The algorithm runs a sequence of tests; each test responds <em>true</em> or <em>unknown</em>.</p>
-<ul>
-<li>If any test returns <em>true</em>, the algorithm halts and outputs <em>true</em>.</li>
-<li>If every test in the sequence returns <em>unknown</em>, the algorithm outputs <em>false</em>.</li>
-</ul>
-<p>The algorithm may output <em>false</em> when the true answer is <em>true</em>, but that probability can be made very small with enough tests.</p>
+<section id="applying-the-complement-rule-must-know" class="slide level2 long-title">
+<h2>Applying the Complement Rule <span class="ex">Must Know</span></h2>
+<p><strong><em>Example:</em></strong> A string of <span class="math inline">\(10\)</span> bits is chosen at random. What is the probability that at least one of the bits is <span class="math inline">\(0\)</span>?</p>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> Counting the strings with at least one <span class="math inline">\(0\)</span> directly means splitting by how many zeros a string has, which is ten cases. The complement is a single case: every bit is <span class="math inline">\(1\)</span>.</p>
+</div>
+<div class="fragment">
+<p><span class="math inline">\(|S| = 2^{10} = 1024\)</span> and <span class="math inline">\(|\overline{E}| = 1\)</span>, so</p>
+<p><span class="math display">\[p(E) = 1 - \frac{1}{1024} = \frac{1023}{1024}.\]</span></p>
+</div>
 </section>
-<section id="probabilistic-primality-testing" class="slide level2">
-<h2>Probabilistic Primality Testing</h2>
-<p>Used in finding large primes for RSA (Chapter 4).</p>
-<p>An integer <span class="math inline">\(n &gt; 1\)</span> can be shown <strong>composite</strong> if it fails Miller’s test for a random base <span class="math inline">\(b\)</span> with <span class="math inline">\(1 &lt; b &lt; n\)</span>. If <span class="math inline">\(n\)</span> passes the test, it may be prime or composite.</p>
-<p>The probability that a composite <span class="math inline">\(n\)</span> passes Miller’s test for a random <span class="math inline">\(b\)</span> is less than <span class="math inline">\(1/4\)</span>.</p>
-<p>Run the test <span class="math inline">\(k\)</span> times with independent random bases. If <span class="math inline">\(n\)</span> passes all <span class="math inline">\(k\)</span> times, the probability that <span class="math inline">\(n\)</span> is composite is at most <span class="math inline">\((1/4)^k\)</span>. With <span class="math inline">\(k = 10\)</span>, this is less than <span class="math inline">\(1\)</span> in <span class="math inline">\(10^6\)</span>.</p>
+<section id="at-least-one-head" class="slide level2" data-poll="ch7-at-least-one-head" data-poll-answer="C">
+<h2>At Least One Head</h2>
+<p><span class="vote-prompt">Vote — a fair coin is flipped <span class="math inline">\(4\)</span> times. What is the probability of at least one head?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> <span class="math inline">\(\dfrac{1}{16}\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> <span class="math inline">\(\dfrac{1}{4}\)</span></p>
+</div>
+</div></div>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>C.</strong> <span class="math inline">\(\dfrac{15}{16}\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>D.</strong> <span class="math inline">\(\dfrac{1}{2}\)</span></p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>C.</strong> <span class="math inline">\(|S| = 2^4 = 16\)</span>, and the complement is the one string <span class="math inline">\(TTTT\)</span>, so <span class="math inline">\(p = 1 - 1/16 = 15/16\)</span>. <strong>A</strong> is that complement on its own.</p>
+</div>
 </section>
+<section id="union-of-two-events-must-know" class="slide level2 long-title">
+<h2>Union of Two Events <span class="ex">Must Know</span></h2>
+<p><strong><em>Theorem 2:</em></strong> Let <span class="math inline">\(E_1\)</span> and <span class="math inline">\(E_2\)</span> be events in the sample space <span class="math inline">\(S\)</span>. Then</p>
+<p><span class="math display">\[p(E_1 \cup E_2) = p(E_1) + p(E_2) - p(E_1 \cap E_2).\]</span></p>
+<div class="fragment">
+<p><strong><em>Proof:</em></strong> Inclusion–exclusion from Chapter 2 gives <span class="math inline">\(|E_1 \cup E_2| = |E_1| + |E_2| - |E_1 \cap E_2|\)</span>. Dividing by <span class="math inline">\(|S|\)</span> gives the result. <span class="math inline">\(\; \blacksquare\)</span></p>
+</div>
+</section>
+<section id="why-the-overlap-is-subtracted-must-know" class="slide level2 long-title">
+<h2>Why the Overlap Is Subtracted <span class="ex">Must Know</span></h2>
+<p>Adding <span class="math inline">\(|E_1|\)</span> and <span class="math inline">\(|E_2|\)</span> counts each outcome of <span class="math inline">\(E_1 \cap E_2\)</span> twice, so subtracting the overlap once leaves every outcome counted once.</p>
+<svg class="diagram fig-lg" viewbox="0 0 640 372" role="img" aria-labelledby="uni-t">
+<title id="uni-t">
+The overlap counted twice and subtracted once
+</title>
+<defs> <clippath id="clip-e1"><circle cx="248" cy="188" r="124"></circle></clippath> <clippath id="clip-e2"><circle cx="392" cy="188" r="124"></circle></clippath> </defs> <rect x="16" y="14" width="608" height="344" rx="14" class="univ"></rect> <text x="42" y="50" class="lbl-gray" font-size="28">S</text> <g class="fragment" data-fragment-index="0"><g class="grow"> <g class="shade"><circle cx="248" cy="188" r="124"></circle></g> </g></g> <g class="fragment" data-fragment-index="1"><g class="grow"> <g class="shade"><circle cx="392" cy="188" r="124"></circle></g> </g></g> <circle cx="248" cy="188" r="124" class="ring"></circle> <circle cx="392" cy="188" r="124" class="ring"></circle> <g class="fragment" data-fragment-index="2"><g class="grow"> <circle cx="248" cy="188" r="124" class="mark-r" clip-path="url(#clip-e2)"></circle> <circle cx="392" cy="188" r="124" class="mark-r" clip-path="url(#clip-e1)"></circle> <text x="320" y="338" text-anchor="middle" class="lbl-red" font-size="24">counted twice</text> </g></g> <text x="150" y="198" text-anchor="middle" class="lbl-blue" font-size="30">E<tspan dy="8" font-size="21">1</tspan></text> <text x="490" y="198" text-anchor="middle" class="lbl-blue" font-size="30">E<tspan dy="8" font-size="21">2</tspan></text>
+</svg>
+</section>
+<section id="applying-the-union-rule-must-know" class="slide level2 long-title">
+<h2>Applying the Union Rule <span class="ex">Must Know</span></h2>
+<p><strong><em>Example:</em></strong> An integer is chosen at random from <span class="math inline">\(\{1, 2, \ldots, 100\}\)</span>. What is the probability that it is divisible by either <span class="math inline">\(2\)</span> or <span class="math inline">\(5\)</span>?</p>
+<div class="fragment">
+<p><strong><em>Solution:</em></strong> Let <span class="math inline">\(E_1\)</span> be the multiples of <span class="math inline">\(2\)</span> and <span class="math inline">\(E_2\)</span> the multiples of <span class="math inline">\(5\)</span>. Then <span class="math inline">\(|E_1| = 50\)</span>, <span class="math inline">\(|E_2| = 20\)</span>, and <span class="math inline">\(|E_1 \cap E_2| = 10\)</span>, the multiples of <span class="math inline">\(10\)</span>.</p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[p(E_1 \cup E_2) = \frac{50}{100} + \frac{20}{100} - \frac{10}{100} = \frac{60}{100} = \frac{3}{5}.\]</span></p>
+</div>
+</section>
+<section id="divisible-by-3-or-7" class="slide level2" data-poll="ch7-div-3-or-7" data-poll-answer="A">
+<h2>Divisible by 3 or 7</h2>
+<p><span class="vote-prompt">Vote — an integer is picked at random from <span class="math inline">\(\{1, \ldots, 100\}\)</span>. What is the probability that it is divisible by <span class="math inline">\(3\)</span> or <span class="math inline">\(7\)</span>?</span></p>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>A.</strong> <span class="math inline">\(\dfrac{43}{100}\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
 
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>B.</strong> <span class="math inline">\(\dfrac{47}{100}\)</span></p>
+</div>
+</div></div>
+<div class="columns vote-row">
+<div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>C.</strong> <span class="math inline">\(\dfrac{51}{100}\)</span></p>
+</div>
+</div><div class="column" style="width:4%;">
 
+</div><div class="column" style="width:48%;">
+<div class="vote">
+<p><strong>D.</strong> <span class="math inline">\(\dfrac{1}{25}\)</span></p>
+</div>
+</div></div>
+<div class="fragment answer">
+<p><strong>A.</strong> There are <span class="math inline">\(33\)</span> multiples of <span class="math inline">\(3\)</span>, <span class="math inline">\(14\)</span> of <span class="math inline">\(7\)</span>, and <span class="math inline">\(4\)</span> of <span class="math inline">\(21\)</span>, so <span class="math inline">\(p = (33 + 14 - 4)/100 = 43/100\)</span>. <strong>B</strong> never subtracts the overlap.</p>
+</div>
+</section>
+<section id="your-turn-must-know" class="slide level2">
+<h2>Your Turn <span class="ex">Must Know</span></h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\lvert S \rvert\)</span> for three coin flips</td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(8\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p\)</span>(a die shows an even number)</td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(1/2\)</span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p\)</span>(exactly two heads in three flips)</td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(3/8\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p\)</span>(at least one tail in three flips)</td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(7/8\)</span></span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p\)</span>(two dice show the same number)</td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(1/6\)</span></span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p\)</span>(a card drawn from <span class="math inline">\(52\)</span> is a heart)</td>
+<td style="text-align: left;"><span class="fragment ans"><span class="math inline">\(1/4\)</span></span></td>
+</tr>
+</tbody>
+</table>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="images/TAMUSA_final_logo-5.png" class="slide-logo"></p>
@@ -525,7 +660,7 @@ Zechun (Jacob) Cao
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"width":"normal","numbers":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu","width":"normal","numbers":true},
 'chalkboard': {"buttons":true,"theme":"whiteboard","boardmarkerWidth":3},
 'smaller': false,
  
@@ -706,6 +841,556 @@ Zechun (Jacob) Cao
         ]
       });
     </script>
+    <!-- Live voting for a Quarto RevealJS deck. Added with
+           include-after-body: poll.html
+         and installed by poll/install.sh, which fills in the two constants below.
+
+         The script does nothing at all without a key, so the copy on the website
+         never calls the worker. install.sh writes the key to poll_key.js beside
+         the deck, and that file is gitignored and excluded from the website
+         rsync: open index.html here and voting is on, open it on the site and it
+         is off. A ?k=<key> in the URL overrides the file, before the "#". A slide votes when its heading carries data-poll="<id>":
+
+           ## Warm-Up: The Roster {data-poll="ch2-roster"}
+
+         Adding data-poll-answer makes it a scored question -- a phone has to
+         give a nickname once before it can vote on one, and the leaderboard
+         ranks correct answers:
+
+           ## Name the Set [Must Know]{.ex} {data-poll="ch2-name-the-set" data-poll-answer="C"}
+
+         The options come from the boxes already on the slide -- a .vote box, or
+         a <li> of a ul.choices list, which is how the data structures decks write
+         a four-option question under a figure. The letter is read from the
+         <strong> of a .vote and from the .k badge of a choices item. Every vote
+         slide carries the join QR code in its right margin, under the vote count
+         and the same width as it, so a student who decides to join mid-question
+         can still reach the page.
+           v   show or hide the tally (and tell the phones the answer)
+           l   show or hide the leaderboard
+           r   twice, to start a new class: tallies and board count from now on -->
+
+    <style>
+
+      /* How a vote box looks, so a deck can adopt polling without copying CSS.
+         Wrapped in :where() to carry no specificity of its own: a deck that
+         styles .vote in its own .scss still wins, and one that does not gets
+         this. The two choices are boxed and side by side so the room can see
+         what it is voting on from the back row. */
+      .reveal :where(.vote) {
+        background: #e6f0f5;
+        border-left: 6px solid #006791;
+        border-radius: 4px;
+        padding: 0.45em 0.7em;
+        text-align: center;
+      }
+      .reveal :where(.vote-prompt) { color: #006791; font-weight: 700; }
+      /* Four options stack two .columns rows; give the second row air. The margin
+         has to sit on the boxes, not the row -- reveal's column layout swallows a
+         margin on the row and renders it as a hairline. */
+      .reveal :where(.vote-row + .vote-row .vote) { margin-top: 0.5em; }
+
+      .reveal .vote { position: relative; overflow: hidden; transition: opacity 300ms ease; }
+      .reveal .vote > * { position: relative; z-index: 1; }
+      .reveal .poll-fill {
+        position: absolute; left: 0; top: 0; bottom: 0; z-index: 0; width: 0;
+        background: rgba(0, 103, 145, 0.26);
+        transition: width 420ms ease;
+      }
+      .reveal .poll-wrong { opacity: 0.42; }
+      .reveal .poll-right { box-shadow: 0 0 0 3px #006791; }
+
+      /* A ul.choices item is the other shape a question takes: the letter in a
+         .k badge and the option beside it as a bare text node. A text node
+         cannot be lifted above the fill the way .vote > * is, so the fill drops
+         behind it instead, and `isolation` keeps that negative layer inside the
+         item -- above its own background, below its letter and its words. */
+      .reveal ul.choices > li {
+        position: relative; isolation: isolate; overflow: hidden;
+        transition: opacity 300ms ease;
+      }
+      .reveal ul.choices > li > .poll-fill { z-index: -1; }
+      /* An option box is also the bar its share is drawn in, so it needs a
+         track to draw in. A ul.choices.row item is otherwise only as wide as
+         its own words, and a fifth of the vote on one reads as a sliver at its
+         left edge rather than as a bar. The stacked ul.choices already fills
+         the slide's width, so only the row form needs this. */
+      .reveal section[data-poll] ul.choices.row > li { min-width: 7.5em; }
+      /* The vote panel: the count on top, the join code under it, one width for
+         both. It sits in the right margin, which a wired deck leaves clear --
+         measured on CSCI 2322 chapter 2, slide content stops 154px short of the
+         right edge on every slide -- but not at the very top of it, because
+         Quarto's slide number is there (x 1213-1272, y 8-34 at 1280x720). Hence
+         top: 44px rather than 14px.
+
+         142px is what that margin holds at a 12px gutter, and it is the width
+         both children take. The badge takes it as a minimum, not a fixed width:
+         a revealed split is wider than the resting count, and align-items
+         flex-end lets it grow leftwards instead of wrapping to two lines. */
+      .poll-corner {
+        position: fixed; z-index: 40; top: 44px; right: 12px; width: 142px;
+        display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+      }
+      /* Width is pinned to the column, not merely floored at it. A revealed
+         four-option split ("A 5   B 3   C 2   D 1   ·   24 votes") is about
+         260px wide; left free to grow it would reach back to x 1008 and land on
+         the title, which on six of this deck's eleven vote slides carries a Must
+         Know pill out to x 1126. pre-wrap keeps the gaps between the counts and
+         lets the line break in them, so the split stacks inside the column
+         instead. The resting count is one line and still reads as a pill. */
+      .poll-badge {
+        min-width: 100%; max-width: 100%; box-sizing: border-box; text-align: center;
+        white-space: pre-wrap;                                 /* keeps the gaps, and wraps in them */
+        font: 600 17px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #006791; background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(0, 103, 145, 0.35); border-radius: 16px;
+        padding: 7px 13px; cursor: pointer; user-select: none;
+      }
+      .poll-badge.off { color: #a03030; border-color: rgba(160, 48, 48, 0.4); }
+      /* The no-key notice is a sentence, not a count, so it wraps inside the
+         column instead of reaching 360px to the left across the slide. */
+      .poll-hint { white-space: normal; line-height: 1.25; border-radius: 10px; }
+      .poll-qr {                   /* 142 - 14 padding - 2 border = 126px of code, up from 110 */
+        width: 100%; box-sizing: border-box;
+        background: #fff; border: 1px solid rgba(0, 0, 0, 0.14); border-radius: 7px;
+        padding: 7px 7px 5px;                    /* white quiet zone, so the code still scans */
+      }
+      .poll-qr img { display: block; width: 100%; height: auto; }
+
+      /* A slide title ends where the panel begins. The Must Know and Reading
+         pills ride at the right end of the h2, and the h2 ends at the right
+         edge of the slide content -- x 1126 at 1280x720, which is exactly the
+         left edge of this panel. The pill and the vote badge therefore sit
+         flush, and from the back of the room they read as one overlapping
+         shape (CSCI 2322 chapter 2, slide 105, 2026-11-30). Give the pill
+         clearance on wired slides only, so an unwired slide's title keeps the
+         full width. It goes on the last pill, because a title may carry
+         Reading then Must Know and the gap belongs after the pair, not
+         between them. 26px of slide width is 24px on screen here, and it is
+         26px off the title's one-line budget: the six tagged vote slides in
+         that deck keep 192px of slack or better, against the 80px
+         deck_bottom_check.js calls tight. */
+      .reveal section[data-poll] h2 > .ex:last-child,
+      .reveal section[data-poll] h2 > .rd:last-child { margin-right: 26px; }
+
+      /* The address on the join slide is there to be retyped by a student whose
+         camera will not read the code, so it has to stay on one line: a URL
+         broken across two invites typing the break in. The monospace face is
+         wide enough that a workers.dev address overruns a 60% column at body
+         size, so this trims it to what the column holds. It lives here rather
+         than in a deck's .scss so that adopting the deck needs no CSS. */
+      .reveal .joinurl code { font-size: 0.74em; white-space: nowrap; }
+      .poll-qr .pq-cap {
+        margin-top: 5px; text-align: center;
+        font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #4a5560;
+      }
+      .poll-board {
+        position: fixed; z-index: 50; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        min-width: 420px; max-width: 70vw; max-height: 80vh; overflow: auto;
+        background: #fff; border: 1px solid rgba(0, 103, 145, 0.3); border-radius: 12px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22); padding: 26px 30px;
+        font-family: var(--r-main-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+        color: #1a1a1a; cursor: pointer;
+      }
+      .poll-toast {
+        position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 60;
+        font: 600 17px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #a03030; background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(160, 48, 48, 0.4); border-radius: 999px; padding: 8px 15px;
+      }
+      .poll-board h3 { margin: 0 0 4px; font-size: 26px; color: #006791; font-weight: 700; }
+      .poll-board .pb-since { margin: 0 0 14px; font-size: 15px; color: #6a7781; }
+      .poll-board ol { margin: 0; padding: 0; list-style: none; font-size: 22px; }
+      .poll-board li { display: flex; align-items: baseline; gap: 14px; padding: 7px 0; border-bottom: 1px solid #eef2f5; }
+      .poll-board li:last-child { border-bottom: 0; }
+      .poll-board .pb-rank { width: 2.1em; color: #6a7781; font-size: 0.82em; }
+      .poll-board .pb-name { flex: 1; }
+      .poll-board .pb-score { font-weight: 700; color: #006791; }
+      .poll-board .pb-empty { font-size: 19px; color: #6a7781; }
+    </style>
+
+    <!-- poll_key.js holds the worker key. It sits beside the deck, is gitignored,
+         and is excluded from the website rsync, so the folder on this machine can
+         vote and the same deck on the site cannot. Missing, it 404s and voting
+         stays off, which is the safe direction to fail in. -->
+    <script src="poll_key.js"></script>
+
+    <script>
+    (function () {
+      var URL_BASE = "https://poll.zechuncao.workers.dev";
+      var ROOM = "csci2322";
+
+      if (URL_BASE.indexOf("__POLL") === 0) return;           // deck was never wired
+      // ?k= still wins, which is how one deck folder drives a second room.
+      var key = new URLSearchParams(location.search).get("k") || window.__POLL_KEY__ || null;
+
+      // Without a key the poll layer is off: no QR code, no badge, and v does
+      // nothing. On the website that silence is the whole point. On a local copy
+      // it is indistinguishable from a deck where voting is broken, so there it
+      // says which it is. A key after the "#" reads as no key at all.
+      // A PDF of the deck is a handout. None of this belongs in one -- not the QR
+      // code, not the badge, not the notice -- so printing switches the lot off.
+      if (location.search.indexOf("print-pdf") >= 0) return;
+
+      // A browser under automation never touches the worker. deck_bottom_check.js
+      // loads this exact view -- local file, key beside it, no print-pdf -- and
+      // walks every slide to measure it, which is indistinguishable from teaching
+      // the deck: on 2026-12-01 a run over chapter 7 opened all 15 questions in
+      // the live csci2336 room, left ch7-heap-add90 open, and a phone still on the
+      // vote page answered it three minutes later.
+      //
+      // The layer still DRAWS -- QR, badge, panel, pill clearance -- because the
+      // check measures titles and ink against those, and a layer that returned
+      // early here would hide the next collision like the one chapter 2 slide 105
+      // had. Only the network goes away: post() resolves locally and the pollers
+      // do nothing. navigator.webdriver is set by puppeteer and headless Chrome
+      // and is false in a browser you open yourself.
+      var DRIVEN = !!navigator.webdriver;
+
+      var local = location.protocol === "file:" ||
+                  /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (!key && !local) return;
+
+      var timer = null, boardTimer = null, current = null, shown = false, badge = null, board = null;
+      var qr = null, corner = null;
+      var toastEl = null, toastTimer = null, armed = 0;
+
+      // What the worker would have replied, for a deck nobody is voting on.
+      function offlineState(on) {
+        var opts = current ? letters(current) : [];
+        var counts = {};
+        opts.forEach(function (o) { counts[o] = 0; });
+        return {
+          q: current ? current.dataset.poll : null, opts: opts, counts: counts,
+          open: 1, revealed: on ? 1 : 0, total: 0,
+          answer: on && current ? (current.dataset.pollAnswer || null) : null,
+        };
+      }
+
+      function post(path, data) {
+        if (DRIVEN) return Promise.resolve(offlineState(path === "/reveal" && data && data.on));
+        return fetch(URL_BASE + path, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(data),
+        }).then(function (r) { return r.json(); });
+      }
+
+      var OPTS = ".vote, ul.choices > li";
+
+      function letterOf(v) {
+        var s = v.querySelector("strong, .k");
+        return (s ? s.textContent : "").replace(/[^A-Za-z0-9]/g, "");
+      }
+
+      function letters(sec) {
+        var out = [];
+        sec.querySelectorAll(OPTS).forEach(function (v) {
+          var t = letterOf(v);
+          if (t) out.push(t);
+        });
+        return out;
+      }
+
+      // enter() builds the QR first, so appending in call order would put the code
+      // above the count. The badge is inserted at the top instead, which fixes the
+      // order whichever is created first.
+      function ensureCorner() {
+        if (!corner) {
+          corner = document.createElement("div");
+          corner.className = "poll-corner";
+          document.body.appendChild(corner);
+        }
+        return corner;
+      }
+
+      function dropCorner() {
+        if (corner && !corner.childElementCount) { corner.remove(); corner = null; }
+      }
+
+      function ensureBadge() {
+        if (!badge) {
+          badge = document.createElement("div");
+          badge.className = "poll-badge";
+          badge.onclick = toggle;
+          var c = ensureCorner();
+          c.insertBefore(badge, c.firstChild);
+        }
+        return badge;
+      }
+
+      function ensureQR() {
+        if (!qr) {
+          qr = document.createElement("div");
+          qr.className = "poll-qr";
+          var img = document.createElement("img");
+          img.src = "images/vote_qr.svg";          // written beside the deck by install.sh
+          img.alt = "QR code that opens the class vote page";
+          var cap = document.createElement("div");
+          cap.className = "pq-cap";
+          cap.textContent = "Scan to vote";
+          qr.appendChild(img);
+          qr.appendChild(cap);
+          ensureCorner().appendChild(qr);
+        }
+        return qr;
+      }
+
+      // The stylesheet gives the last pill of a tagged title 26px of clearance,
+      // which is what a 16:9 screen needs. It is not enough on a taller one: the
+      // panel is fixed in the viewport while the title is drawn in the slide's
+      // own coordinates, and as the aspect ratio approaches the deck's 3:2 the
+      // slide scales up until the title runs under the panel (-11px at 1440x900,
+      // -28px at 1512x982, -80px at 1024x768). No static CSS value sees both
+      // coordinate systems, so the rest of the clearance is measured here, with
+      // the room's actual geometry, and re-measured when the window changes.
+      var PILL_GAP = 24;                                 // viewport px of air to leave
+      function fitPill(sec) {
+        var pill = sec.querySelector("h2 > .ex:last-child, h2 > .rd:last-child");
+        if (!pill || !corner) return;
+        pill.style.marginRight = "";                     // back to the stylesheet's 26px
+        var base = parseFloat(getComputedStyle(pill).marginRight) || 0;
+        var over = (pill.getBoundingClientRect().right + PILL_GAP) - corner.getBoundingClientRect().left;
+        if (over > 0) pill.style.marginRight = (base + over / (Reveal.getScale() || 1)) + "px";
+      }
+
+      function dropPill(sec) {
+        var pill = sec && sec.querySelector("h2 > .ex:last-child, h2 > .rd:last-child");
+        if (pill) pill.style.marginRight = "";
+      }
+
+      function clearBars(sec) {
+        sec.querySelectorAll(".poll-fill").forEach(function (n) { n.remove(); });
+        sec.querySelectorAll(OPTS).forEach(function (v) { v.classList.remove("poll-wrong", "poll-right"); });
+      }
+
+      // A letter and its count are joined by a non-breaking space, so the badge
+      // can only wrap between pairs. With a plain space the column broke "D 1"
+      // across two lines, leaving a bare "1" under the row.
+      function split(st) {
+        return st.opts.map(function (o) { return o + "\u00a0" + (st.counts[o] || 0); }).join("  ");
+      }
+
+      function paint(sec, st) {
+        // The column is 142px, so a revealed split wraps. Breaking before the
+        // total keeps "24 votes" whole on the last line instead of letting
+        // "votes" wrap off on its own.
+        ensureBadge().textContent = shown
+          ? split(st) + "\n" + st.total + " votes"
+          : st.total + (st.total === 1 ? " vote" : " votes");
+        badge.classList.remove("off");
+        clearBars(sec);
+        if (!shown) return;
+        sec.querySelectorAll(OPTS).forEach(function (v) {
+          var o = letterOf(v);
+          var n = st.counts[o] || 0;
+          var pct = st.total ? Math.round((n / st.total) * 100) : 0;
+          var fill = document.createElement("div");
+          fill.className = "poll-fill";
+          v.appendChild(fill);
+          requestAnimationFrame(function () { fill.style.width = pct + "%"; });
+          if (st.answer) v.classList.add(o === st.answer ? "poll-right" : "poll-wrong");
+        });
+      }
+
+      function tick() {
+        if (!current || DRIVEN) return;
+        var sec = current;
+        fetch(URL_BASE + "/s?r=" + encodeURIComponent(ROOM), { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (st) { if (current === sec) paint(sec, st); })
+          .catch(function () { if (badge) { badge.textContent = "no connection"; badge.classList.add("off"); } });
+      }
+
+      // The /reveal reply carries the state the worker just wrote, so paint from it.
+      // Asking /s instead races the write and paints a screen of zeros for one tick.
+      function toggle() {
+        if (!current) return;
+        var sec = current;
+        shown = !shown;
+        post("/reveal", { r: ROOM, k: key, on: shown })
+          .then(function (st) { if (current === sec) paint(sec, st); })
+          .catch(function () { tick(); });
+      }
+
+      // --- leaderboard ---------------------------------------------------------
+
+      function drawBoard(data) {
+        if (!board) return;
+        board.innerHTML = "";
+        var h = document.createElement("h3");
+        h.textContent = "Leaderboard";
+        board.appendChild(h);
+        if (data && data.since) {
+          var sub = document.createElement("div");
+          sub.className = "pb-since";
+          sub.textContent = "since " + new Date(data.since).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+          board.appendChild(sub);
+        }
+        var rows = (data && data.board) || [];
+        if (!rows.length) {
+          var p = document.createElement("div");
+          p.className = "pb-empty";
+          p.textContent = data ? "No scored answers yet." : "No connection.";
+          board.appendChild(p);
+          return;
+        }
+        var ol = document.createElement("ol");
+        rows.forEach(function (r) {
+          var li = document.createElement("li");
+          var a = document.createElement("span"); a.className = "pb-rank"; a.textContent = r.rank + ".";
+          var b = document.createElement("span"); b.className = "pb-name"; b.textContent = r.name;
+          var c = document.createElement("span"); c.className = "pb-score"; c.textContent = r.score;
+          li.appendChild(a); li.appendChild(b); li.appendChild(c);
+          ol.appendChild(li);
+        });
+        board.appendChild(ol);
+      }
+
+      function loadBoard() {
+        if (DRIVEN) return drawBoard({ board: [], since: 0 });
+        fetch(URL_BASE + "/board?r=" + encodeURIComponent(ROOM) + "&k=" + encodeURIComponent(key) + "&n=10", { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(drawBoard)
+          .catch(function () { drawBoard(null); });
+      }
+
+      function toggleBoard() {
+        if (board) {
+          board.remove(); board = null;
+          if (boardTimer) { clearInterval(boardTimer); boardTimer = null; }
+          return;
+        }
+        board = document.createElement("div");
+        board.className = "poll-board";
+        board.onclick = toggleBoard;
+        document.body.appendChild(board);
+        loadBoard();
+        boardTimer = setInterval(loadBoard, 3000);
+      }
+
+      // --- new class -----------------------------------------------------------
+
+      function toast(text, ms) {
+        if (!toastEl) {
+          toastEl = document.createElement("div");
+          toastEl.className = "poll-toast";
+          document.body.appendChild(toastEl);
+        }
+        toastEl.textContent = text;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          if (toastEl) { toastEl.remove(); toastEl = null; }
+        }, ms || 4000);
+      }
+
+      // Two presses, because one stray r should not wipe the standings mid-class.
+      function restart() {
+        if (Date.now() - armed > 4000) {
+          armed = Date.now();
+          toast("Start a new leaderboard? press r again", 4200);
+          return;
+        }
+        armed = 0;
+        post("/restart", { r: ROOM, k: key })
+          .then(function () {
+            toast("New class. Tallies and leaderboard start from now.", 3500);
+            if (board) loadBoard();
+            tick();
+          })
+          .catch(function () { toast("No connection: the leaderboard was not restarted.", 3500); });
+      }
+
+      // --- slide wiring --------------------------------------------------------
+
+      function leave() {
+        if (timer) { clearInterval(timer); timer = null; }
+        if (current) clearBars(current);
+        if (badge) { badge.remove(); badge = null; }
+        if (qr) { qr.remove(); qr = null; }
+        dropCorner();
+        dropPill(current);
+        var was = current;
+        current = null;
+        shown = false;
+        if (was) post("/close", { r: ROOM, k: key }).catch(function () {});
+      }
+
+      function enter(sec) {
+        current = sec;
+        shown = false;
+        ensureQR();                                // up before the worker answers, or if it never does
+        ensureBadge().textContent = "opening…";
+        fitPill(sec);                              // after the panel exists, so it can be measured
+        post("/open", {
+          r: ROOM, k: key, q: sec.dataset.poll, opts: letters(sec),
+          answer: sec.dataset.pollAnswer || null,
+        })
+          .then(function (st) {
+            if (current !== sec) return;
+            if (st.error) { badge.textContent = st.error; badge.classList.add("off"); return; }
+            paint(sec, st);
+            timer = setInterval(tick, 2500);
+          })
+          .catch(function () { if (badge) { badge.textContent = "no connection"; badge.classList.add("off"); } });
+      }
+
+      function onSlide(sec) {
+        if (current === sec) return;
+        if (current) leave();
+        if (sec && sec.dataset && sec.dataset.poll && letters(sec).length) enter(sec);
+      }
+
+      function hint() {
+        var sec = Reveal.getCurrentSlide();
+        var el = document.querySelector(".poll-hint");
+        if (!sec || !sec.dataset || !sec.dataset.poll) { if (el) { el.remove(); dropCorner(); } return; }
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "poll-badge off poll-hint";
+          ensureCorner().appendChild(el);
+        }
+        // The deployed deck has no key file, so this is what a student sees when
+        // they review a vote slide on the site. Keep it to a plain "not live"
+        // note and leave the cause in the tooltip, where it still tells the
+        // instructor what is wrong if the key goes missing in class.
+        el.textContent = "voting off";
+        el.title = "no poll_key.js beside the deck";
+      }
+
+      function start() {
+        if (!key) {
+          hint();
+          Reveal.on("slidechanged", hint);
+          return;
+        }
+        onSlide(Reveal.getCurrentSlide());
+        Reveal.on("slidechanged", function (e) { onSlide(e.currentSlide); });
+        Reveal.on("resize", function () { if (current) fitPill(current); });
+        if (Reveal.addKeyBinding) {
+          Reveal.addKeyBinding({ keyCode: 86, key: "V", description: "Show or hide the vote tally" }, toggle);
+          Reveal.addKeyBinding({ keyCode: 76, key: "L", description: "Show or hide the leaderboard" }, toggleBoard);
+          Reveal.addKeyBinding({ keyCode: 82, key: "R", description: "Press twice: new class, restart the leaderboard" }, restart);
+        } else {
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "v") toggle();
+            if (e.key === "l") toggleBoard();
+            if (e.key === "r") restart();
+          });
+        }
+        window.addEventListener("beforeunload", function () {
+          if (current && !DRIVEN) navigator.sendBeacon(URL_BASE + "/close", new Blob([JSON.stringify({ r: ROOM, k: key })], { type: "application/json" }));
+        });
+      }
+
+      (function wait() {
+        if (window.Reveal && Reveal.isReady && Reveal.isReady()) return start();
+        if (window.Reveal && Reveal.on) return Reveal.on("ready", start);
+        setTimeout(wait, 150);
+      })();
+    })();
+    </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
@@ -781,7 +1466,8 @@ Zechun (Jacob) Cao
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -790,8 +1476,69 @@ Zechun (Jacob) Cao
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -805,6 +1552,7 @@ Zechun (Jacob) Cao
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
