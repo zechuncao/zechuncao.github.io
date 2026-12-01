@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-11-18">
+<meta name="dcterms.date" content="2026-12-01">
 
 <title>TCP Congestion Control — Assignment 4</title>
 <style>
@@ -2449,86 +2449,6 @@ font-size: 0.92em;
 })();
 </script>
 
-  
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var head = document.getElementsByTagName("head")[0];
-      var link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.css";
-      head.appendChild(link);
-      
-      function renderMathElements() {
-        var mathElements = document.getElementsByClassName("math");
-        var macros = [];
-        for (var i = 0; i < mathElements.length; i++) {
-          var texText = mathElements[i].firstChild;
-          if (mathElements[i].tagName == "SPAN") {
-            if (window.katex) {
-              window.katex.render(texText.data, mathElements[i], {
-                displayMode: mathElements[i].classList.contains('display'),
-                throwOnError: false,
-                macros: macros,
-                fleqn: false
-              });
-            } else {
-              console.error("KaTeX has not been loaded correctly, as not found globally.");
-            }
-          }
-        }
-      }
-
-      var script = document.createElement("script");
-      script.src = "https://cdn.jsdelivr.net/npm/katex@0.13.11/dist/katex.min.js";
-      script.onload = renderMathElements;
-      
-      // Check for RequireJS and AMD detection as it conflicts with KaTeX loading.
-      if (typeof require === 'function' && typeof define === 'function' && define.amd) {
-        // Disable require.js AMD detection temporarily, as it conflicts with KaTeX loading using CommonJS
-        var disableAmdScript = document.createElement("script");
-        disableAmdScript.textContent = 'window._amd_backup = window.define.amd; window.define.amd = false;';
-        head.appendChild(disableAmdScript);
-        
-        // overwrite onload to restore Require.js AMD detection
-        script.onload = function() {
-          // Restore Require.js AMD detection
-          window.define.amd = window._amd_backup;
-          delete window._amd_backup;
-          renderMathElements();
-        };
-      }
-
-      head.appendChild(script);
-    });
-  </script>
-  
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -2582,7 +2502,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 18, 2026</p>
+      <p class="date">December 1, 2026</p>
     </div>
   </div>
   
@@ -2596,10 +2516,10 @@ window.Quarto = {
 
 <section id="what-this-assignment-covers" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-assignment-covers">What this assignment covers</h2>
-<p>Topic 5 gave the sender a third limit on how much it may have in flight. The receiver sets <code>rwnd</code> and the network sets nothing at all, so the sender has to work out <code>cwnd</code> for itself from what it can observe. Here you implement that rule, run it on a trace of events, and then measure what it does to a connection on a path you have slowed down and damaged on purpose.</p>
-<p>Nothing here needs the project’s transport. Your transport sends one segment at a time, so none of this is built into it.</p>
+<p>Topic 5 gave the sender a second limit on how much it may have in flight. The receiver sets <code>rwnd</code> and the network sets nothing at all, so the sender has to work out <code>cwnd</code> for itself from what it can observe. Here you implement that rule, run it on a trace of events, and then measure what it does to a connection on a path you have slowed down and added loss to.</p>
+<p>Nothing here needs the project’s transport. Yours sends one segment at a time, so it has no congestion window to reuse.</p>
 <p>Assignment 3’s two-VM setup is the setup for Part B and Part C. If you tore it down, instantiate the <code>network-vm</code> profile again with <strong>Number of VMs</strong> set to <strong>2</strong>, find the LAN interface with <code>ip -br addr</code>, and use that interface name in every <code>tc</code> command below.</p>
-<p><strong>Due Sunday, December 6, 11:59 PM.</strong> 100 points.</p>
+<p><strong>Due Monday, December 7, 11:59 PM.</strong> 100 points.</p>
 <section id="typing-in-this-page-or-printing-it" class="level3">
 <h3 class="anchored" data-anchor-id="typing-in-this-page-or-printing-it">Typing in this page, or printing it</h3>
 <p>You can type into the work boxes on this page. What you type is saved in this browser on this computer, so you can close the page and come back to where you left off. It is not sent anywhere and nobody else can see it, and clearing your browsing data erases it.</p>
@@ -2816,8 +2736,8 @@ ack</code></pre>
 <section id="b3-compare-5-points" class="level3">
 <h3 class="anchored" data-anchor-id="b3-compare-5-points">B3 — Compare (5 points)</h3>
 <p>A connection that loses segments at random rather than from a full buffer averages about</p>
-<p><span class="math display">\text{throughput} \approx \frac{1.22 \times \text{MSS}}{\text{RTT}\sqrt{L}}</span></p>
-<p>where <span class="math inline">L</span> is the fraction of segments lost. Work it out for both of your loss rates and compare with what you measured. Then say why 2% loss costs much less than four times what 0.5% costs.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">throughput</mtext><mo>≈</mo><mfrac><mrow><mn>1.22</mn><mo>×</mo><mtext mathvariant="normal">MSS</mtext></mrow><mrow><mtext mathvariant="normal">RTT</mtext><msqrt><mi>L</mi></msqrt></mrow></mfrac></mrow><annotation encoding="application/x-tex">\text{throughput} \approx \frac{1.22 \times \text{MSS}}{\text{RTT}\sqrt{L}}</annotation></semantics></math></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math> is the fraction of segments lost. Work it out for both of your loss rates and compare with what you measured. Then say why 2% loss costs much less than four times what 0.5% costs.</p>
 <div class="workbox" style="min-height:2.2in;">
 (B3: two predictions, the comparison, and one sentence)
 </div>
@@ -2865,7 +2785,7 @@ ack</code></pre>
 </section>
 <section id="what-to-submit" class="level2">
 <h2 class="anchored" data-anchor-id="what-to-submit">What to submit</h2>
-<p>Upload to Blackboard, before Sunday, December 6, 11:59 PM:</p>
+<p>Upload to Blackboard, before Monday, December 7, 11:59 PM:</p>
 <ol type="1">
 <li><strong>This packet with every box filled</strong>, as a PDF. Type into the boxes on the page and choose <strong>Save as PDF</strong> from the print dialog, or print it and scan your written copy.</li>
 <li><strong><code>cwnd.py</code></strong>, as a file on its own.</li>
