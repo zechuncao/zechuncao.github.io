@@ -289,8 +289,8 @@ Zechun (Jacob) Cao
 <p><strong>Unmarked — we do it in class, and the exam can still ask about it.</strong> No mark does not mean off the exam.</p>
 </div>
 </section>
-<section id="where-chapter-6-stopped" class="slide level2 cost-table long-title">
-<h2>Where Chapter 6 Stopped</h2>
+<section id="dictionary-implementation-costs" class="slide level2 cost-table long-title">
+<h2>Dictionary Implementation Costs</h2>
 <p>Worst case, <span class="math inline">\(n\)</span> entries, from Chapters 5 and 6.</p>
 <table class="caption-top">
 <thead>
@@ -2681,6 +2681,21 @@ Zechun (Jacob) Cao
       // code, not the badge, not the notice -- so printing switches the lot off.
       if (location.search.indexOf("print-pdf") >= 0) return;
 
+      // A browser under automation never touches the worker. deck_bottom_check.js
+      // loads this exact view -- local file, key beside it, no print-pdf -- and
+      // walks every slide to measure it, which is indistinguishable from teaching
+      // the deck: on 2026-12-01 a run over chapter 7 opened all 15 questions in
+      // the live csci2336 room, left ch7-heap-add90 open, and a phone still on the
+      // vote page answered it three minutes later.
+      //
+      // The layer still DRAWS -- QR, badge, panel, pill clearance -- because the
+      // check measures titles and ink against those, and a layer that returned
+      // early here would hide the next collision like the one chapter 2 slide 105
+      // had. Only the network goes away: post() resolves locally and the pollers
+      // do nothing. navigator.webdriver is set by puppeteer and headless Chrome
+      // and is false in a browser you open yourself.
+      var DRIVEN = !!navigator.webdriver;
+
       var local = location.protocol === "file:" ||
                   /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
       if (!key && !local) return;
@@ -2689,7 +2704,20 @@ Zechun (Jacob) Cao
       var qr = null, corner = null;
       var toastEl = null, toastTimer = null, armed = 0;
 
+      // What the worker would have replied, for a deck nobody is voting on.
+      function offlineState(on) {
+        var opts = current ? letters(current) : [];
+        var counts = {};
+        opts.forEach(function (o) { counts[o] = 0; });
+        return {
+          q: current ? current.dataset.poll : null, opts: opts, counts: counts,
+          open: 1, revealed: on ? 1 : 0, total: 0,
+          answer: on && current ? (current.dataset.pollAnswer || null) : null,
+        };
+      }
+
       function post(path, data) {
+        if (DRIVEN) return Promise.resolve(offlineState(path === "/reveal" && data && data.on));
         return fetch(URL_BASE + path, {
           method: "POST",
           headers: { "content-type": "application/json" },
@@ -2815,7 +2843,7 @@ Zechun (Jacob) Cao
       }
 
       function tick() {
-        if (!current) return;
+        if (!current || DRIVEN) return;
         var sec = current;
         fetch(URL_BASE + "/s?r=" + encodeURIComponent(ROOM), { cache: "no-store" })
           .then(function (r) { return r.json(); })
@@ -2869,6 +2897,7 @@ Zechun (Jacob) Cao
       }
 
       function loadBoard() {
+        if (DRIVEN) return drawBoard({ board: [], since: 0 });
         fetch(URL_BASE + "/board?r=" + encodeURIComponent(ROOM) + "&k=" + encodeURIComponent(key) + "&n=10", { cache: "no-store" })
           .then(function (r) { return r.json(); })
           .then(drawBoard)
@@ -2999,7 +3028,7 @@ Zechun (Jacob) Cao
           });
         }
         window.addEventListener("beforeunload", function () {
-          if (current) navigator.sendBeacon(URL_BASE + "/close", new Blob([JSON.stringify({ r: ROOM, k: key })], { type: "application/json" }));
+          if (current && !DRIVEN) navigator.sendBeacon(URL_BASE + "/close", new Blob([JSON.stringify({ r: ROOM, k: key })], { type: "application/json" }));
         });
       }
 
