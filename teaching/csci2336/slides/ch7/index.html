@@ -275,7 +275,7 @@ Zechun (Jacob) Cao
 <p>Scan the code to open the vote page, or type this address:</p>
 <p><span class="joinurl"><code>poll.zechuncao.workers.dev?r=csci2336</code></span></p>
 <p>Keep the page open for the whole class. The buttons become active when a vote slide is on the screen, and you can change your answer while the question is open.</p>
-<p>Votes are anonymous. A scored question asks for a nickname, and that nickname is what the leaderboard shows.</p>
+<p>Votes are anonymous. A scored question needs a nickname before you can vote; it is what the leaderboard shows.</p>
 </div></div>
 <!-- Written by poll/install.sh from poll/deck/poll_join.qmd. Edit it there. -->
 </section>
@@ -2501,8 +2501,9 @@ Zechun (Jacob) Cao
 
            ## Warm-Up: The Roster {data-poll="ch2-roster"}
 
-         Adding data-poll-answer makes it a scored question -- phones ask for a
-         nickname once, and the leaderboard ranks correct answers:
+         Adding data-poll-answer makes it a scored question -- a phone has to
+         give a nickname once before it can vote on one, and the leaderboard
+         ranks correct answers:
 
            ## Name the Set [Must Know]{.ex} {data-poll="ch2-name-the-set" data-poll-answer="C"}
 
@@ -2603,6 +2604,22 @@ Zechun (Jacob) Cao
         padding: 7px 7px 5px;                    /* white quiet zone, so the code still scans */
       }
       .poll-qr img { display: block; width: 100%; height: auto; }
+
+      /* A slide title ends where the panel begins. The Must Know and Reading
+         pills ride at the right end of the h2, and the h2 ends at the right
+         edge of the slide content -- x 1126 at 1280x720, which is exactly the
+         left edge of this panel. The pill and the vote badge therefore sit
+         flush, and from the back of the room they read as one overlapping
+         shape (CSCI 2322 chapter 2, slide 105, 2026-11-30). Give the pill
+         clearance on wired slides only, so an unwired slide's title keeps the
+         full width. It goes on the last pill, because a title may carry
+         Reading then Must Know and the gap belongs after the pair, not
+         between them. 26px of slide width is 24px on screen here, and it is
+         26px off the title's one-line budget: the six tagged vote slides in
+         that deck keep 192px of slack or better, against the 80px
+         deck_bottom_check.js calls tight. */
+      .reveal section[data-poll] h2 > .ex:last-child,
+      .reveal section[data-poll] h2 > .rd:last-child { margin-right: 26px; }
 
       /* The address on the join slide is there to be retyped by a student whose
          camera will not read the code, so it has to stay on one line: a URL
@@ -2738,6 +2755,29 @@ Zechun (Jacob) Cao
           ensureCorner().appendChild(qr);
         }
         return qr;
+      }
+
+      // The stylesheet gives the last pill of a tagged title 26px of clearance,
+      // which is what a 16:9 screen needs. It is not enough on a taller one: the
+      // panel is fixed in the viewport while the title is drawn in the slide's
+      // own coordinates, and as the aspect ratio approaches the deck's 3:2 the
+      // slide scales up until the title runs under the panel (-11px at 1440x900,
+      // -28px at 1512x982, -80px at 1024x768). No static CSS value sees both
+      // coordinate systems, so the rest of the clearance is measured here, with
+      // the room's actual geometry, and re-measured when the window changes.
+      var PILL_GAP = 24;                                 // viewport px of air to leave
+      function fitPill(sec) {
+        var pill = sec.querySelector("h2 > .ex:last-child, h2 > .rd:last-child");
+        if (!pill || !corner) return;
+        pill.style.marginRight = "";                     // back to the stylesheet's 26px
+        var base = parseFloat(getComputedStyle(pill).marginRight) || 0;
+        var over = (pill.getBoundingClientRect().right + PILL_GAP) - corner.getBoundingClientRect().left;
+        if (over > 0) pill.style.marginRight = (base + over / (Reveal.getScale() || 1)) + "px";
+      }
+
+      function dropPill(sec) {
+        var pill = sec && sec.querySelector("h2 > .ex:last-child, h2 > .rd:last-child");
+        if (pill) pill.style.marginRight = "";
       }
 
       function clearBars(sec) {
@@ -2889,6 +2929,7 @@ Zechun (Jacob) Cao
         if (badge) { badge.remove(); badge = null; }
         if (qr) { qr.remove(); qr = null; }
         dropCorner();
+        dropPill(current);
         var was = current;
         current = null;
         shown = false;
@@ -2900,6 +2941,7 @@ Zechun (Jacob) Cao
         shown = false;
         ensureQR();                                // up before the worker answers, or if it never does
         ensureBadge().textContent = "opening…";
+        fitPill(sec);                              // after the panel exists, so it can be measured
         post("/open", {
           r: ROOM, k: key, q: sec.dataset.poll, opts: letters(sec),
           answer: sec.dataset.pollAnswer || null,
@@ -2944,6 +2986,7 @@ Zechun (Jacob) Cao
         }
         onSlide(Reveal.getCurrentSlide());
         Reveal.on("slidechanged", function (e) { onSlide(e.currentSlide); });
+        Reveal.on("resize", function () { if (current) fitPill(current); });
         if (Reveal.addKeyBinding) {
           Reveal.addKeyBinding({ keyCode: 86, key: "V", description: "Show or hide the vote tally" }, toggle);
           Reveal.addKeyBinding({ keyCode: 76, key: "L", description: "Show or hide the leaderboard" }, toggleBoard);
