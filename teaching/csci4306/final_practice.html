@@ -2338,7 +2338,7 @@ deck gains or loses a slide before the cited one.
 </tr>
 </tbody>
 </table>
-<p>Twenty questions, every one worth 5 points, which is the same shape as the midterm. A careless circle in Part I costs the same as a missed short answer, so read the four options to the end before you mark one.</p>
+<p>This is the same shape as the midterm. A careless circle in Part I costs the same as a missed short answer, so read the four options to the end before you mark one.</p>
 <p>It covers <strong>Kurose &amp; Ross chapter 3</strong>, <strong>Assignments 3 and 4</strong>, and <strong>§1.6 and §2.2</strong> of chapters 1 and 2. Chapter 3 carries about 80 of the 100 points, and the two assignment questions are chapter 3 material asked through work you did yourself.</p>
 <p><strong>Chapters 4 through 8 are not on it.</strong> Neither are the <em>Read After Class</em> blocks at the end of each topic, nor §3.8, so nothing is asked about TCP CUBIC, QUIC, delay-based congestion control, or long fat pipes.</p>
 <p>Two things from chapters 1 and 2 are back, because the midterm barely reached them: the four ways into a network from §1.6, and §2.2 — HTTP message format, cookies, web caching, conditional GET, and HTTP/2 framing.</p>
@@ -2346,7 +2346,7 @@ deck gains or loses a slide before the cited one.
 <p>The exam is closed book. Bring a basic or scientific calculator. A phone is not a calculator and has to be put away. No notes, no textbook, no laptop.</p>
 <section id="how-to-use-this-page" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-use-this-page">How to use this page</h2>
-<p>Part 1 here is 25 multiple-choice questions and Part 2 is 13 short answers — more than the paper holds, and in the same two shapes, so working this page is working the exam.</p>
+<p>Part 1 here is 25 multiple-choice questions and Part 2 is 13 short answers, more than the paper holds and in the same two shapes.</p>
 <p>Each problem names the textbook section it comes from and the deck slides it is built on, so a problem you miss points straight at the slides to reread.</p>
 <p>Every problem has its answer under it, behind <strong>Show answer</strong>. Work the problem on paper before you open it.</p>
 </section>
@@ -2714,7 +2714,7 @@ deck gains or loses a slide before the cited one.
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>(b).</strong> In <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>/</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mtext mathvariant="normal">RTT</mtext><mo>+</mo><mi>L</mi><mi>/</mi><mi>R</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U = (L/R)/(\text{RTT} + L/R)</annotation></semantics></math> a faster link shrinks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">L/R</annotation></semantics></math>, so the fraction gets smaller. The sender still moves one segment per round trip, and the round trip did not change.</p>
-<p>What buys throughput here is more segments in flight, not a faster link.</p>
+<p>Utilization rises here only by putting more segments in flight.</p>
 </div>
 </div>
 </div>
@@ -2966,7 +2966,7 @@ deck gains or loses a slide before the cited one.
 <div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>(b).</strong> If the final ACK is lost, the other side resends its FIN, and only a side still in <code>TIME_WAIT</code> is there to answer it.</p>
-<p>The wait also drains the path: a segment from this connection that is still in flight dies before a new connection between the same two ports could mistake it for its own.</p>
+<p>The wait also clears old segments off the path: one from this connection that is still in flight expires before a new connection between the same two ports could mistake it for its own.</p>
 </div>
 </div>
 </div>
