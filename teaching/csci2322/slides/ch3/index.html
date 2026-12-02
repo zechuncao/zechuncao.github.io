@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Zechun (Jacob) Cao">
-  <title>Chapter 7 — Discrete Probability</title>
+  <title>Chapter 3 — Introduction to Discrete Probability</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -185,8 +185,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Chapter 7</h1>
-  <p class="subtitle">Discrete Probability</p>
+  <h1 class="title">Chapter 3</h1>
+  <p class="subtitle">Introduction to Discrete Probability</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -210,7 +210,7 @@ Zechun (Jacob) Cao
 </div></div>
 <!-- Written by poll/install.sh from poll/deck/poll_join.qmd. Edit it there. -->
 </section>
-<section id="warm-up-the-two-boxes" class="slide level2" data-poll="ch7-two-boxes">
+<section id="warm-up-the-two-boxes" class="slide level2" data-poll="ch3-two-boxes">
 <h2>Warm-Up: The Two Boxes</h2>
 <p>Box A holds <span class="math inline">\(3\)</span> red marbles and <span class="math inline">\(1\)</span> blue marble. Box B holds <span class="math inline">\(30\)</span> red marbles and <span class="math inline">\(10\)</span> blue marbles. You draw one marble without looking.</p>
 <p><span class="vote-prompt">Vote — which box gives you the better chance of red?</span></p>
@@ -242,7 +242,7 @@ Zechun (Jacob) Cao
 <p><strong>C.</strong> Box A is <span class="math inline">\(3\)</span> red out of <span class="math inline">\(4\)</span> marbles and Box B is <span class="math inline">\(30\)</span> out of <span class="math inline">\(40\)</span>. Both boxes are three quarters red. Counting only the red marbles gives <strong>B</strong>.</p>
 </div>
 </section>
-<section id="warm-up-two-dice" class="slide level2" data-poll="ch7-two-dice">
+<section id="warm-up-two-dice" class="slide level2" data-poll="ch3-two-dice">
 <h2>Warm-Up: Two Dice</h2>
 <p>You roll a red die and a blue die and write down both numbers.</p>
 <p><span class="vote-prompt">Vote — how many different results can you write down?</span></p>
@@ -277,7 +277,7 @@ Zechun (Jacob) Cao
 <section id="where-this-chapter-goes" class="slide level2">
 <h2>Where This Chapter Goes</h2>
 <ul>
-<li>An Introduction to Discrete Probability (7.1)
+<li>An Introduction to Discrete Probability (Rosen 7.1)
 <ul>
 <li>Experiments, sample spaces, and events</li>
 <li>Laplace’s definition of probability</li>
@@ -286,7 +286,7 @@ Zechun (Jacob) Cao
 <li>Unions of two events</li>
 </ul></li>
 </ul>
-<p>This chapter does not cover Sections 7.2, 7.3, or 7.4.</p>
+<p>This chapter does not cover Rosen Sections 7.2, 7.3, or 7.4.</p>
 </section>
 <section id="how-to-read-this-deck" class="slide level2">
 <h2>How to Read This Deck</h2>
@@ -301,8 +301,8 @@ Zechun (Jacob) Cao
 <p>A topic that takes several slides carries the mark on every one of them.</p>
 </div>
 </section>
-<section id="section-7.1" class="slide level2 center section-divider">
-<h2>Section 7.1</h2>
+<section id="rosen-7.1" class="slide level2 center section-divider">
+<h2>Rosen 7.1</h2>
 <p>An Introduction to Discrete Probability</p>
 </section>
 <section id="todays-plan" class="slide level2">
@@ -405,7 +405,7 @@ The six cells that hold a sum of 7
 </svg>
 </div></div>
 </section>
-<section id="at-least-one-five" class="slide level2" data-poll="ch7-at-least-one-five" data-poll-answer="C">
+<section id="at-least-one-five" class="slide level2" data-poll="ch3-at-least-one-five" data-poll-answer="C">
 <h2>At Least One Five</h2>
 <p><span class="vote-prompt">Vote — two dice are rolled. What is the probability that at least one of them shows a <span class="math inline">\(5\)</span>?</span></p>
 <div class="columns vote-row">
@@ -495,7 +495,7 @@ E and its complement in S
 <p><span class="math display">\[p(E) = 1 - \frac{1}{1024} = \frac{1023}{1024}.\]</span></p>
 </div>
 </section>
-<section id="at-least-one-head" class="slide level2" data-poll="ch7-at-least-one-head" data-poll-answer="C">
+<section id="at-least-one-head" class="slide level2" data-poll="ch3-at-least-one-head" data-poll-answer="C">
 <h2>At Least One Head</h2>
 <p><span class="vote-prompt">Vote — a fair coin is flipped <span class="math inline">\(4\)</span> times. What is the probability of at least one head?</span></p>
 <div class="columns vote-row">
@@ -554,7 +554,7 @@ The overlap counted twice and subtracted once
 <p><span class="math display">\[p(E_1 \cup E_2) = \frac{50}{100} + \frac{20}{100} - \frac{10}{100} = \frac{60}{100} = \frac{3}{5}.\]</span></p>
 </div>
 </section>
-<section id="divisible-by-3-or-7" class="slide level2" data-poll="ch7-div-3-or-7" data-poll-answer="A">
+<section id="divisible-by-3-or-7" class="slide level2" data-poll="ch3-div-3-or-7" data-poll-answer="A">
 <h2>Divisible by 3 or 7</h2>
 <p><span class="vote-prompt">Vote — an integer is picked at random from <span class="math inline">\(\{1, \ldots, 100\}\)</span>. What is the probability that it is divisible by <span class="math inline">\(3\)</span> or <span class="math inline">\(7\)</span>?</span></p>
 <div class="columns vote-row">
