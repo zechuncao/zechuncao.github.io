@@ -2514,9 +2514,16 @@ Zechun (Jacob) Cao
          slide carries the join QR code in its right margin, under the vote count
          and the same width as it, so a student who decides to join mid-question
          can still reach the page.
-           v   show or hide the tally (and tell the phones the answer)
+           v   show the tally, which also ends the voting on that question --
+               the phones are told the answer, so nothing more can be sent;
+               press it again to put the bars away, and the question stays closed
            l   show or hide the leaderboard
-           r   twice, to start a new class: tallies and board count from now on -->
+           r   twice, to start a new class: tallies and board count from now on,
+               and every question can be asked again
+
+         The badge carries the question's place in the deck -- Q7/15 -- and so
+         does every phone, so a phone that is a question behind shows it instead
+         of looking current. -->
 
     <style>
 
@@ -2711,7 +2718,8 @@ Zechun (Jacob) Cao
         opts.forEach(function (o) { counts[o] = 0; });
         return {
           q: current ? current.dataset.poll : null, opts: opts, counts: counts,
-          open: 1, revealed: on ? 1 : 0, total: 0,
+          open: on ? 0 : 1, revealed: on ? 1 : 0, done: on ? 1 : 0, total: 0,
+          qn: current ? place(current).n : 0, qof: place(current).of,
           answer: on && current ? (current.dataset.pollAnswer || null) : null,
         };
       }
@@ -2726,6 +2734,15 @@ Zechun (Jacob) Cao
       }
 
       var OPTS = ".vote, ul.choices > li";
+
+      // Which question this is, out of how many the deck asks. The phone shows
+      // the same pair, which is how a student can see that their phone is on the
+      // question the screen is on -- all fifteen of a chapter's question slides
+      // are titled "Question", so nothing else distinguishes them.
+      function place(sec) {
+        var all = [].slice.call(document.querySelectorAll("section[data-poll]"));
+        return { n: sec ? all.indexOf(sec) + 1 : 0, of: all.length };
+      }
 
       function letterOf(v) {
         var s = v.querySelector("strong, .k");
@@ -2823,10 +2840,15 @@ Zechun (Jacob) Cao
       function paint(sec, st) {
         // The column is 142px, so a revealed split wraps. Breaking before the
         // total keeps "24 votes" whole on the last line instead of letting
-        // "votes" wrap off on its own.
-        ensureBadge().textContent = shown
-          ? split(st) + "\n" + st.total + " votes"
-          : st.total + (st.total === 1 ? " vote" : " votes");
+        // "votes" wrap off on its own. The first line is the question's place in
+        // the deck, and it says "closed" for a question whose answer this room
+        // has already seen -- which is what a deck being taught a second time
+        // without pressing r looks like.
+        var where = (st.qn ? "Q" + st.qn + "/" + st.qof : "") + (st.done ? " closed" : "");
+        ensureBadge().textContent =
+          (where ? where + "\n" : "") +
+          (shown ? split(st) + "\n" : "") +
+          st.total + (st.total === 1 ? " vote" : " votes");
         badge.classList.remove("off");
         clearBars(sec);
         if (!shown) return;
@@ -2962,7 +2984,10 @@ Zechun (Jacob) Cao
         var was = current;
         current = null;
         shown = false;
-        if (was) post("/close", { r: ROOM, k: key }).catch(function () {});
+        // Named, because this close and the next slide's open are in flight at
+        // the same time: an unscoped one that arrived second closed the question
+        // that had just opened.
+        if (was) post("/close", { r: ROOM, k: key, q: was.dataset.poll }).catch(function () {});
       }
 
       function enter(sec) {
@@ -2971,13 +2996,22 @@ Zechun (Jacob) Cao
         ensureQR();                                // up before the worker answers, or if it never does
         ensureBadge().textContent = "opening…";
         fitPill(sec);                              // after the panel exists, so it can be measured
+        var at = place(sec);
         post("/open", {
           r: ROOM, k: key, q: sec.dataset.poll, opts: letters(sec),
           answer: sec.dataset.pollAnswer || null,
+          // The projector's clock. Leaving one slide and landing on the next are
+          // two requests in flight at once, and the worker drops the older one
+          // rather than letting them land out of order.
+          seq: Date.now(), n: at.n, of: at.of,
         })
           .then(function (st) {
             if (current !== sec) return;
             if (st.error) { badge.textContent = st.error; badge.classList.add("off"); return; }
+            // A question the room has already answered opens showing its result,
+            // so the bars go straight up rather than waiting for a v that would
+            // toggle them off.
+            shown = Boolean(st.revealed || st.done);
             paint(sec, st);
             timer = setInterval(tick, 2500);
           })
@@ -3028,7 +3062,7 @@ Zechun (Jacob) Cao
           });
         }
         window.addEventListener("beforeunload", function () {
-          if (current && !DRIVEN) navigator.sendBeacon(URL_BASE + "/close", new Blob([JSON.stringify({ r: ROOM, k: key })], { type: "application/json" }));
+          if (current && !DRIVEN) navigator.sendBeacon(URL_BASE + "/close", new Blob([JSON.stringify({ r: ROOM, k: key, q: current.dataset.poll })], { type: "application/json" }));
         });
       }
 
