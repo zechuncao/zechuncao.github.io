@@ -35957,7 +35957,7 @@ D  E   F
 <ol type="a">
 <li>Perform <code>removeMax</code> once. What is returned, and what is the array afterwards?</li>
 <li>Perform <code>removeMax</code> again. Same two questions.</li>
-<li><code>removeMax</code> moves the <strong>last</strong> entry to the root and sinks it, rather than promoting the larger child all the way up. Why the last entry?</li>
+<li><code>removeMax</code> moves the <strong>last</strong> entry to the root and calls <code>reheap</code> on it, rather than promoting the larger child all the way up. Why the last entry?</li>
 </ol>
 <div class="workbox" style="min-height:2.6in;">
 (Problem 19, parts (a)–(c))

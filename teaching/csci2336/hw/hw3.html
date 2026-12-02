@@ -2934,7 +2934,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><strong><code>getValue</code> on the sorted array</strong>, at <span class="math inline">O(\log n)</span>, is the only entry faster than <span class="math inline">O(n)</span>. Binary search needs an index it can compute, so it needs the array; the sorted <em>chain</em> has the order but has to walk to position <span class="math inline">\lfloor n/2 \rfloor</span> to find the middle, which costs <span class="math inline">O(n)</span> and defeats the halving.</p>
+<p><strong><code>getValue</code> on the sorted array</strong>, at <span class="math inline">O(\log n)</span>, is the only entry faster than <span class="math inline">O(n)</span>. Binary search needs an index it can compute, so it needs the array; the sorted <em>chain</em> has the order but has to walk to position <span class="math inline">\lfloor n/2 \rfloor</span> to find the middle. That walk costs <span class="math inline">O(n)</span>, so the halving saves nothing.</p>
 <p><strong>Every <code>add</code> is <span class="math inline">O(n)</span></strong> because a key already present must be replaced rather than stored twice, so <code>add</code> searches the whole structure before it inserts. Linking a new node at the head of a chain is <span class="math inline">O(1)</span> and appending to an unsorted array is <span class="math inline">O(1)</span> — but neither happens until the search has finished, and the search is what sets the order of growth. The sorted array then shifts entries on top of that.</p>
 </div>
 </div>
@@ -3877,7 +3877,7 @@ D  E   F
 <div id="callout-20" class="callout-20-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="a">
-<li>Each key goes in at the end and then swaps upward while it is larger than its parent.</li>
+<li>Each key goes in at the end and then bubbles up while it is larger than its parent.</li>
 </ol>
 <table class="caption-top table">
 <thead>
@@ -3944,7 +3944,7 @@ D  E   F
 <ol type="a">
 <li>Perform <code>removeMax</code> once. What is returned, and what is the array afterwards?</li>
 <li>Perform <code>removeMax</code> again. Same two questions.</li>
-<li><code>removeMax</code> moves the <strong>last</strong> entry to the root and sinks it, rather than promoting the larger child all the way up. Why the last entry?</li>
+<li><code>removeMax</code> moves the <strong>last</strong> entry to the root and calls <code>reheap</code> on it, rather than promoting the larger child all the way up. Why the last entry?</li>
 </ol>
 <div class="workbox" style="min-height:2.6in;">
 (Problem 19, parts (a)–(c))
@@ -3962,15 +3962,15 @@ D  E   F
 <div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="a">
-<li>Returns <strong>80</strong>. The last entry, 18, moves to the root and sinks: it is smaller than both 73 and 51, so it swaps with the larger, 73; then at index 1 it is smaller than 67 and 25, so it swaps with 67.</li>
+<li>Returns <strong>80</strong>. The last entry, 18, moves to the root, and <code>reheap</code> moves it down: it is smaller than both 73 and 51, so it swaps with the larger, 73; then at index 1 it is smaller than 67 and 25, so it swaps with 67.</li>
 </ol>
 <p>Result: <code>[73, 67, 51, 18, 25, 42, 30]</code>.</p>
 <ol start="2" type="a">
-<li>Returns <strong>73</strong>. The last entry, 30, moves to the root and sinks: it swaps with 67, and then at index 1 it is larger than both 18 and 25, so it stops.</li>
+<li>Returns <strong>73</strong>. The last entry, 30, moves to the root and <code>reheap</code> moves it down one level: it swaps with 67, and then at index 1 it is larger than both 18 and 25, so it stops.</li>
 </ol>
 <p>Result: <code>[67, 30, 51, 18, 25, 42]</code>.</p>
 <ol start="3" type="a">
-<li>Because the heap has to stay a <strong>complete</strong> tree. Removing the root leaves a hole at the top, and the only node that can disappear without putting a gap in the middle of the array is the last one — so the last entry is the one that fills the hole, and then sinks to a legal position. Promoting children up the tree instead would empty a slot somewhere in the middle, and the array representation depends on there being no such gap: it is what makes the children of <span class="math inline">i</span> live at <span class="math inline">2i+1</span> and <span class="math inline">2i+2</span>.</li>
+<li>Because the heap has to stay a <strong>complete</strong> tree. Removing the root leaves a hole at the top, and the only node that can disappear without putting a gap in the middle of the array is the last one — so the last entry is the one that fills the hole, and <code>reheap</code> then moves it down to a legal position. Promoting children up the tree instead would empty a slot somewhere in the middle, and the array representation depends on there being no such gap: it is what makes the children of <span class="math inline">i</span> live at <span class="math inline">2i+1</span> and <span class="math inline">2i+2</span>.</li>
 </ol>
 </div>
 </div>
