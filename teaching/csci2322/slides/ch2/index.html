@@ -210,7 +210,7 @@ Zechun (Jacob) Cao
 </div></div>
 <!-- Written by poll/install.sh from poll/deck/poll_join.qmd. Edit it there. -->
 </section>
-<section id="warm-up-the-roster" class="slide level2" data-poll="ch2-roster">
+<section id="warm-up-the-roster" class="slide level2" data-poll="ch2-roster" data-poll-answer="B">
 <h2>Warm-Up: The Roster</h2>
 <blockquote>
 <p><em>“The team is Ana, Ben, and Cleo.”</em></p>
@@ -230,7 +230,7 @@ Zechun (Jacob) Cao
 </div>
 </div></div>
 </section>
-<section id="warm-up-the-empty-folder" class="slide level2" data-poll="ch2-empty-folder">
+<section id="warm-up-the-empty-folder" class="slide level2" data-poll="ch2-empty-folder" data-poll-answer="B">
 <h2>Warm-Up: The Empty Folder</h2>
 <p>On your desktop sits an empty folder. Beside it sits a folder whose only contents are that empty folder.</p>
 <p><span class="vote-prompt">Vote — do those two folders hold the same thing?</span></p>
@@ -247,7 +247,7 @@ Zechun (Jacob) Cao
 </div>
 </div></div>
 </section>
-<section id="warm-up-the-playlist" class="slide level2" data-poll="ch2-playlist">
+<section id="warm-up-the-playlist" class="slide level2" data-poll="ch2-playlist" data-poll-answer="A">
 <h2>Warm-Up: The Playlist</h2>
 <p>Your first playlist holds three songs. Your second playlist holds those same three songs, and it also holds the first playlist.</p>
 <p><span class="vote-prompt">Vote — how many entries does the second playlist have?</span></p>
@@ -264,7 +264,7 @@ Zechun (Jacob) Cao
 </div>
 </div></div>
 </section>
-<section id="warm-up-one-member" class="slide level2">
+<section id="warm-up-one-member" class="slide level2" data-poll-reveal="ch2-roster ch2-empty-folder ch2-playlist">
 <h2>Warm-Up: One Member</h2>
 <p>All three questions turn on the same thing: what counts as one member.</p>
 <table class="caption-top">
@@ -1653,7 +1653,7 @@ Zechun (Jacob) Cao
 </div>
 </div></div>
 </section>
-<section id="which-region-1" class="slide level2">
+<section id="which-region-1" class="slide level2" data-poll-reveal="ch2-which-region">
 <h2>Which Region?</h2>
 <div class="fragment answer">
 <p><strong>B.</strong> A point in the shaded part is outside <span class="math inline">\(A\)</span> and outside <span class="math inline">\(B\)</span>, which is what <span class="math inline">\(\overline{A \cup B}\)</span> says.</p>
@@ -2328,7 +2328,7 @@ Zechun (Jacob) Cao
 <li>Floor, ceiling, and factorial</li>
 </ul>
 </section>
-<section id="warm-up-is-it-a-function" class="slide level2" data-poll="ch2-function-warmup">
+<section id="warm-up-is-it-a-function" class="slide level2" data-poll="ch2-function-warmup" data-poll-answer="B">
 <h2>Warm-Up: Is It a Function?</h2>
 <p>Each rule below is meant to send a student to a number.</p>
 <p><span class="vote-prompt">Vote — which one fails to be a function?</span></p>
@@ -3065,7 +3065,7 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
 <li>Summations and their closed forms</li>
 </ul>
 </section>
-<section id="warm-up-the-next-number" class="slide level2" data-poll="ch2-next-number">
+<section id="warm-up-the-next-number" class="slide level2" data-poll="ch2-next-number" data-poll-answer="B">
 <h2>Warm-Up: The Next Number</h2>
 <p>A list begins <span class="math inline">\(2, 6, 18, 54\)</span>.</p>
 <p><span class="vote-prompt">Vote — what is the next number?</span></p>
@@ -3597,9 +3597,16 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
          slide carries the join QR code in its right margin, under the vote count
          and the same width as it, so a student who decides to join mid-question
          can still reach the page.
-           v   show the tally, which also ends the voting on that question --
-               the phones are told the answer, so nothing more can be sent;
-               press it again to put the bars away, and the question stays closed
+
+         The slide's own answer going up is the reveal: showing a .answer block,
+         or the .pick option the data structures decks mark, fills the bars and
+         ends the voting. A slide whose answer lives elsewhere names the question
+         instead, and landing on it does the same --
+
+           ## Warm-Up: One Member {data-poll-reveal="ch2-roster ch2-empty-folder"}
+
+           v   the same reveal, for a slide that marks no answer; press it again
+               to put the bars away, and the question stays closed
            l   show or hide the leaderboard
            r   twice, to start a new class: tallies and board count from now on,
                and every question can be asked again
@@ -3958,13 +3965,54 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
 
       // The /reveal reply carries the state the worker just wrote, so paint from it.
       // Asking /s instead races the write and paints a screen of zeros for one tick.
-      function toggle() {
-        if (!current) return;
-        var sec = current;
-        shown = !shown;
-        post("/reveal", { r: ROOM, k: key, on: shown })
+      // The question is named rather than left to the worker's `state`, so a press
+      // that crosses the next slide's open cannot reveal the question that just
+      // arrived.
+      function setShown(on, sec) {
+        if (!sec) return;
+        shown = on;
+        post("/reveal", { r: ROOM, k: key, q: sec.dataset.poll, on: on })
           .then(function (st) { if (current === sec) paint(sec, st); })
           .catch(function () { tick(); });
+      }
+
+      function toggle() {
+        if (current) setShown(!shown, current);
+      }
+
+      // The answer going up on the slide *is* the reveal. Every vote slide already
+      // marks that moment -- a .answer block in the discrete decks, the .pick
+      // option in the data structures ones -- and until this listener existed the
+      // worker never heard about it: pressing the arrow key put the answer on the
+      // projector while the question stayed open, taking taps from anyone reading
+      // it, and stayed out of the leaderboard until someone remembered to press v.
+      // v is now only the manual path, for a slide that marks no answer.
+      var ANSWER = ".answer, .pick";
+
+      function answerFragment(el) {
+        if (!el || !el.closest) return false;
+        return Boolean(el.closest(ANSWER) || el.querySelector(ANSWER));
+      }
+
+      function onFragment(el, on) {
+        if (!current || !answerFragment(el)) return;
+        if (el.closest("section[data-poll]") !== current) return;
+        // A slide may mark more than one answer element, and v may have got there
+        // first. Either way the state is already what this would set.
+        if (shown === on) return;
+        setShown(on, current);
+      }
+
+      // A slide that answers questions the room has already walked past: landing
+      // on it shows those answers, which closes them and puts them on the
+      // leaderboard. Chapter 2 has both shapes -- "One Member" debriefs three
+      // warm-ups at once, and the second "Which Region?" carries the answer to the
+      // vote on the slide before it.
+      function revealNamed(sec) {
+        if (!sec || !sec.dataset || !sec.dataset.pollReveal) return;
+        sec.dataset.pollReveal.split(/[\s,]+/).forEach(function (q) {
+          if (q) post("/reveal", { r: ROOM, k: key, q: q, on: 1 }).catch(function () {});
+        });
       }
 
       // --- leaderboard ---------------------------------------------------------
@@ -4102,9 +4150,11 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
       }
 
       function onSlide(sec) {
-        if (current === sec) return;
-        if (current) leave();
-        if (sec && sec.dataset && sec.dataset.poll && letters(sec).length) enter(sec);
+        if (current !== sec) {
+          if (current) leave();
+          if (sec && sec.dataset && sec.dataset.poll && letters(sec).length) enter(sec);
+        }
+        revealNamed(sec);
       }
 
       function hint() {
@@ -4132,6 +4182,8 @@ f^{-1}(x) = \frac{x + 3}{5}.\]</span></p>
         }
         onSlide(Reveal.getCurrentSlide());
         Reveal.on("slidechanged", function (e) { onSlide(e.currentSlide); });
+        Reveal.on("fragmentshown", function (e) { onFragment(e.fragment, true); });
+        Reveal.on("fragmenthidden", function (e) { onFragment(e.fragment, false); });
         Reveal.on("resize", function () { if (current) fitPill(current); });
         if (Reveal.addKeyBinding) {
           Reveal.addKeyBinding({ keyCode: 86, key: "V", description: "Show or hide the vote tally" }, toggle);

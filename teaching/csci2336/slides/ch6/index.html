@@ -3161,9 +3161,16 @@ Zechun (Jacob) Cao
          slide carries the join QR code in its right margin, under the vote count
          and the same width as it, so a student who decides to join mid-question
          can still reach the page.
-           v   show the tally, which also ends the voting on that question --
-               the phones are told the answer, so nothing more can be sent;
-               press it again to put the bars away, and the question stays closed
+
+         The slide's own answer going up is the reveal: showing a .answer block,
+         or the .pick option the data structures decks mark, fills the bars and
+         ends the voting. A slide whose answer lives elsewhere names the question
+         instead, and landing on it does the same --
+
+           ## Warm-Up: One Member {data-poll-reveal="ch2-roster ch2-empty-folder"}
+
+           v   the same reveal, for a slide that marks no answer; press it again
+               to put the bars away, and the question stays closed
            l   show or hide the leaderboard
            r   twice, to start a new class: tallies and board count from now on,
                and every question can be asked again
@@ -3522,13 +3529,54 @@ Zechun (Jacob) Cao
 
       // The /reveal reply carries the state the worker just wrote, so paint from it.
       // Asking /s instead races the write and paints a screen of zeros for one tick.
-      function toggle() {
-        if (!current) return;
-        var sec = current;
-        shown = !shown;
-        post("/reveal", { r: ROOM, k: key, on: shown })
+      // The question is named rather than left to the worker's `state`, so a press
+      // that crosses the next slide's open cannot reveal the question that just
+      // arrived.
+      function setShown(on, sec) {
+        if (!sec) return;
+        shown = on;
+        post("/reveal", { r: ROOM, k: key, q: sec.dataset.poll, on: on })
           .then(function (st) { if (current === sec) paint(sec, st); })
           .catch(function () { tick(); });
+      }
+
+      function toggle() {
+        if (current) setShown(!shown, current);
+      }
+
+      // The answer going up on the slide *is* the reveal. Every vote slide already
+      // marks that moment -- a .answer block in the discrete decks, the .pick
+      // option in the data structures ones -- and until this listener existed the
+      // worker never heard about it: pressing the arrow key put the answer on the
+      // projector while the question stayed open, taking taps from anyone reading
+      // it, and stayed out of the leaderboard until someone remembered to press v.
+      // v is now only the manual path, for a slide that marks no answer.
+      var ANSWER = ".answer, .pick";
+
+      function answerFragment(el) {
+        if (!el || !el.closest) return false;
+        return Boolean(el.closest(ANSWER) || el.querySelector(ANSWER));
+      }
+
+      function onFragment(el, on) {
+        if (!current || !answerFragment(el)) return;
+        if (el.closest("section[data-poll]") !== current) return;
+        // A slide may mark more than one answer element, and v may have got there
+        // first. Either way the state is already what this would set.
+        if (shown === on) return;
+        setShown(on, current);
+      }
+
+      // A slide that answers questions the room has already walked past: landing
+      // on it shows those answers, which closes them and puts them on the
+      // leaderboard. Chapter 2 has both shapes -- "One Member" debriefs three
+      // warm-ups at once, and the second "Which Region?" carries the answer to the
+      // vote on the slide before it.
+      function revealNamed(sec) {
+        if (!sec || !sec.dataset || !sec.dataset.pollReveal) return;
+        sec.dataset.pollReveal.split(/[\s,]+/).forEach(function (q) {
+          if (q) post("/reveal", { r: ROOM, k: key, q: q, on: 1 }).catch(function () {});
+        });
       }
 
       // --- leaderboard ---------------------------------------------------------
@@ -3666,9 +3714,11 @@ Zechun (Jacob) Cao
       }
 
       function onSlide(sec) {
-        if (current === sec) return;
-        if (current) leave();
-        if (sec && sec.dataset && sec.dataset.poll && letters(sec).length) enter(sec);
+        if (current !== sec) {
+          if (current) leave();
+          if (sec && sec.dataset && sec.dataset.poll && letters(sec).length) enter(sec);
+        }
+        revealNamed(sec);
       }
 
       function hint() {
@@ -3696,6 +3746,8 @@ Zechun (Jacob) Cao
         }
         onSlide(Reveal.getCurrentSlide());
         Reveal.on("slidechanged", function (e) { onSlide(e.currentSlide); });
+        Reveal.on("fragmentshown", function (e) { onFragment(e.fragment, true); });
+        Reveal.on("fragmenthidden", function (e) { onFragment(e.fragment, false); });
         Reveal.on("resize", function () { if (current) fitPill(current); });
         if (Reveal.addKeyBinding) {
           Reveal.addKeyBinding({ keyCode: 86, key: "V", description: "Show or hide the vote tally" }, toggle);
