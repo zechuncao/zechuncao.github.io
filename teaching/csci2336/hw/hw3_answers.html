@@ -35592,8 +35592,7 @@ display: none;
   <li><a href="#part-6-balanced-search-trees" id="toc-part-6-balanced-search-trees" class="nav-link" data-scroll-target="#part-6-balanced-search-trees">Part 6 — Balanced Search Trees</a>
   <ul class="collapse">
   <li><a href="#problem-20-balance-factors" id="toc-problem-20-balance-factors" class="nav-link" data-scroll-target="#problem-20-balance-factors">Problem 20 — Balance factors</a></li>
-  <li><a href="#problem-21-name-the-case" id="toc-problem-21-name-the-case" class="nav-link" data-scroll-target="#problem-21-name-the-case">Problem 21 — Name the case</a></li>
-  <li><a href="#problem-22-an-avl-insertion-sequence" id="toc-problem-22-an-avl-insertion-sequence" class="nav-link" data-scroll-target="#problem-22-an-avl-insertion-sequence">Problem 22 — An AVL insertion sequence</a></li>
+  <li><a href="#problem-21-a-right-rotation-after-an-insertion" id="toc-problem-21-a-right-rotation-after-an-insertion" class="nav-link" data-scroll-target="#problem-21-a-right-rotation-after-an-insertion">Problem 21 — A right rotation after an insertion</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -36468,106 +36467,116 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="300" height="228" viewbox="0.00 0.00 248.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="300" height="228" viewbox="0.00 0.00 319.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
-<!-- pE -->
-<!-- pC -->
 <!-- A -->
-<g id="node3" class="node">
+<g id="node1" class="node">
 <title>A</title>
-<ellipse fill="none" stroke="black" cx="98.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="98.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">A</text>
+<ellipse fill="none" stroke="black" cx="133.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="133.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">A</text>
 </g>
 <!-- B -->
-<g id="node4" class="node">
+<g id="node2" class="node">
 <title>B</title>
-<ellipse fill="none" stroke="black" cx="69.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="69.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">B</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">B</text>
 </g>
-<!-- A&#45;&#45;B -->
+<!-- A&#45;&gt;B -->
 <g id="edge1" class="edge">
-<title>A--B</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M90.42,-178.62C86.4,-170.72 81.55,-161.19 77.53,-153.29" />
+<title>A-&gt;B</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M119.28,-183.24C106.65,-173.25 88.31,-158.72 75.7,-148.74" />
 </g>
+<!-- mA -->
+<!-- A&#45;&gt;mA -->
 <!-- C -->
-<g id="node5" class="node">
+<g id="node4" class="node">
 <title>C</title>
-<ellipse fill="none" stroke="black" cx="128.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="128.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">C</text>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">C</text>
 </g>
-<!-- A&#45;&#45;C -->
-<g id="edge2" class="edge">
-<title>A--C</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M106.86,-178.62C111.02,-170.72 116.03,-161.19 120.19,-153.29" />
+<!-- A&#45;&gt;C -->
+<g id="edge3" class="edge">
+<title>A-&gt;C</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M147.92,-183.24C160.72,-173.25 179.32,-158.72 192.11,-148.74" />
 </g>
 <!-- D -->
-<g id="node6" class="node">
+<g id="node5" class="node">
 <title>D</title>
 <ellipse fill="none" stroke="black" cx="18.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
 <text text-anchor="middle" x="18.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">D</text>
 </g>
-<!-- B&#45;&#45;D -->
-<g id="edge3" class="edge">
-<title>B--D</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M57.41,-121.99C49.28,-112.91 38.61,-100.98 30.5,-91.91" />
+<!-- B&#45;&gt;D -->
+<g id="edge4" class="edge">
+<title>B-&gt;D</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-121.12C44.08,-112.41 35.74,-101.35 29.2,-92.68" />
 </g>
+<!-- mB -->
+<!-- B&#45;&gt;mB -->
 <!-- E -->
 <g id="node7" class="node">
 <title>E</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">E</text>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">E</text>
 </g>
-<!-- B&#45;&#45;E -->
-<g id="edge4" class="edge">
-<title>B--E</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M71.94,-118.09C72.92,-111.15 74.04,-103.17 75.02,-96.2" />
+<!-- B&#45;&gt;E -->
+<g id="edge6" class="edge">
+<title>B-&gt;E</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-121.12C78.92,-112.41 87.26,-101.35 93.8,-92.68" />
 </g>
-<!-- C&#45;&#45;pC -->
+<!-- eCL -->
+<!-- C&#45;&gt;eCL -->
+<!-- mC -->
+<!-- C&#45;&gt;mC -->
 <!-- F -->
-<g id="node9" class="node">
+<g id="node13" class="node">
 <title>F</title>
-<ellipse fill="none" stroke="black" cx="167.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="167.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">F</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">F</text>
 </g>
-<!-- C&#45;&#45;F -->
-<g id="edge8" class="edge">
-<title>C--F</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M138.54,-120.82C144.32,-112.38 151.56,-101.8 157.36,-93.33" />
+<!-- C&#45;&gt;F -->
+<g id="edge12" class="edge">
+<title>C-&gt;F</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M217.35,-121.12C223.92,-112.41 232.26,-101.35 238.8,-92.68" />
 </g>
-<!-- E&#45;&#45;pE -->
 <!-- G -->
 <g id="node8" class="node">
 <title>G</title>
-<ellipse fill="none" stroke="black" cx="86.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="86.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">G</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">G</text>
 </g>
-<!-- E&#45;&#45;G -->
-<g id="edge5" class="edge">
-<title>E--G</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M80.25,-59.09C81.37,-52.02 82.65,-43.87 83.77,-36.8" />
+<!-- E&#45;&gt;G -->
+<g id="edge7" class="edge">
+<title>E-&gt;G</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-62.12C87.08,-53.41 78.74,-42.35 72.2,-33.68" />
 </g>
+<!-- mE -->
+<!-- E&#45;&gt;mE -->
+<!-- eER -->
+<!-- E&#45;&gt;eER -->
 <!-- H -->
-<g id="node10" class="node">
+<g id="node14" class="node">
 <title>H</title>
-<ellipse fill="none" stroke="black" cx="162.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="162.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">H</text>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">H</text>
 </g>
-<!-- F&#45;&#45;H -->
-<g id="edge9" class="edge">
-<title>F--H</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M165.95,-58.78C165.34,-51.85 164.64,-43.92 164.04,-37.02" />
+<!-- F&#45;&gt;H -->
+<g id="edge13" class="edge">
+<title>F-&gt;H</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M238.65,-62.12C232.08,-53.41 223.74,-42.35 217.2,-33.68" />
 </g>
+<!-- mF -->
+<!-- F&#45;&gt;mF -->
 <!-- I -->
-<g id="node11" class="node">
+<g id="node16" class="node">
 <title>I</title>
-<ellipse fill="none" stroke="black" cx="221.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="221.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">I</text>
+<ellipse fill="none" stroke="black" cx="292.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="292.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">I</text>
 </g>
-<!-- F&#45;&#45;I -->
-<g id="edge10" class="edge">
-<title>F--I</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M179.75,-63.57C188.47,-54.37 200.13,-42.05 208.92,-32.78" />
+<!-- F&#45;&gt;I -->
+<g id="edge15" class="edge">
+<title>F-&gt;I</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M260.35,-62.12C266.92,-53.41 275.26,-42.35 281.8,-33.68" />
 </g>
 </g>
 </svg>
@@ -36693,80 +36702,86 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="300" height="169" viewbox="0.00 0.00 222.00 163.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="300" height="169" viewbox="0.00 0.00 276.00 163.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 159)">
 <title>G</title>
 <!-- 50 -->
 <g id="node1" class="node">
 <title>50</title>
-<ellipse fill="none" stroke="black" cx="106.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="106.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">50</text>
+<ellipse fill="none" stroke="black" cx="133.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="133.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">50</text>
 </g>
 <!-- 30 -->
 <g id="node2" class="node">
 <title>30</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">30</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">30</text>
 </g>
-<!-- 50&#45;&#45;30 -->
+<!-- 50&#45;&gt;30 -->
 <g id="edge1" class="edge">
-<title>50--30</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M98.42,-119.62C94.4,-111.72 89.55,-102.19 85.53,-94.29" />
+<title>50-&gt;30</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M119.28,-124.24C106.65,-114.25 88.31,-99.72 75.7,-89.74" />
 </g>
+<!-- m50 -->
+<!-- 50&#45;&gt;m50 -->
 <!-- 70 -->
-<g id="node3" class="node">
+<g id="node4" class="node">
 <title>70</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">70</text>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">70</text>
 </g>
-<!-- 50&#45;&#45;70 -->
-<g id="edge2" class="edge">
-<title>50--70</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M114.86,-119.62C119.02,-111.72 124.03,-102.19 128.19,-94.29" />
+<!-- 50&#45;&gt;70 -->
+<g id="edge3" class="edge">
+<title>50-&gt;70</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M147.92,-124.24C160.72,-114.25 179.32,-99.72 192.11,-89.74" />
 </g>
 <!-- 20 -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>20</title>
 <ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
 <text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">20</text>
 </g>
-<!-- 30&#45;&#45;20 -->
-<g id="edge3" class="edge">
-<title>30--20</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M64.7,-64.13C54.94,-54.7 41.54,-41.76 31.69,-32.24" />
-</g>
-<!-- 45 -->
-<g id="node5" class="node">
-<title>45</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">45</text>
-</g>
-<!-- 30&#45;&#45;45 -->
+<!-- 30&#45;&gt;20 -->
 <g id="edge4" class="edge">
-<title>30--45</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M77.5,-58.78C77.5,-51.85 77.5,-43.92 77.5,-37.02" />
+<title>30-&gt;20</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
+</g>
+<!-- m30 -->
+<!-- 30&#45;&gt;m30 -->
+<!-- 45 -->
+<g id="node7" class="node">
+<title>45</title>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">45</text>
+</g>
+<!-- 30&#45;&gt;45 -->
+<g id="edge6" class="edge">
+<title>30-&gt;45</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-62.12C78.92,-53.41 87.26,-42.35 93.8,-33.68" />
 </g>
 <!-- 60 -->
-<g id="node6" class="node">
+<g id="node8" class="node">
 <title>60</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
+<ellipse fill="none" stroke="black" cx="163.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="163.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
 </g>
-<!-- 70&#45;&#45;60 -->
-<g id="edge5" class="edge">
-<title>70--60</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M136.5,-58.78C136.5,-51.85 136.5,-43.92 136.5,-37.02" />
+<!-- 70&#45;&gt;60 -->
+<g id="edge7" class="edge">
+<title>70-&gt;60</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M195.65,-62.12C189.08,-53.41 180.74,-42.35 174.2,-33.68" />
 </g>
+<!-- m70 -->
+<!-- 70&#45;&gt;m70 -->
 <!-- 80 -->
-<g id="node7" class="node">
+<g id="node10" class="node">
 <title>80</title>
-<ellipse fill="none" stroke="black" cx="195.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="195.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
 </g>
-<!-- 70&#45;&#45;80 -->
-<g id="edge6" class="edge">
-<title>70--80</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M149.3,-64.13C159.06,-54.7 172.46,-41.76 182.31,-32.24" />
+<!-- 70&#45;&gt;80 -->
+<g id="edge9" class="edge">
+<title>70-&gt;80</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M217.35,-62.12C223.92,-53.41 232.26,-42.35 238.8,-33.68" />
 </g>
 </g>
 </svg>
@@ -36816,37 +36831,38 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="374" height="228" viewbox="0.00 0.00 222.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="374" height="228" viewbox="0.00 0.00 362.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
-<!-- p66 -->
 <!-- 55 -->
-<g id="node2" class="node">
+<g id="node1" class="node">
 <title>55</title>
-<ellipse fill="none" stroke="black" cx="106.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="106.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
+<ellipse fill="none" stroke="black" cx="176.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="176.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
 </g>
 <!-- 28 -->
-<g id="node3" class="node">
+<g id="node2" class="node">
 <title>28</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">28</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">28</text>
 </g>
-<!-- 55&#45;&#45;28 -->
+<!-- 55&#45;&gt;28 -->
 <g id="edge1" class="edge">
-<title>55--28</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M98.42,-178.62C94.4,-170.72 89.55,-161.19 85.53,-153.29" />
+<title>55-&gt;28</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M160.02,-186.33C138.16,-175.5 99.79,-156.48 77.95,-145.65" />
 </g>
+<!-- m55 -->
+<!-- 55&#45;&gt;m55 -->
 <!-- 73 -->
 <g id="node4" class="node">
 <title>73</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
+<ellipse fill="none" stroke="black" cx="292.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="292.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
 </g>
-<!-- 55&#45;&#45;73 -->
-<g id="edge2" class="edge">
-<title>55--73</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M114.86,-178.62C119.02,-170.72 124.03,-161.19 128.19,-153.29" />
+<!-- 55&#45;&gt;73 -->
+<g id="edge3" class="edge">
+<title>55-&gt;73</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M193.12,-186.33C215.3,-175.44 254.32,-156.26 276.28,-145.47" />
 </g>
 <!-- 19 -->
 <g id="node5" class="node">
@@ -36854,78 +36870,87 @@ display: none;
 <ellipse fill="none" stroke="black" cx="18.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
 <text text-anchor="middle" x="18.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">19</text>
 </g>
-<!-- 28&#45;&#45;19 -->
-<g id="edge3" class="edge">
-<title>28--19</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M64.7,-123.13C54.94,-113.7 41.54,-100.76 31.69,-91.24" />
-</g>
-<!-- 41 -->
-<g id="node6" class="node">
-<title>41</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
-</g>
-<!-- 28&#45;&#45;41 -->
+<!-- 28&#45;&gt;19 -->
 <g id="edge4" class="edge">
-<title>28--41</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M77.5,-117.78C77.5,-110.85 77.5,-102.92 77.5,-96.02" />
+<title>28-&gt;19</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-121.12C44.08,-112.41 35.74,-101.35 29.2,-92.68" />
+</g>
+<!-- m28 -->
+<!-- 28&#45;&gt;m28 -->
+<!-- 41 -->
+<g id="node7" class="node">
+<title>41</title>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
+</g>
+<!-- 28&#45;&gt;41 -->
+<g id="edge6" class="edge">
+<title>28-&gt;41</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-121.12C78.92,-112.41 87.26,-101.35 93.8,-92.68" />
 </g>
 <!-- 66 -->
-<g id="node9" class="node">
+<g id="node11" class="node">
 <title>66</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">66</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">66</text>
 </g>
-<!-- 73&#45;&#45;66 -->
-<g id="edge7" class="edge">
-<title>73--66</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M136.5,-117.78C136.5,-110.85 136.5,-102.92 136.5,-96.02" />
+<!-- 73&#45;&gt;66 -->
+<g id="edge10" class="edge">
+<title>73-&gt;66</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M281.65,-121.12C275.08,-112.41 266.74,-101.35 260.2,-92.68" />
 </g>
+<!-- m73 -->
+<!-- 73&#45;&gt;m73 -->
 <!-- 88 -->
-<g id="node10" class="node">
+<g id="node13" class="node">
 <title>88</title>
-<ellipse fill="none" stroke="black" cx="195.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="195.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
+<ellipse fill="none" stroke="black" cx="335.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="335.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
 </g>
-<!-- 73&#45;&#45;88 -->
-<g id="edge8" class="edge">
-<title>73--88</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M149.3,-123.13C159.06,-113.7 172.46,-100.76 182.31,-91.24" />
+<!-- 73&#45;&gt;88 -->
+<g id="edge12" class="edge">
+<title>73-&gt;88</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M303.35,-121.12C309.92,-112.41 318.26,-101.35 324.8,-92.68" />
 </g>
 <!-- 34 -->
-<g id="node7" class="node">
-<title>34</title>
-<ellipse fill="none" stroke="black" cx="22.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="22.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
-</g>
-<!-- 41&#45;&#45;34 -->
-<g id="edge5" class="edge">
-<title>41--34</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M65.02,-63.57C56.02,-54.24 43.92,-41.7 34.93,-32.38" />
-</g>
-<!-- 47 -->
 <g id="node8" class="node">
+<title>34</title>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
+</g>
+<!-- 41&#45;&gt;34 -->
+<g id="edge7" class="edge">
+<title>41-&gt;34</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-62.12C87.08,-53.41 78.74,-42.35 72.2,-33.68" />
+</g>
+<!-- m41 -->
+<!-- 41&#45;&gt;m41 -->
+<!-- 47 -->
+<g id="node10" class="node">
 <title>47</title>
-<ellipse fill="none" stroke="black" cx="81.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="81.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
 </g>
-<!-- 41&#45;&#45;47 -->
-<g id="edge6" class="edge">
-<title>41--47</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M78.74,-58.78C79.23,-51.85 79.79,-43.92 80.27,-37.02" />
-</g>
-<!-- 66&#45;&#45;p66 -->
-<!-- 60 -->
-<g id="node11" class="node">
-<title>60</title>
-<ellipse fill="none" stroke="black" cx="175.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="175.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
-</g>
-<!-- 66&#45;&#45;60 -->
+<!-- 41&#45;&gt;47 -->
 <g id="edge9" class="edge">
-<title>66--60</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M146.54,-61.82C152.32,-53.38 159.56,-42.8 165.36,-34.33" />
+<title>41-&gt;47</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-62.12C121.92,-53.41 130.26,-42.35 136.8,-33.68" />
 </g>
+<!-- 60 -->
+<g id="node14" class="node">
+<title>60</title>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
+</g>
+<!-- 66&#45;&gt;60 -->
+<g id="edge13" class="edge">
+<title>66-&gt;60</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M238.65,-62.12C232.08,-53.41 223.74,-42.35 217.2,-33.68" />
+</g>
+<!-- m66 -->
+<!-- 66&#45;&gt;m66 -->
+<!-- e66R -->
+<!-- 66&#45;&gt;e66R -->
 </g>
 </svg>
 </div>
@@ -36998,107 +37023,117 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="300" height="228" viewbox="0.00 0.00 218.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="300" height="228" viewbox="0.00 0.00 362.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
-<!-- p28 -->
-<!-- p66 -->
 <!-- 55 -->
-<g id="node3" class="node">
+<g id="node1" class="node">
 <title>55</title>
-<ellipse fill="none" stroke="black" cx="102.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="102.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
+<ellipse fill="none" stroke="black" cx="176.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="176.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
 </g>
 <!-- 28 -->
-<g id="node4" class="node">
+<g id="node2" class="node">
 <title>28</title>
-<ellipse fill="none" stroke="black" cx="73.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="73.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">28</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">28</text>
 </g>
-<!-- 55&#45;&#45;28 -->
+<!-- 55&#45;&gt;28 -->
 <g id="edge1" class="edge">
-<title>55--28</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M94.42,-178.62C90.4,-170.72 85.55,-161.19 81.53,-153.29" />
+<title>55-&gt;28</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M160.02,-186.33C138.16,-175.5 99.79,-156.48 77.95,-145.65" />
 </g>
+<!-- m55 -->
+<!-- 55&#45;&gt;m55 -->
 <!-- 73 -->
-<g id="node5" class="node">
+<g id="node4" class="node">
 <title>73</title>
-<ellipse fill="none" stroke="black" cx="132.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="132.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
+<ellipse fill="none" stroke="black" cx="292.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="292.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
 </g>
-<!-- 55&#45;&#45;73 -->
-<g id="edge2" class="edge">
-<title>55--73</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M110.86,-178.62C115.02,-170.72 120.03,-161.19 124.19,-153.29" />
+<!-- 55&#45;&gt;73 -->
+<g id="edge3" class="edge">
+<title>55-&gt;73</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M193.12,-186.33C215.3,-175.44 254.32,-156.26 276.28,-145.47" />
 </g>
-<!-- 28&#45;&#45;p28 -->
+<!-- e28L -->
+<!-- 28&#45;&gt;e28L -->
+<!-- m28 -->
+<!-- 28&#45;&gt;m28 -->
 <!-- 41 -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>41</title>
-<ellipse fill="none" stroke="black" cx="73.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="73.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
 </g>
-<!-- 28&#45;&#45;41 -->
-<g id="edge4" class="edge">
-<title>28--41</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M73.5,-117.78C73.5,-110.85 73.5,-102.92 73.5,-96.02" />
+<!-- 28&#45;&gt;41 -->
+<g id="edge6" class="edge">
+<title>28-&gt;41</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-121.12C78.92,-112.41 87.26,-101.35 93.8,-92.68" />
 </g>
 <!-- 66 -->
-<g id="node9" class="node">
+<g id="node11" class="node">
 <title>66</title>
-<ellipse fill="none" stroke="black" cx="132.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="132.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">66</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">66</text>
 </g>
-<!-- 73&#45;&#45;66 -->
-<g id="edge7" class="edge">
-<title>73--66</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M132.5,-117.78C132.5,-110.85 132.5,-102.92 132.5,-96.02" />
+<!-- 73&#45;&gt;66 -->
+<g id="edge10" class="edge">
+<title>73-&gt;66</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M281.65,-121.12C275.08,-112.41 266.74,-101.35 260.2,-92.68" />
 </g>
+<!-- m73 -->
+<!-- 73&#45;&gt;m73 -->
 <!-- 88 -->
-<g id="node10" class="node">
+<g id="node13" class="node">
 <title>88</title>
-<ellipse fill="none" stroke="black" cx="191.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="191.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
+<ellipse fill="none" stroke="black" cx="335.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="335.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
 </g>
-<!-- 73&#45;&#45;88 -->
-<g id="edge8" class="edge">
-<title>73--88</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M145.3,-123.13C155.06,-113.7 168.46,-100.76 178.31,-91.24" />
+<!-- 73&#45;&gt;88 -->
+<g id="edge12" class="edge">
+<title>73-&gt;88</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M303.35,-121.12C309.92,-112.41 318.26,-101.35 324.8,-92.68" />
 </g>
 <!-- 34 -->
-<g id="node7" class="node">
-<title>34</title>
-<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
-</g>
-<!-- 41&#45;&#45;34 -->
-<g id="edge5" class="edge">
-<title>41--34</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M61.02,-63.57C52.02,-54.24 39.92,-41.7 30.93,-32.38" />
-</g>
-<!-- 47 -->
 <g id="node8" class="node">
+<title>34</title>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
+</g>
+<!-- 41&#45;&gt;34 -->
+<g id="edge7" class="edge">
+<title>41-&gt;34</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-62.12C87.08,-53.41 78.74,-42.35 72.2,-33.68" />
+</g>
+<!-- m41 -->
+<!-- 41&#45;&gt;m41 -->
+<!-- 47 -->
+<g id="node10" class="node">
 <title>47</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
 </g>
-<!-- 41&#45;&#45;47 -->
-<g id="edge6" class="edge">
-<title>41--47</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M74.74,-58.78C75.23,-51.85 75.79,-43.92 76.27,-37.02" />
-</g>
-<!-- 66&#45;&#45;p66 -->
-<!-- 60 -->
-<g id="node11" class="node">
-<title>60</title>
-<ellipse fill="none" stroke="black" cx="171.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="171.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
-</g>
-<!-- 66&#45;&#45;60 -->
+<!-- 41&#45;&gt;47 -->
 <g id="edge9" class="edge">
-<title>66--60</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M142.54,-61.82C148.32,-53.38 155.56,-42.8 161.36,-34.33" />
+<title>41-&gt;47</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-62.12C121.92,-53.41 130.26,-42.35 136.8,-33.68" />
 </g>
+<!-- 60 -->
+<g id="node14" class="node">
+<title>60</title>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
+</g>
+<!-- 66&#45;&gt;60 -->
+<g id="edge13" class="edge">
+<title>66-&gt;60</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M238.65,-62.12C232.08,-53.41 223.74,-42.35 217.2,-33.68" />
+</g>
+<!-- m66 -->
+<!-- 66&#45;&gt;m66 -->
+<!-- e66R -->
+<!-- 66&#45;&gt;e66R -->
 </g>
 </svg>
 </div>
@@ -37114,102 +37149,110 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="374" height="228" viewbox="0.00 0.00 222.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="374" height="228" viewbox="0.00 0.00 276.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
 <!-- 55 -->
 <g id="node1" class="node">
 <title>55</title>
-<ellipse fill="none" stroke="black" cx="106.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="106.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
+<ellipse fill="none" stroke="black" cx="133.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="133.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
 </g>
 <!-- 28 -->
 <g id="node2" class="node">
 <title>28</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">28</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">28</text>
 </g>
-<!-- 55&#45;&#45;28 -->
+<!-- 55&#45;&gt;28 -->
 <g id="edge1" class="edge">
-<title>55--28</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M98.42,-178.62C94.4,-170.72 89.55,-161.19 85.53,-153.29" />
+<title>55-&gt;28</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M119.28,-183.24C106.65,-173.25 88.31,-158.72 75.7,-148.74" />
 </g>
+<!-- m55 -->
+<!-- 55&#45;&gt;m55 -->
 <!-- 73 -->
-<g id="node3" class="node">
+<g id="node4" class="node">
 <title>73</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
 </g>
-<!-- 55&#45;&#45;73 -->
-<g id="edge2" class="edge">
-<title>55--73</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M114.86,-178.62C119.02,-170.72 124.03,-161.19 128.19,-153.29" />
+<!-- 55&#45;&gt;73 -->
+<g id="edge3" class="edge">
+<title>55-&gt;73</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M147.92,-183.24C160.72,-173.25 179.32,-158.72 192.11,-148.74" />
 </g>
 <!-- 19 -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>19</title>
 <ellipse fill="none" stroke="black" cx="18.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
 <text text-anchor="middle" x="18.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">19</text>
 </g>
-<!-- 28&#45;&#45;19 -->
-<g id="edge3" class="edge">
-<title>28--19</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M64.7,-123.13C54.94,-113.7 41.54,-100.76 31.69,-91.24" />
-</g>
-<!-- 41 -->
-<g id="node5" class="node">
-<title>41</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
-</g>
-<!-- 28&#45;&#45;41 -->
+<!-- 28&#45;&gt;19 -->
 <g id="edge4" class="edge">
-<title>28--41</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M77.5,-117.78C77.5,-110.85 77.5,-102.92 77.5,-96.02" />
+<title>28-&gt;19</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-121.12C44.08,-112.41 35.74,-101.35 29.2,-92.68" />
+</g>
+<!-- m28 -->
+<!-- 28&#45;&gt;m28 -->
+<!-- 41 -->
+<g id="node7" class="node">
+<title>41</title>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
+</g>
+<!-- 28&#45;&gt;41 -->
+<g id="edge6" class="edge">
+<title>28-&gt;41</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-121.12C78.92,-112.41 87.26,-101.35 93.8,-92.68" />
 </g>
 <!-- 60 -->
-<g id="node8" class="node">
+<g id="node11" class="node">
 <title>60</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
+<ellipse fill="none" stroke="black" cx="163.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="163.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
 </g>
-<!-- 73&#45;&#45;60 -->
-<g id="edge7" class="edge">
-<title>73--60</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M136.5,-117.78C136.5,-110.85 136.5,-102.92 136.5,-96.02" />
+<!-- 73&#45;&gt;60 -->
+<g id="edge10" class="edge">
+<title>73-&gt;60</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M195.65,-121.12C189.08,-112.41 180.74,-101.35 174.2,-92.68" />
 </g>
+<!-- m73 -->
+<!-- 73&#45;&gt;m73 -->
 <!-- 88 -->
-<g id="node9" class="node">
+<g id="node13" class="node">
 <title>88</title>
-<ellipse fill="none" stroke="black" cx="195.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="195.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
 </g>
-<!-- 73&#45;&#45;88 -->
-<g id="edge8" class="edge">
-<title>73--88</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M149.3,-123.13C159.06,-113.7 172.46,-100.76 182.31,-91.24" />
+<!-- 73&#45;&gt;88 -->
+<g id="edge12" class="edge">
+<title>73-&gt;88</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M217.35,-121.12C223.92,-112.41 232.26,-101.35 238.8,-92.68" />
 </g>
 <!-- 34 -->
-<g id="node6" class="node">
+<g id="node8" class="node">
 <title>34</title>
-<ellipse fill="none" stroke="black" cx="47.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="47.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
 </g>
-<!-- 41&#45;&#45;34 -->
-<g id="edge5" class="edge">
-<title>41--34</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M69.14,-60.62C64.98,-52.72 59.97,-43.19 55.81,-35.29" />
+<!-- 41&#45;&gt;34 -->
+<g id="edge7" class="edge">
+<title>41-&gt;34</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-62.12C87.08,-53.41 78.74,-42.35 72.2,-33.68" />
 </g>
+<!-- m41 -->
+<!-- 41&#45;&gt;m41 -->
 <!-- 47 -->
-<g id="node7" class="node">
+<g id="node10" class="node">
 <title>47</title>
-<ellipse fill="none" stroke="black" cx="106.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="106.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
 </g>
-<!-- 41&#45;&#45;47 -->
-<g id="edge6" class="edge">
-<title>41--47</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M85.58,-60.62C89.6,-52.72 94.45,-43.19 98.47,-35.29" />
+<!-- 41&#45;&gt;47 -->
+<g id="edge9" class="edge">
+<title>41-&gt;47</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-62.12C121.92,-53.41 130.26,-42.35 136.8,-33.68" />
 </g>
 </g>
 </svg>
@@ -37226,107 +37269,117 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="300" height="228" viewbox="0.00 0.00 222.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="300" height="228" viewbox="0.00 0.00 362.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
-<!-- p41 -->
-<!-- p66 -->
 <!-- 55 -->
-<g id="node3" class="node">
+<g id="node1" class="node">
 <title>55</title>
-<ellipse fill="none" stroke="black" cx="106.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="106.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
+<ellipse fill="none" stroke="black" cx="176.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="176.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">55</text>
 </g>
 <!-- 34 -->
-<g id="node4" class="node">
+<g id="node2" class="node">
 <title>34</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">34</text>
 </g>
-<!-- 55&#45;&#45;34 -->
+<!-- 55&#45;&gt;34 -->
 <g id="edge1" class="edge">
-<title>55--34</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M98.42,-178.62C94.4,-170.72 89.55,-161.19 85.53,-153.29" />
+<title>55-&gt;34</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M160.02,-186.33C138.16,-175.5 99.79,-156.48 77.95,-145.65" />
 </g>
+<!-- m55 -->
+<!-- 55&#45;&gt;m55 -->
 <!-- 73 -->
-<g id="node5" class="node">
+<g id="node4" class="node">
 <title>73</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
+<ellipse fill="none" stroke="black" cx="292.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="292.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
 </g>
-<!-- 55&#45;&#45;73 -->
-<g id="edge2" class="edge">
-<title>55--73</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M114.86,-178.62C119.02,-170.72 124.03,-161.19 128.19,-153.29" />
+<!-- 55&#45;&gt;73 -->
+<g id="edge3" class="edge">
+<title>55-&gt;73</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M193.12,-186.33C215.3,-175.44 254.32,-156.26 276.28,-145.47" />
 </g>
 <!-- 19 -->
-<g id="node6" class="node">
+<g id="node5" class="node">
 <title>19</title>
 <ellipse fill="none" stroke="black" cx="18.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
 <text text-anchor="middle" x="18.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">19</text>
 </g>
-<!-- 34&#45;&#45;19 -->
-<g id="edge3" class="edge">
-<title>34--19</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M64.7,-123.13C54.94,-113.7 41.54,-100.76 31.69,-91.24" />
+<!-- 34&#45;&gt;19 -->
+<g id="edge4" class="edge">
+<title>34-&gt;19</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-121.12C44.08,-112.41 35.74,-101.35 29.2,-92.68" />
 </g>
+<!-- m34 -->
+<!-- 34&#45;&gt;m34 -->
 <!-- 41 -->
 <g id="node7" class="node">
 <title>41</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">41</text>
 </g>
-<!-- 34&#45;&#45;41 -->
-<g id="edge4" class="edge">
-<title>34--41</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M77.5,-117.78C77.5,-110.85 77.5,-102.92 77.5,-96.02" />
+<!-- 34&#45;&gt;41 -->
+<g id="edge6" class="edge">
+<title>34-&gt;41</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-121.12C78.92,-112.41 87.26,-101.35 93.8,-92.68" />
 </g>
 <!-- 66 -->
-<g id="node9" class="node">
-<title>66</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">66</text>
-</g>
-<!-- 73&#45;&#45;66 -->
-<g id="edge7" class="edge">
-<title>73--66</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M136.5,-117.78C136.5,-110.85 136.5,-102.92 136.5,-96.02" />
-</g>
-<!-- 88 -->
-<g id="node10" class="node">
-<title>88</title>
-<ellipse fill="none" stroke="black" cx="195.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="195.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
-</g>
-<!-- 73&#45;&#45;88 -->
-<g id="edge8" class="edge">
-<title>73--88</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M149.3,-123.13C159.06,-113.7 172.46,-100.76 182.31,-91.24" />
-</g>
-<!-- 41&#45;&#45;p41 -->
-<!-- 47 -->
-<g id="node8" class="node">
-<title>47</title>
-<ellipse fill="none" stroke="black" cx="81.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="81.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
-</g>
-<!-- 41&#45;&#45;47 -->
-<g id="edge6" class="edge">
-<title>41--47</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M78.74,-58.78C79.23,-51.85 79.79,-43.92 80.27,-37.02" />
-</g>
-<!-- 66&#45;&#45;p66 -->
-<!-- 60 -->
 <g id="node11" class="node">
-<title>60</title>
-<ellipse fill="none" stroke="black" cx="175.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="175.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
+<title>66</title>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">66</text>
 </g>
-<!-- 66&#45;&#45;60 -->
+<!-- 73&#45;&gt;66 -->
+<g id="edge10" class="edge">
+<title>73-&gt;66</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M281.65,-121.12C275.08,-112.41 266.74,-101.35 260.2,-92.68" />
+</g>
+<!-- m73 -->
+<!-- 73&#45;&gt;m73 -->
+<!-- 88 -->
+<g id="node13" class="node">
+<title>88</title>
+<ellipse fill="none" stroke="black" cx="335.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="335.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">88</text>
+</g>
+<!-- 73&#45;&gt;88 -->
+<g id="edge12" class="edge">
+<title>73-&gt;88</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M303.35,-121.12C309.92,-112.41 318.26,-101.35 324.8,-92.68" />
+</g>
+<!-- e41L -->
+<!-- 41&#45;&gt;e41L -->
+<!-- m41 -->
+<!-- 41&#45;&gt;m41 -->
+<!-- 47 -->
+<g id="node10" class="node">
+<title>47</title>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">47</text>
+</g>
+<!-- 41&#45;&gt;47 -->
 <g id="edge9" class="edge">
-<title>66--60</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M146.54,-61.82C152.32,-53.38 159.56,-42.8 165.36,-34.33" />
+<title>41-&gt;47</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-62.12C121.92,-53.41 130.26,-42.35 136.8,-33.68" />
 </g>
+<!-- 60 -->
+<g id="node14" class="node">
+<title>60</title>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
+</g>
+<!-- 66&#45;&gt;60 -->
+<g id="edge13" class="edge">
+<title>66-&gt;60</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M238.65,-62.12C232.08,-53.41 223.74,-42.35 217.2,-33.68" />
+</g>
+<!-- m66 -->
+<!-- 66&#45;&gt;m66 -->
+<!-- e66R -->
+<!-- 66&#45;&gt;e66R -->
 </g>
 </svg>
 </div>
@@ -37372,80 +37425,86 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="300" height="169" viewbox="0.00 0.00 222.00 163.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="300" height="169" viewbox="0.00 0.00 276.00 163.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 159)">
 <title>G</title>
 <!-- 42 -->
 <g id="node1" class="node">
 <title>42</title>
-<ellipse fill="none" stroke="black" cx="106.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="106.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">42</text>
+<ellipse fill="none" stroke="black" cx="133.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="133.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">42</text>
 </g>
 <!-- 23 -->
 <g id="node2" class="node">
 <title>23</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">23</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">23</text>
 </g>
-<!-- 42&#45;&#45;23 -->
+<!-- 42&#45;&gt;23 -->
 <g id="edge1" class="edge">
-<title>42--23</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M98.42,-119.62C94.4,-111.72 89.55,-102.19 85.53,-94.29" />
+<title>42-&gt;23</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M119.28,-124.24C106.65,-114.25 88.31,-99.72 75.7,-89.74" />
 </g>
+<!-- m42 -->
+<!-- 42&#45;&gt;m42 -->
 <!-- 61 -->
-<g id="node3" class="node">
+<g id="node4" class="node">
 <title>61</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">61</text>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">61</text>
 </g>
-<!-- 42&#45;&#45;61 -->
-<g id="edge2" class="edge">
-<title>42--61</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M114.86,-119.62C119.02,-111.72 124.03,-102.19 128.19,-94.29" />
+<!-- 42&#45;&gt;61 -->
+<g id="edge3" class="edge">
+<title>42-&gt;61</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M147.92,-124.24C160.72,-114.25 179.32,-99.72 192.11,-89.74" />
 </g>
 <!-- 14 -->
-<g id="node4" class="node">
+<g id="node5" class="node">
 <title>14</title>
 <ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
 <text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">14</text>
 </g>
-<!-- 23&#45;&#45;14 -->
-<g id="edge3" class="edge">
-<title>23--14</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M64.7,-64.13C54.94,-54.7 41.54,-41.76 31.69,-32.24" />
-</g>
-<!-- 35 -->
-<g id="node5" class="node">
-<title>35</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">35</text>
-</g>
-<!-- 23&#45;&#45;35 -->
+<!-- 23&#45;&gt;14 -->
 <g id="edge4" class="edge">
-<title>23--35</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M77.5,-58.78C77.5,-51.85 77.5,-43.92 77.5,-37.02" />
+<title>23-&gt;14</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
+</g>
+<!-- m23 -->
+<!-- 23&#45;&gt;m23 -->
+<!-- 35 -->
+<g id="node7" class="node">
+<title>35</title>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">35</text>
+</g>
+<!-- 23&#45;&gt;35 -->
+<g id="edge6" class="edge">
+<title>23-&gt;35</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-62.12C78.92,-53.41 87.26,-42.35 93.8,-33.68" />
 </g>
 <!-- 56 -->
-<g id="node6" class="node">
+<g id="node8" class="node">
 <title>56</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">56</text>
+<ellipse fill="none" stroke="black" cx="163.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="163.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">56</text>
 </g>
-<!-- 61&#45;&#45;56 -->
-<g id="edge5" class="edge">
-<title>61--56</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M136.5,-58.78C136.5,-51.85 136.5,-43.92 136.5,-37.02" />
+<!-- 61&#45;&gt;56 -->
+<g id="edge7" class="edge">
+<title>61-&gt;56</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M195.65,-62.12C189.08,-53.41 180.74,-42.35 174.2,-33.68" />
 </g>
+<!-- m61 -->
+<!-- 61&#45;&gt;m61 -->
 <!-- 78 -->
-<g id="node7" class="node">
+<g id="node10" class="node">
 <title>78</title>
-<ellipse fill="none" stroke="black" cx="195.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="195.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">78</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">78</text>
 </g>
-<!-- 61&#45;&#45;78 -->
-<g id="edge6" class="edge">
-<title>61--78</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M149.3,-64.13C159.06,-54.7 172.46,-41.76 182.31,-32.24" />
+<!-- 61&#45;&gt;78 -->
+<g id="edge9" class="edge">
+<title>61-&gt;78</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M217.35,-62.12C223.92,-53.41 232.26,-42.35 238.8,-33.68" />
 </g>
 </g>
 </svg>
@@ -37573,94 +37632,102 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="300" height="228" viewbox="0.00 0.00 226.50 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="300" height="228" viewbox="0.00 0.00 319.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
-<!-- p67 -->
 <!-- 80 -->
-<g id="node2" class="node">
+<g id="node1" class="node">
 <title>80</title>
-<ellipse fill="none" stroke="black" cx="111" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="111" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
+<ellipse fill="none" stroke="black" cx="176.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="176.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
 </g>
 <!-- 73 -->
-<g id="node3" class="node">
+<g id="node2" class="node">
 <title>73</title>
-<ellipse fill="none" stroke="black" cx="82" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="82" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">73</text>
 </g>
-<!-- 80&#45;&#45;73 -->
+<!-- 80&#45;&gt;73 -->
 <g id="edge1" class="edge">
-<title>80--73</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M102.92,-178.62C98.9,-170.72 94.05,-161.19 90.03,-153.29" />
+<title>80-&gt;73</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M162.28,-183.24C149.65,-173.25 131.31,-158.72 118.7,-148.74" />
 </g>
+<!-- m80 -->
+<!-- 80&#45;&gt;m80 -->
 <!-- 51 -->
 <g id="node4" class="node">
 <title>51</title>
-<ellipse fill="none" stroke="black" cx="141" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="141" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">51</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">51</text>
 </g>
-<!-- 80&#45;&#45;51 -->
-<g id="edge2" class="edge">
-<title>80--51</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M119.36,-178.62C123.52,-170.72 128.53,-161.19 132.69,-153.29" />
+<!-- 80&#45;&gt;51 -->
+<g id="edge3" class="edge">
+<title>80-&gt;51</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M190.92,-183.24C203.72,-173.25 222.32,-158.72 235.11,-148.74" />
 </g>
 <!-- 67 -->
 <g id="node5" class="node">
 <title>67</title>
-<ellipse fill="none" stroke="black" cx="23" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="23" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">67</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">67</text>
 </g>
-<!-- 73&#45;&#45;67 -->
-<g id="edge3" class="edge">
-<title>73--67</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M69.2,-123.13C59.44,-113.7 46.04,-100.76 36.19,-91.24" />
-</g>
-<!-- 25 -->
-<g id="node6" class="node">
-<title>25</title>
-<ellipse fill="none" stroke="black" cx="82" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="82" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">25</text>
-</g>
-<!-- 73&#45;&#45;25 -->
+<!-- 73&#45;&gt;67 -->
 <g id="edge4" class="edge">
-<title>73--25</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M82,-117.78C82,-110.85 82,-102.92 82,-96.02" />
+<title>73-&gt;67</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-121.12C87.08,-112.41 78.74,-101.35 72.2,-92.68" />
+</g>
+<!-- m73 -->
+<!-- 73&#45;&gt;m73 -->
+<!-- 25 -->
+<g id="node7" class="node">
+<title>25</title>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">25</text>
+</g>
+<!-- 73&#45;&gt;25 -->
+<g id="edge6" class="edge">
+<title>73-&gt;25</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-121.12C121.92,-112.41 130.26,-101.35 136.8,-92.68" />
 </g>
 <!-- 42 -->
-<g id="node8" class="node">
+<g id="node11" class="node">
 <title>42</title>
-<ellipse fill="none" stroke="black" cx="141" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="141" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">42</text>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">42</text>
 </g>
-<!-- 51&#45;&#45;42 -->
-<g id="edge7" class="edge">
-<title>51--42</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M141,-117.78C141,-110.85 141,-102.92 141,-96.02" />
+<!-- 51&#45;&gt;42 -->
+<g id="edge10" class="edge">
+<title>51-&gt;42</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M238.65,-121.12C232.08,-112.41 223.74,-101.35 217.2,-92.68" />
 </g>
+<!-- m51 -->
+<!-- 51&#45;&gt;m51 -->
 <!-- 30 -->
-<g id="node9" class="node">
+<g id="node13" class="node">
 <title>30</title>
-<ellipse fill="none" stroke="black" cx="200" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="200" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">30</text>
+<ellipse fill="none" stroke="black" cx="292.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="292.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">30</text>
 </g>
-<!-- 51&#45;&#45;30 -->
-<g id="edge8" class="edge">
-<title>51--30</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M153.8,-123.13C163.56,-113.7 176.96,-100.76 186.81,-91.24" />
+<!-- 51&#45;&gt;30 -->
+<g id="edge12" class="edge">
+<title>51-&gt;30</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M260.35,-121.12C266.92,-112.41 275.26,-101.35 281.8,-92.68" />
 </g>
-<!-- 67&#45;&#45;p67 -->
 <!-- 18 -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>18</title>
-<ellipse fill="none" stroke="black" cx="45" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="45" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">18</text>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">18</text>
 </g>
-<!-- 67&#45;&#45;18 -->
-<g id="edge5" class="edge">
-<title>67--18</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M29.36,-60.01C32.26,-52.52 35.67,-43.66 38.57,-36.15" />
+<!-- 67&#45;&gt;18 -->
+<g id="edge7" class="edge">
+<title>67-&gt;18</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
 </g>
+<!-- m67 -->
+<!-- 67&#45;&gt;m67 -->
+<!-- e67R -->
+<!-- 67&#45;&gt;e67R -->
 </g>
 </svg>
 </div>
@@ -37719,72 +37786,78 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="225" height="228" viewbox="0.00 0.00 137.50 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="225" height="228" viewbox="0.00 0.00 217.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
-<!-- p20 -->
 <!-- 62 -->
-<g id="node2" class="node">
+<g id="node1" class="node">
 <title>62</title>
-<ellipse fill="none" stroke="black" cx="81" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="81" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">62</text>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">62</text>
 </g>
 <!-- 35 -->
-<g id="node3" class="node">
+<g id="node2" class="node">
 <title>35</title>
-<ellipse fill="none" stroke="black" cx="52" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="52" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">35</text>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">35</text>
 </g>
-<!-- 62&#45;&#45;35 -->
+<!-- 62&#45;&gt;35 -->
 <g id="edge1" class="edge">
-<title>62--35</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M72.92,-178.62C68.9,-170.72 64.05,-161.19 60.03,-153.29" />
+<title>62-&gt;35</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M136.65,-180.12C130.08,-171.41 121.74,-160.35 115.2,-151.68" />
 </g>
+<!-- m62 -->
+<!-- 62&#45;&gt;m62 -->
 <!-- 80 -->
 <g id="node4" class="node">
 <title>80</title>
-<ellipse fill="none" stroke="black" cx="111" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="111" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
+<ellipse fill="none" stroke="black" cx="190.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="190.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
 </g>
-<!-- 62&#45;&#45;80 -->
-<g id="edge2" class="edge">
-<title>62--80</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M89.36,-178.62C93.52,-170.72 98.53,-161.19 102.69,-153.29" />
+<!-- 62&#45;&gt;80 -->
+<g id="edge3" class="edge">
+<title>62-&gt;80</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M158.35,-180.12C164.92,-171.41 173.26,-160.35 179.8,-151.68" />
 </g>
 <!-- 20 -->
 <g id="node5" class="node">
 <title>20</title>
-<ellipse fill="none" stroke="black" cx="23" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="23" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">20</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">20</text>
 </g>
-<!-- 35&#45;&#45;20 -->
-<g id="edge3" class="edge">
-<title>35--20</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M43.92,-119.62C39.9,-111.72 35.05,-102.19 31.03,-94.29" />
-</g>
-<!-- 50 -->
-<g id="node6" class="node">
-<title>50</title>
-<ellipse fill="none" stroke="black" cx="82" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="82" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">50</text>
-</g>
-<!-- 35&#45;&#45;50 -->
+<!-- 35&#45;&gt;20 -->
 <g id="edge4" class="edge">
-<title>35--50</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M60.36,-119.62C64.52,-111.72 69.53,-102.19 73.69,-94.29" />
+<title>35-&gt;20</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-121.12C87.08,-112.41 78.74,-101.35 72.2,-92.68" />
 </g>
-<!-- 20&#45;&#45;p20 -->
-<!-- 12 -->
+<!-- m35 -->
+<!-- 35&#45;&gt;m35 -->
+<!-- 50 -->
 <g id="node7" class="node">
+<title>50</title>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">50</text>
+</g>
+<!-- 35&#45;&gt;50 -->
+<g id="edge6" class="edge">
+<title>35-&gt;50</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-121.12C121.92,-112.41 130.26,-101.35 136.8,-92.68" />
+</g>
+<!-- 12 -->
+<g id="node8" class="node">
 <title>12</title>
-<ellipse fill="none" stroke="black" cx="45" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="45" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">12</text>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">12</text>
 </g>
-<!-- 20&#45;&#45;12 -->
-<g id="edge5" class="edge">
-<title>20--12</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M29.36,-60.01C32.26,-52.52 35.67,-43.66 38.57,-36.15" />
+<!-- 20&#45;&gt;12 -->
+<g id="edge7" class="edge">
+<title>20-&gt;12</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
 </g>
+<!-- m20 -->
+<!-- 20&#45;&gt;m20 -->
+<!-- e20R -->
+<!-- 20&#45;&gt;e20R -->
 </g>
 </svg>
 </div>
@@ -37848,71 +37921,77 @@ display: none;
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="225" height="169" viewbox="0.00 0.00 189.50 163.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="225" height="169" viewbox="0.00 0.00 276.00 163.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 159)">
 <title>G</title>
-<!-- p20 -->
 <!-- 35 -->
-<g id="node2" class="node">
+<g id="node1" class="node">
 <title>35</title>
-<ellipse fill="none" stroke="black" cx="74" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="74" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">35</text>
+<ellipse fill="none" stroke="black" cx="133.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="133.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">35</text>
 </g>
 <!-- 20 -->
-<g id="node3" class="node">
+<g id="node2" class="node">
 <title>20</title>
-<ellipse fill="none" stroke="black" cx="45" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="45" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">20</text>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">20</text>
 </g>
-<!-- 35&#45;&#45;20 -->
+<!-- 35&#45;&gt;20 -->
 <g id="edge1" class="edge">
-<title>35--20</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M65.92,-119.62C61.9,-111.72 57.05,-102.19 53.03,-94.29" />
+<title>35-&gt;20</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M119.28,-124.24C106.65,-114.25 88.31,-99.72 75.7,-89.74" />
 </g>
+<!-- m35 -->
+<!-- 35&#45;&gt;m35 -->
 <!-- 62 -->
 <g id="node4" class="node">
 <title>62</title>
-<ellipse fill="none" stroke="black" cx="104" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="104" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">62</text>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">62</text>
 </g>
-<!-- 35&#45;&#45;62 -->
-<g id="edge2" class="edge">
-<title>35--62</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M82.36,-119.62C86.52,-111.72 91.53,-102.19 95.69,-94.29" />
+<!-- 35&#45;&gt;62 -->
+<g id="edge3" class="edge">
+<title>35-&gt;62</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M147.92,-124.24C160.72,-114.25 179.32,-99.72 192.11,-89.74" />
 </g>
-<!-- 20&#45;&#45;p20 -->
 <!-- 12 -->
 <g id="node5" class="node">
 <title>12</title>
-<ellipse fill="none" stroke="black" cx="45" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="45" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">12</text>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">12</text>
 </g>
-<!-- 20&#45;&#45;12 -->
-<g id="edge3" class="edge">
-<title>20--12</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M45,-58.78C45,-51.85 45,-43.92 45,-37.02" />
+<!-- 20&#45;&gt;12 -->
+<g id="edge4" class="edge">
+<title>20-&gt;12</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
 </g>
+<!-- m20 -->
+<!-- 20&#45;&gt;m20 -->
+<!-- e20R -->
+<!-- 20&#45;&gt;e20R -->
 <!-- 50 -->
-<g id="node6" class="node">
+<g id="node8" class="node">
 <title>50</title>
-<ellipse fill="none" stroke="black" cx="104" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="104" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">50</text>
+<ellipse fill="none" stroke="black" cx="163.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="163.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">50</text>
 </g>
-<!-- 62&#45;&#45;50 -->
-<g id="edge5" class="edge">
-<title>62--50</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M104,-58.78C104,-51.85 104,-43.92 104,-37.02" />
+<!-- 62&#45;&gt;50 -->
+<g id="edge7" class="edge">
+<title>62-&gt;50</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M195.65,-62.12C189.08,-53.41 180.74,-42.35 174.2,-33.68" />
 </g>
+<!-- m62 -->
+<!-- 62&#45;&gt;m62 -->
 <!-- 80 -->
-<g id="node7" class="node">
+<g id="node10" class="node">
 <title>80</title>
-<ellipse fill="none" stroke="black" cx="163" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="163" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">80</text>
 </g>
-<!-- 62&#45;&#45;80 -->
-<g id="edge6" class="edge">
-<title>62--80</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M116.8,-64.13C126.56,-54.7 139.96,-41.76 149.81,-32.24" />
+<!-- 62&#45;&gt;80 -->
+<g id="edge9" class="edge">
+<title>62-&gt;80</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M217.35,-62.12C223.92,-53.41 232.26,-42.35 238.8,-33.68" />
 </g>
 </g>
 </svg>
@@ -37949,18 +38028,133 @@ display: none;
 </div>
 </div>
 </section>
-<section id="problem-21-name-the-case" class="level2">
-<h2 class="anchored" data-anchor-id="problem-21-name-the-case">Problem 21 — Name the case</h2>
-<p>An insertion has unbalanced node <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>. For each description, name the case (LL, LR, RL or RR) and the rotation or rotations that repair it.</p>
+<section id="problem-21-a-right-rotation-after-an-insertion" class="level2">
+<h2 class="anchored" data-anchor-id="problem-21-a-right-rotation-after-an-insertion">Problem 21 — A right rotation after an insertion</h2>
+<p>The tree below is an AVL tree. Add the key <strong>13</strong> to it.</p>
+<div class="cell" data-fig-width="3.9" data-fig-height="2.38" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<svg width="374" height="228" viewbox="0.00 0.00 319.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
+<title>G</title>
+<!-- 72 -->
+<g id="node1" class="node">
+<title>72</title>
+<ellipse fill="none" stroke="black" cx="176.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="176.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">72</text>
+</g>
+<!-- 44 -->
+<g id="node2" class="node">
+<title>44</title>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">44</text>
+</g>
+<!-- 72&#45;&gt;44 -->
+<g id="edge1" class="edge">
+<title>72-&gt;44</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M162.28,-183.24C149.65,-173.25 131.31,-158.72 118.7,-148.74" />
+</g>
+<!-- m72 -->
+<!-- 72&#45;&gt;m72 -->
+<!-- 86 -->
+<g id="node4" class="node">
+<title>86</title>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">86</text>
+</g>
+<!-- 72&#45;&gt;86 -->
+<g id="edge3" class="edge">
+<title>72-&gt;86</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M190.92,-183.24C203.72,-173.25 222.32,-158.72 235.11,-148.74" />
+</g>
+<!-- 26 -->
+<g id="node5" class="node">
+<title>26</title>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">26</text>
+</g>
+<!-- 44&#45;&gt;26 -->
+<g id="edge4" class="edge">
+<title>44-&gt;26</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-121.12C87.08,-112.41 78.74,-101.35 72.2,-92.68" />
+</g>
+<!-- m44 -->
+<!-- 44&#45;&gt;m44 -->
+<!-- 57 -->
+<g id="node7" class="node">
+<title>57</title>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">57</text>
+</g>
+<!-- 44&#45;&gt;57 -->
+<g id="edge6" class="edge">
+<title>44-&gt;57</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-121.12C121.92,-112.41 130.26,-101.35 136.8,-92.68" />
+</g>
+<!-- 81 -->
+<g id="node11" class="node">
+<title>81</title>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">81</text>
+</g>
+<!-- 86&#45;&gt;81 -->
+<g id="edge10" class="edge">
+<title>86-&gt;81</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M238.65,-121.12C232.08,-112.41 223.74,-101.35 217.2,-92.68" />
+</g>
+<!-- m86 -->
+<!-- 86&#45;&gt;m86 -->
+<!-- 93 -->
+<g id="node13" class="node">
+<title>93</title>
+<ellipse fill="none" stroke="black" cx="292.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="292.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">93</text>
+</g>
+<!-- 86&#45;&gt;93 -->
+<g id="edge12" class="edge">
+<title>86-&gt;93</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M260.35,-121.12C266.92,-112.41 275.26,-101.35 281.8,-92.68" />
+</g>
+<!-- 19 -->
+<g id="node8" class="node">
+<title>19</title>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">19</text>
+</g>
+<!-- 26&#45;&gt;19 -->
+<g id="edge7" class="edge">
+<title>26-&gt;19</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
+</g>
+<!-- m26 -->
+<!-- 26&#45;&gt;m26 -->
+<!-- 33 -->
+<g id="node10" class="node">
+<title>33</title>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">33</text>
+</g>
+<!-- 26&#45;&gt;33 -->
+<g id="edge9" class="edge">
+<title>26-&gt;33</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M72.35,-62.12C78.92,-53.41 87.26,-42.35 93.8,-33.68" />
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
 <ol type="a">
-<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">BF</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\text{BF}(T) = +2</annotation></semantics></math>, and the new key is in the right subtree of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>’s right child.</p></li>
-<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">BF</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\text{BF}(T) = -2</annotation></semantics></math>, and the new key is in the right subtree of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>’s left child.</p></li>
-<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">BF</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\text{BF}(T) = +2</annotation></semantics></math>, and the new key is in the left subtree of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>’s right child.</p></li>
-<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">BF</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\text{BF}(T) = -2</annotation></semantics></math>, and the new key is in the left subtree of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>’s left child.</p></li>
-<li><p>In a double rotation, which node is turned first — <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> or its child — and what goes wrong if you turn them in the other order?</p></li>
+<li>After the insertion, which nodes have a balance factor outside <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>−</mi><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mi>+</mi><mn>1</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{-1, 0, +1\}</annotation></semantics></math>, and which of them is the <strong>lowest</strong>?</li>
+<li>Which case is it, and what rotation repairs it?</li>
+<li>Draw the tree after that rotation and give the balance factor of every node.</li>
 </ol>
-<div class="workbox" style="min-height:2.4in;">
-(Problem 21, parts (a)–(e))
+<div class="workbox" style="min-height:3.4in;">
+(Problem 21, parts (a)–(c))
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -37972,212 +38166,302 @@ display: none;
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>part</th>
-<th>case</th>
-<th>fix</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>(a)</td>
-<td>RR</td>
-<td>one left rotation at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></td>
-</tr>
-<tr class="even">
-<td>(b)</td>
-<td>LR</td>
-<td>left-rotate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>’s left child, then right-rotate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></td>
-</tr>
-<tr class="odd">
-<td>(c)</td>
-<td>RL</td>
-<td>right-rotate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>’s right child, then left-rotate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></td>
-</tr>
-<tr class="even">
-<td>(d)</td>
-<td>LL</td>
-<td>one right rotation at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></td>
-</tr>
-</tbody>
-</table>
-<p>The sign of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">BF</mtext><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\text{BF}(T)</annotation></semantics></math> gives the first letter and the side the new key went to gives the second: a matching pair (LL, RR) is one rotation, a mixed pair (LR, RL) is two.</p>
-<ol start="5" type="a">
-<li><strong>The child is turned first.</strong> Its rotation straightens the bend, turning a mixed case into a matching one, and the second rotation at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> then fixes that. Turning <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> first undoes nothing: in the RL shape <code>50(-, 70(60, -))</code>, a left rotation at 50 gives <code>70(50(-, 60), -)</code> and a right rotation then returns <code>50(-, 70(60, -))</code> — exactly the tree you started with.</li>
+<ol type="a">
+<li>13 is smaller than every key on the path 72, 44, 26, 19, so it becomes 19’s left child. The balance factors are then</li>
 </ol>
-</div>
-</div>
-</section>
-<section id="problem-22-an-avl-insertion-sequence" class="level2">
-<h2 class="anchored" data-anchor-id="problem-22-an-avl-insertion-sequence">Problem 22 — An AVL insertion sequence</h2>
-<p>Starting from an empty AVL tree, insert these keys <strong>in this order</strong>:</p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>30</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>60</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>90</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>45</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>40</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>20</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>10</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>35</mn></mrow><annotation encoding="application/x-tex">30,\ 60,\ 90,\ 45,\ 40,\ 20,\ 10,\ 35</annotation></semantics></math></p>
-<p>At every insertion that unbalances a node, name the unbalanced node, the case, and the rotation or rotations performed. Draw the final tree and give every balance factor.</p>
-<div class="workbox" style="min-height:4in;">
-(Problem 22 — the four rotations and the final tree)
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Answer — Problem 22
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Four insertions cause a rotation, over three of the four cases.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>insert</th>
-<th>tree afterwards</th>
-<th>what happened</th>
+<th>node</th>
+<th>13</th>
+<th>19</th>
+<th>26</th>
+<th>33</th>
+<th>44</th>
+<th>57</th>
+<th>72</th>
+<th>81</th>
+<th>86</th>
+<th>93</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>30</td>
-<td><code>30</code></td>
-<td></td>
-</tr>
-<tr class="even">
-<td>60</td>
-<td><code>30(-, 60)</code></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>90</td>
-<td><code>60(30, 90)</code></td>
-<td>30 reached <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">+2</annotation></semantics></math> with 90 in its right child’s right subtree — <strong>RR</strong>, left-rotate 30</td>
-</tr>
-<tr class="even">
-<td>45</td>
-<td><code>60(30(-, 45), 90)</code></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>40</td>
-<td><code>60(40(30, 45), 90)</code></td>
-<td>30 reached <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">+2</annotation></semantics></math> with 40 in its right child’s left subtree — <strong>RL</strong>, right-rotate 45, then left-rotate 30</td>
-</tr>
-<tr class="even">
-<td>20</td>
-<td><code>40(30(20, -), 60(45, 90))</code></td>
-<td>60 reached <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math> with 20 in its left child’s left subtree — <strong>LL</strong>, right-rotate 60</td>
-</tr>
-<tr class="odd">
-<td>10</td>
-<td><code>40(20(10, 30), 60(45, 90))</code></td>
-<td>30 reached <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math> with 10 in its left child’s left subtree — <strong>LL</strong>, right-rotate 30</td>
-</tr>
-<tr class="even">
-<td>35</td>
-<td><code>40(20(10, 30(-, 35)), 60(45, 90))</code></td>
-<td></td>
+<td>BF</td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+<td>0</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
-<p>Final tree, height 3:</p>
-<div class="cell" data-fig-width="3.12" data-fig-height="2.38" data-layout-align="default">
+<div class="cell" data-fig-width="3.9" data-fig-height="2.38" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
-<svg width="300" height="228" viewbox="0.00 0.00 222.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<svg width="374" height="228" viewbox="0.00 0.00 362.00 281.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 277)">
+<title>G</title>
+<!-- 72 -->
+<g id="node1" class="node">
+<title>72</title>
+<ellipse fill="none" stroke="black" cx="219.5" cy="-254.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="219.5" y="-250" font-family="Helvetica,sans-Serif" font-size="15.00">72</text>
+</g>
+<!-- 44 -->
+<g id="node2" class="node">
+<title>44</title>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">44</text>
+</g>
+<!-- 72&#45;&gt;44 -->
+<g id="edge1" class="edge">
+<title>72-&gt;44</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M205.28,-242.24C192.65,-232.25 174.31,-217.72 161.7,-207.74" />
+</g>
+<!-- m72 -->
+<!-- 72&#45;&gt;m72 -->
+<!-- 86 -->
+<g id="node4" class="node">
+<title>86</title>
+<ellipse fill="none" stroke="black" cx="292.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="292.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">86</text>
+</g>
+<!-- 72&#45;&gt;86 -->
+<g id="edge3" class="edge">
+<title>72-&gt;86</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M233.92,-242.24C246.72,-232.25 265.32,-217.72 278.11,-207.74" />
+</g>
+<!-- 26 -->
+<g id="node5" class="node">
+<title>26</title>
+<ellipse fill="none" stroke="black" cx="104.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="104.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">26</text>
+</g>
+<!-- 44&#45;&gt;26 -->
+<g id="edge4" class="edge">
+<title>44-&gt;26</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M136.65,-180.12C130.08,-171.41 121.74,-160.35 115.2,-151.68" />
+</g>
+<!-- m44 -->
+<!-- 44&#45;&gt;m44 -->
+<!-- 57 -->
+<g id="node7" class="node">
+<title>57</title>
+<ellipse fill="none" stroke="black" cx="190.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="190.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">57</text>
+</g>
+<!-- 44&#45;&gt;57 -->
+<g id="edge6" class="edge">
+<title>44-&gt;57</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M158.35,-180.12C164.92,-171.41 173.26,-160.35 179.8,-151.68" />
+</g>
+<!-- 81 -->
+<g id="node14" class="node">
+<title>81</title>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">81</text>
+</g>
+<!-- 86&#45;&gt;81 -->
+<g id="edge13" class="edge">
+<title>86-&gt;81</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M281.65,-180.12C275.08,-171.41 266.74,-160.35 260.2,-151.68" />
+</g>
+<!-- m86 -->
+<!-- 86&#45;&gt;m86 -->
+<!-- 93 -->
+<g id="node16" class="node">
+<title>93</title>
+<ellipse fill="none" stroke="black" cx="335.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="335.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">93</text>
+</g>
+<!-- 86&#45;&gt;93 -->
+<g id="edge15" class="edge">
+<title>86-&gt;93</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M303.35,-180.12C309.92,-171.41 318.26,-160.35 324.8,-151.68" />
+</g>
+<!-- 19 -->
+<g id="node8" class="node">
+<title>19</title>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">19</text>
+</g>
+<!-- 26&#45;&gt;19 -->
+<g id="edge7" class="edge">
+<title>26-&gt;19</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M93.65,-121.12C87.08,-112.41 78.74,-101.35 72.2,-92.68" />
+</g>
+<!-- m26 -->
+<!-- 26&#45;&gt;m26 -->
+<!-- 33 -->
+<g id="node10" class="node">
+<title>33</title>
+<ellipse fill="none" stroke="black" cx="147.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="147.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">33</text>
+</g>
+<!-- 26&#45;&gt;33 -->
+<g id="edge9" class="edge">
+<title>26-&gt;33</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M115.35,-121.12C121.92,-112.41 130.26,-101.35 136.8,-92.68" />
+</g>
+<!-- 13 -->
+<g id="node11" class="node">
+<title>13</title>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">13</text>
+</g>
+<!-- 19&#45;&gt;13 -->
+<g id="edge10" class="edge">
+<title>19-&gt;13</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
+</g>
+<!-- m19 -->
+<!-- 19&#45;&gt;m19 -->
+<!-- e19R -->
+<!-- 19&#45;&gt;e19R -->
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>44</strong> and <strong>72</strong> are out of range, and <strong>44</strong> is the lower of the two.</p>
+<ol start="2" type="a">
+<li><p>44’s left child is 26, and 26 is left-heavy, so the new key sits in the left subtree of 44’s left child: the <strong>LL</strong> case, repaired by a single <strong>right rotation at 44</strong>.</p></li>
+<li></li>
+</ol>
+<div class="cell" data-fig-width="3.9" data-fig-height="2.38" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<svg width="374" height="228" viewbox="0.00 0.00 378.00 222.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 218)">
 <title>G</title>
-<!-- p30 -->
-<!-- 40 -->
+<!-- 72 -->
+<g id="node1" class="node">
+<title>72</title>
+<ellipse fill="none" stroke="black" cx="235.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="235.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">72</text>
+</g>
+<!-- 26 -->
 <g id="node2" class="node">
-<title>40</title>
-<ellipse fill="none" stroke="black" cx="106.5" cy="-195.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="106.5" y="-191" font-family="Helvetica,sans-Serif" font-size="15.00">40</text>
+<title>26</title>
+<ellipse fill="none" stroke="black" cx="163.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="163.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">26</text>
 </g>
-<!-- 20 -->
-<g id="node3" class="node">
-<title>20</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">20</text>
-</g>
-<!-- 40&#45;&#45;20 -->
+<!-- 72&#45;&gt;26 -->
 <g id="edge1" class="edge">
-<title>40--20</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M98.42,-178.62C94.4,-170.72 89.55,-161.19 85.53,-153.29" />
+<title>72-&gt;26</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M221.28,-183.24C208.65,-173.25 190.31,-158.72 177.7,-148.74" />
 </g>
-<!-- 60 -->
+<!-- m72 -->
+<!-- 72&#45;&gt;m72 -->
+<!-- 86 -->
 <g id="node4" class="node">
-<title>60</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">60</text>
+<title>86</title>
+<ellipse fill="none" stroke="black" cx="308.5" cy="-136.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="308.5" y="-132" font-family="Helvetica,sans-Serif" font-size="15.00">86</text>
 </g>
-<!-- 40&#45;&#45;60 -->
-<g id="edge2" class="edge">
-<title>40--60</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M114.86,-178.62C119.02,-170.72 124.03,-161.19 128.19,-153.29" />
-</g>
-<!-- 10 -->
-<g id="node5" class="node">
-<title>10</title>
-<ellipse fill="none" stroke="black" cx="18.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="18.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">10</text>
-</g>
-<!-- 20&#45;&#45;10 -->
+<!-- 72&#45;&gt;86 -->
 <g id="edge3" class="edge">
-<title>20--10</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M64.7,-123.13C54.94,-113.7 41.54,-100.76 31.69,-91.24" />
+<title>72-&gt;86</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M249.92,-183.24C262.72,-173.25 281.32,-158.72 294.11,-148.74" />
 </g>
-<!-- 30 -->
-<g id="node6" class="node">
-<title>30</title>
-<ellipse fill="none" stroke="black" cx="77.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="77.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">30</text>
+<!-- 19 -->
+<g id="node5" class="node">
+<title>19</title>
+<ellipse fill="none" stroke="black" cx="61.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="61.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">19</text>
 </g>
-<!-- 20&#45;&#45;30 -->
+<!-- 26&#45;&gt;19 -->
 <g id="edge4" class="edge">
-<title>20--30</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M77.5,-117.78C77.5,-110.85 77.5,-102.92 77.5,-96.02" />
+<title>26-&gt;19</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M147.56,-126.59C128.4,-115.89 96.44,-98.02 77.33,-87.34" />
 </g>
-<!-- 45 -->
-<g id="node8" class="node">
-<title>45</title>
-<ellipse fill="none" stroke="black" cx="136.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="136.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">45</text>
-</g>
-<!-- 60&#45;&#45;45 -->
-<g id="edge7" class="edge">
-<title>60--45</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M136.5,-117.78C136.5,-110.85 136.5,-102.92 136.5,-96.02" />
-</g>
-<!-- 90 -->
-<g id="node9" class="node">
-<title>90</title>
-<ellipse fill="none" stroke="black" cx="195.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="195.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">90</text>
-</g>
-<!-- 60&#45;&#45;90 -->
-<g id="edge8" class="edge">
-<title>60--90</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M149.3,-123.13C159.06,-113.7 172.46,-100.76 182.31,-91.24" />
-</g>
-<!-- 30&#45;&#45;p30 -->
-<!-- 35 -->
+<!-- m26 -->
+<!-- 26&#45;&gt;m26 -->
+<!-- 44 -->
 <g id="node7" class="node">
-<title>35</title>
-<ellipse fill="none" stroke="black" cx="98.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="98.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">35</text>
+<title>44</title>
+<ellipse fill="none" stroke="black" cx="206.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="206.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">44</text>
 </g>
-<!-- 30&#45;&#45;35 -->
+<!-- 26&#45;&gt;44 -->
 <g id="edge6" class="edge">
-<title>30--35</title>
-<path fill="none" stroke="black" stroke-width="1.1" d="M83.57,-60.01C86.34,-52.52 89.6,-43.66 92.37,-36.15" />
+<title>26-&gt;44</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M174.35,-121.12C180.92,-112.41 189.26,-101.35 195.8,-92.68" />
+</g>
+<!-- 81 -->
+<g id="node14" class="node">
+<title>81</title>
+<ellipse fill="none" stroke="black" cx="265.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="265.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">81</text>
+</g>
+<!-- 86&#45;&gt;81 -->
+<g id="edge13" class="edge">
+<title>86-&gt;81</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M297.65,-121.12C291.08,-112.41 282.74,-101.35 276.2,-92.68" />
+</g>
+<!-- m86 -->
+<!-- 86&#45;&gt;m86 -->
+<!-- 93 -->
+<g id="node16" class="node">
+<title>93</title>
+<ellipse fill="none" stroke="black" cx="351.5" cy="-77.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="351.5" y="-73" font-family="Helvetica,sans-Serif" font-size="15.00">93</text>
+</g>
+<!-- 86&#45;&gt;93 -->
+<g id="edge15" class="edge">
+<title>86-&gt;93</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M319.35,-121.12C325.92,-112.41 334.26,-101.35 340.8,-92.68" />
+</g>
+<!-- 13 -->
+<g id="node8" class="node">
+<title>13</title>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">13</text>
+</g>
+<!-- 19&#45;&gt;13 -->
+<g id="edge7" class="edge">
+<title>19-&gt;13</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M50.65,-62.12C44.08,-53.41 35.74,-42.35 29.2,-33.68" />
+</g>
+<!-- m19 -->
+<!-- 19&#45;&gt;m19 -->
+<!-- e19R -->
+<!-- 19&#45;&gt;e19R -->
+<!-- 33 -->
+<g id="node11" class="node">
+<title>33</title>
+<ellipse fill="none" stroke="black" cx="163.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="163.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">33</text>
+</g>
+<!-- 44&#45;&gt;33 -->
+<g id="edge10" class="edge">
+<title>44-&gt;33</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M195.65,-62.12C189.08,-53.41 180.74,-42.35 174.2,-33.68" />
+</g>
+<!-- m44 -->
+<!-- 44&#45;&gt;m44 -->
+<!-- 57 -->
+<g id="node13" class="node">
+<title>57</title>
+<ellipse fill="none" stroke="black" cx="249.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="249.5" y="-14" font-family="Helvetica,sans-Serif" font-size="15.00">57</text>
+</g>
+<!-- 44&#45;&gt;57 -->
+<g id="edge12" class="edge">
+<title>44-&gt;57</title>
+<path fill="none" stroke="black" stroke-width="1.1" d="M217.35,-62.12C223.92,-53.41 232.26,-42.35 238.8,-33.68" />
 </g>
 </g>
 </svg>
@@ -38190,22 +38474,26 @@ display: none;
 <thead>
 <tr class="header">
 <th>node</th>
-<th>10</th>
-<th>20</th>
-<th>30</th>
-<th>35</th>
-<th>40</th>
-<th>45</th>
-<th>60</th>
-<th>90</th>
+<th>13</th>
+<th>19</th>
+<th>26</th>
+<th>33</th>
+<th>44</th>
+<th>57</th>
+<th>72</th>
+<th>81</th>
+<th>86</th>
+<th>93</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>BF</td>
 <td>0</td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></td>
-<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
 <td>0</td>
 <td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></td>
 <td>0</td>
@@ -38214,7 +38502,7 @@ display: none;
 </tr>
 </tbody>
 </table>
-<p>The root changed twice, from 30 to 60 to 40, so a rotation at the top of the tree replaces the root and the method has to return the new one rather than assume the old one still holds. The last insertion, 35, needed no rotation: it landed at depth 3 and every ancestor stayed within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm 1</annotation></semantics></math>. Most insertions into an AVL tree need no rotation either.</p>
+<p>26 rose in place of 44, 44 dropped to 26’s right, and 33 — 26’s old right subtree, the orphan — reattached as 44’s left child. Rotating at the lowest unbalanced node was enough: 72 came back to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> without a second rotation, and the inorder reading is unchanged at 13, 19, 26, 33, 44, 57, 72, 81, 86, 93.</p>
 </div>
 </div>
 </section>

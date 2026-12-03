@@ -34,72 +34,6 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-        color: #aaaaaa;
-      }
-    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
-    div.sourceCode
-      { color: #003b4f; background-color: #f1f3f5; }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #003b4f; } /* Normal */
-    code span.al { color: #ad0000; } /* Alert */
-    code span.an { color: #5e5e5e; } /* Annotation */
-    code span.at { color: #657422; } /* Attribute */
-    code span.bn { color: #ad0000; } /* BaseN */
-    code span.bu { } /* BuiltIn */
-    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
-    code span.ch { color: #20794d; } /* Char */
-    code span.cn { color: #8f5902; } /* Constant */
-    code span.co { color: #5e5e5e; } /* Comment */
-    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
-    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
-    code span.dt { color: #ad0000; } /* DataType */
-    code span.dv { color: #ad0000; } /* DecVal */
-    code span.er { color: #ad0000; } /* Error */
-    code span.ex { } /* Extension */
-    code span.fl { color: #ad0000; } /* Float */
-    code span.fu { color: #4758ab; } /* Function */
-    code span.im { color: #00769e; } /* Import */
-    code span.in { color: #5e5e5e; } /* Information */
-    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
-    code span.op { color: #5e5e5e; } /* Operator */
-    code span.ot { color: #003b4f; } /* Other */
-    code span.pp { color: #ad0000; } /* Preprocessor */
-    code span.sc { color: #5e5e5e; } /* SpecialChar */
-    code span.ss { color: #20794d; } /* SpecialString */
-    code span.st { color: #20794d; } /* String */
-    code span.va { color: #111111; } /* Variable */
-    code span.vs { color: #20794d; } /* VerbatimString */
-    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-f7004b44ab4589d62f3c323a9b576b69.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -819,60 +753,7 @@ Zechun (Jacob) Cao
 <p>A <strong>rotation</strong> swaps a parent with one of its children and reattaches the subtree caught in between.</p>
 <div class="columns">
 <div class="column" style="width:50%;">
-<p><em>Before, right-leaning:</em></p>
-<div class="cell" data-fig-width="3" data-fig-height="1.7" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class=""><p></p>
-<div>
-<svg width="288" height="163" viewbox="0.00 0.00 195.00 179.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 175)">
-<title>G</title>
-<!-- 8 -->
-<g id="node1" class="node">
-<title>8</title>
-<ellipse fill="none" stroke="black" cx="68.5" cy="-152.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="68.5" y="-146.5" font-family="Helvetica,sans-Serif" font-size="20.00">8</text>
-</g>
-<!-- e8L -->
-<!-- 8&#45;&gt;e8L -->
-<!-- m8 -->
-<!-- 8&#45;&gt;m8 -->
-<!-- 25 -->
-<g id="node4" class="node">
-<title>25</title>
-<ellipse fill="none" stroke="black" cx="118.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="118.5" y="-79.5" font-family="Helvetica,sans-Serif" font-size="20.00">25</text>
-</g>
-<!-- 8&#45;&gt;25 -->
-<g id="edge3" class="edge">
-<title>8-&gt;25</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M79.35,-137.4C87.74,-126.49 99.29,-111.47 107.67,-100.58"></path>
-</g>
-<!-- 11 -->
-<g id="node5" class="node">
-<title>11</title>
-<ellipse fill="none" stroke="black" cx="68.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="68.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="20.00">11</text>
-</g>
-<!-- 25&#45;&gt;11 -->
-<g id="edge4" class="edge">
-<title>25-&gt;11</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M107.65,-70.4C99.26,-59.49 87.71,-44.47 79.33,-33.58"></path>
-</g>
-<!-- m25 -->
-<!-- 25&#45;&gt;m25 -->
-<!-- e25R -->
-<!-- 25&#45;&gt;e25R -->
-</g>
-</svg>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-</div><div class="column" style="width:50%;">
-<p><em>After a left rotation at 8:</em></p>
+<p><em>Before, left-leaning:</em></p>
 <div class="cell" data-fig-width="3" data-fig-height="1.7" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -924,8 +805,61 @@ Zechun (Jacob) Cao
 </div>
 </div>
 </div>
+</div><div class="column" style="width:50%;">
+<p><em>After a right rotation at 25:</em></p>
+<div class="cell" data-fig-width="3" data-fig-height="1.7" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="288" height="163" viewbox="0.00 0.00 195.00 179.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 175)">
+<title>G</title>
+<!-- 8 -->
+<g id="node1" class="node">
+<title>8</title>
+<ellipse fill="none" stroke="black" cx="68.5" cy="-152.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="68.5" y="-146.5" font-family="Helvetica,sans-Serif" font-size="20.00">8</text>
+</g>
+<!-- e8L -->
+<!-- 8&#45;&gt;e8L -->
+<!-- m8 -->
+<!-- 8&#45;&gt;m8 -->
+<!-- 25 -->
+<g id="node4" class="node">
+<title>25</title>
+<ellipse fill="none" stroke="black" cx="118.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="118.5" y="-79.5" font-family="Helvetica,sans-Serif" font-size="20.00">25</text>
+</g>
+<!-- 8&#45;&gt;25 -->
+<g id="edge3" class="edge">
+<title>8-&gt;25</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M79.35,-137.4C87.74,-126.49 99.29,-111.47 107.67,-100.58"></path>
+</g>
+<!-- 11 -->
+<g id="node5" class="node">
+<title>11</title>
+<ellipse fill="none" stroke="black" cx="68.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="68.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="20.00">11</text>
+</g>
+<!-- 25&#45;&gt;11 -->
+<g id="edge4" class="edge">
+<title>25-&gt;11</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M107.65,-70.4C99.26,-59.49 87.71,-44.47 79.33,-33.58"></path>
+</g>
+<!-- m25 -->
+<!-- 25&#45;&gt;m25 -->
+<!-- e25R -->
+<!-- 25&#45;&gt;e25R -->
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
 </div></div>
-<p>The orphan <span class="math inline">\(11\)</span>, which was <span class="math inline">\(25\)</span>’s left child, becomes <span class="math inline">\(8\)</span>’s right child. Both trees read <span class="math inline">\(8, 11, 25\)</span> in order, so the result is still a search tree.</p>
+<p>The orphan <span class="math inline">\(11\)</span>, which was <span class="math inline">\(8\)</span>’s right child, becomes <span class="math inline">\(25\)</span>’s left child. Both trees read <span class="math inline">\(8, 11, 25\)</span> in order, so the result is still a search tree.</p>
 </section>
 <section id="right-rotation-must-know" class="slide level2 long-title">
 <h2>Right Rotation <span class="ex">Must Know</span></h2>
@@ -1212,219 +1146,175 @@ Zechun (Jacob) Cao
 </div>
 </div></div>
 </section>
-<section id="right-rotation-in-code" class="slide level2 long-title">
-<h2>Right Rotation in Code</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource java number-lines code-with-copy"><code class="sourceCode java"><span id="cb1-1"><a href="" aria-label="1"></a><span class="kw">private</span> <span class="bu">Node</span> <span class="fu">rightRotate</span><span class="op">(</span><span class="bu">Node</span> oldParent<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb1-2"><a href="" aria-label="2"></a>    <span class="bu">Node</span> orphan    <span class="op">=</span> oldParent<span class="op">.</span><span class="fu">left</span><span class="op">.</span><span class="fu">right</span><span class="op">;</span>  <span class="co">// 1. detach</span></span>
-<span id="cb1-3"><a href="" aria-label="3"></a>    <span class="bu">Node</span> newParent <span class="op">=</span> oldParent<span class="op">.</span><span class="fu">left</span><span class="op">;</span>        <span class="co">// 2. promote</span></span>
-<span id="cb1-4"><a href="" aria-label="4"></a>    newParent<span class="op">.</span><span class="fu">right</span> <span class="op">=</span> oldParent<span class="op">;</span>            <span class="co">// 3. demote old parent</span></span>
-<span id="cb1-5"><a href="" aria-label="5"></a>    oldParent<span class="op">.</span><span class="fu">left</span>  <span class="op">=</span> orphan<span class="op">;</span>               <span class="co">// 4. reattach orphan</span></span>
-<span id="cb1-6"><a href="" aria-label="6"></a></span>
-<span id="cb1-7"><a href="" aria-label="7"></a>    oldParent<span class="op">.</span><span class="fu">height</span> <span class="op">=</span> <span class="fu">height</span><span class="op">(</span>oldParent<span class="op">);</span></span>
-<span id="cb1-8"><a href="" aria-label="8"></a>    newParent<span class="op">.</span><span class="fu">height</span> <span class="op">=</span> <span class="fu">height</span><span class="op">(</span>newParent<span class="op">);</span></span>
-<span id="cb1-9"><a href="" aria-label="9"></a>    <span class="cf">return</span> newParent<span class="op">;</span></span>
-<span id="cb1-10"><a href="" aria-label="10"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Four assignments, in this order — read the orphan before step 3 overwrites the link to it. Each node stores its own subtree height in a field, so only these two nodes recompute theirs; <code>height</code> returns <span class="math inline">\(-1\)</span> for an empty subtree.</p>
-</section>
-<section id="left-rotation" class="slide level2">
-<h2>Left Rotation</h2>
+<section id="right-rotation-after-an-insertion" class="slide level2 long-title">
+<h2>Right Rotation After an Insertion</h2>
+<p>Key <span class="math inline">\(14\)</span> has just been added. Its node is drawn in blue.</p>
 <div class="columns">
-<div class="column" style="width:60%;">
-<p>A <strong>left rotation</strong> at <span class="math inline">\(k_1\)</span> is the mirror image, and fixes the RR case:</p>
-<ul>
-<li>the right child <span class="math inline">\(k_2\)</span> becomes the parent;</li>
-<li><span class="math inline">\(k_1\)</span> is demoted to <span class="math inline">\(k_2\)</span>’s left;</li>
-<li><span class="math inline">\(k_2\)</span>’s old left subtree <span class="math inline">\(B\)</span> becomes <span class="math inline">\(k_1\)</span>’s right subtree.</li>
-</ul>
-<p>In code, swap every <code>left</code> and <code>right</code> in <code>rightRotate</code>.</p>
-</div><div class="column" style="width:40%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/left_rotation_diagram_alt.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div></div>
-</section>
-<section id="why-lr-needs-two-rotations" class="slide level2 long-title">
-<h2>Why LR Needs Two Rotations</h2>
-<div class="columns">
-<div class="column" style="width:48%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/left_rotation_PQR.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div><div class="column" style="width:52%;">
-<p>A single right rotation does <strong>not</strong> fix the LR case, and by symmetry a single left rotation does not fix RL.</p>
-<div class="fragment">
-<p><span class="math inline">\(Q\)</span> is the deep subtree. The rotation lifts <span class="math inline">\(P\)</span> and leaves <span class="math inline">\(Q\)</span> at its old depth, so the new root is too heavy on the right instead of the left.</p>
-</div>
-</div></div>
-</section>
-<section id="left-right-double-rotation-must-know" class="slide level2 long-title">
-<h2>Left-Right Double Rotation <span class="ex">Must Know</span></h2>
-<div class="columns">
-<div class="column" style="width:46%;">
-<p>Two rotations fix the LR case:</p>
-<ol type="1">
-<li><strong>Left</strong>-rotate <span class="math inline">\(k_3\)</span>’s left child, <span class="math inline">\(k_1\)</span>. The deep subtree moves to the outside and the shape becomes LL.</li>
-<li><strong>Right</strong>-rotate <span class="math inline">\(k_3\)</span>, which is now the LL case already solved.</li>
-</ol>
-<p><span class="math inline">\(k_2\)</span>, the grandchild the new key went under, ends up as the root of the subtree.</p>
-</div><div class="column" style="width:54%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/left_right_double_rotation.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div></div>
-</section>
-<section id="a-worked-double-rotation" class="slide level2 long-title">
-<h2>A Worked Double Rotation</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/left_right_rotation_example.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div><div class="column" style="width:48%;">
-<p><strong><em>Node 5 has just been added. Which node is unbalanced, which case is it, and what are the balance factors afterwards?</em></strong></p>
-<div class="fragment">
-<p><span class="math inline">\(k_3 = 8\)</span> has <span class="math inline">\(\text{BF} = -2\)</span>, and 5 went into the <strong>right</strong> subtree of 8’s left child — the LR case. Left-rotate at 4, then right-rotate at 8.</p>
-<p>Afterwards <span class="math inline">\(6 \to 0\)</span> and <span class="math inline">\(4 \to 0\)</span>, but <span class="math inline">\(8 \to +1\)</span>: it keeps <span class="math inline">\(D = 10\)</span> on its right and nothing on its left.</p>
-</div>
-</div></div>
-</section>
-<section id="right-left-double-rotation" class="slide level2 long-title">
-<h2>Right-Left Double Rotation</h2>
-<div class="columns">
-<div class="column" style="width:46%;">
-<p>The mirror image, for the RL case:</p>
-<ol type="1">
-<li><strong>Right</strong>-rotate <span class="math inline">\(k_1\)</span>’s right child, <span class="math inline">\(k_3\)</span>, turning the shape into RR.</li>
-<li><strong>Left</strong>-rotate <span class="math inline">\(k_1\)</span>.</li>
-</ol>
-<p>Doing the two in the other order does not work: the first rotation has to be the one that straightens the bend.</p>
-</div><div class="column" style="width:54%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><img data-src="images/right_left_double_rotation.png" class="quarto-figure quarto-figure-center" style="width:100.0%"></p>
-</figure>
-</div>
-</div></div>
-</section>
-<section id="your-turn-avl-insertion" class="slide level2 long-title">
-<h2>Your Turn: AVL Insertion</h2>
-<p><strong><em>Add these keys to an empty AVL tree, in this order. Name the unbalanced node and the case at every rotation, and draw the final tree.</em></strong></p>
-<p><span class="math display">\[30,\; 10,\; 50,\; 70,\; 60,\; 5,\; 15,\; 65\]</span></p>
-<div class="fragment">
-<div class="columns">
-<div class="column" style="width:52%;">
-<p>One rotation, when 60 arrives: node <strong>50</strong> reaches <span class="math inline">\(\text{BF} = +2\)</span> with 60 in the <strong>left</strong> subtree of its right child 70 — the <strong>RL</strong> case. Right-rotate at 70, then left-rotate at 50.</p>
-<p>The later keys 5, 15 and 65 all land without breaking the condition.</p>
-</div><div class="column" style="width:48%;">
-<div class="cell" data-fig-width="4.2" data-fig-height="2.4" data-layout-align="default">
+<div class="column" style="width:50%;">
+<p><em>Before: <span class="math inline">\(\text{BF}(75) = -2\)</span></em></p>
+<div class="cell" data-fig-width="3.4" data-fig-height="2" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class=""><p></p>
 <div>
-<svg width="403" height="230" viewbox="0.00 0.00 361.00 246.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<svg width="326" height="192" viewbox="0.00 0.00 245.00 246.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 242)">
 <title>G</title>
-<!-- 30 -->
+<!-- 75 -->
 <g id="node1" class="node">
-<title>30</title>
-<ellipse fill="none" stroke="black" cx="151.5" cy="-219.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="151.5" y="-213.5" font-family="Helvetica,sans-Serif" font-size="20.00">30</text>
+<title>75</title>
+<ellipse fill="none" stroke="black" cx="168.5" cy="-219.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="168.5" y="-214.1" font-family="Helvetica,sans-Serif" font-size="18.00">75</text>
 </g>
-<!-- 10 -->
+<!-- 46 -->
 <g id="node2" class="node">
-<title>10</title>
-<ellipse fill="none" stroke="black" cx="68.5" cy="-152.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="68.5" y="-146.5" font-family="Helvetica,sans-Serif" font-size="20.00">10</text>
+<title>46</title>
+<ellipse fill="none" stroke="black" cx="118.5" cy="-152.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="118.5" y="-147.1" font-family="Helvetica,sans-Serif" font-size="18.00">46</text>
 </g>
-<!-- 30&#45;&gt;10 -->
+<!-- 75&#45;&gt;46 -->
 <g id="edge1" class="edge">
-<title>30-&gt;10</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M137.42,-207.47C122.16,-195.52 97.94,-176.55 82.65,-164.58"></path>
+<title>75-&gt;46</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M157.65,-204.4C149.26,-193.49 137.71,-178.47 129.33,-167.58"></path>
 </g>
-<!-- m30 -->
-<!-- 30&#45;&gt;m30 -->
-<!-- 60 -->
+<!-- m75 -->
+<!-- 75&#45;&gt;m75 -->
+<!-- 90 -->
 <g id="node4" class="node">
-<title>60</title>
-<ellipse fill="none" stroke="black" cx="234.5" cy="-152.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="234.5" y="-146.5" font-family="Helvetica,sans-Serif" font-size="20.00">60</text>
+<title>90</title>
+<ellipse fill="none" stroke="black" cx="218.5" cy="-152.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="218.5" y="-147.1" font-family="Helvetica,sans-Serif" font-size="18.00">90</text>
 </g>
-<!-- 30&#45;&gt;60 -->
+<!-- 75&#45;&gt;90 -->
 <g id="edge3" class="edge">
-<title>30-&gt;60</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M165.58,-207.47C180.84,-195.52 205.06,-176.55 220.35,-164.58"></path>
+<title>75-&gt;90</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M179.35,-204.4C187.74,-193.49 199.29,-178.47 207.67,-167.58"></path>
 </g>
-<!-- 5 -->
+<!-- 22 -->
 <g id="node5" class="node">
-<title>5</title>
-<ellipse fill="none" stroke="black" cx="18.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="18.5" y="-79.5" font-family="Helvetica,sans-Serif" font-size="20.00">5</text>
+<title>22</title>
+<ellipse fill="none" stroke="black" cx="68.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="68.5" y="-80.1" font-family="Helvetica,sans-Serif" font-size="18.00">22</text>
 </g>
-<!-- 10&#45;&gt;5 -->
+<!-- 46&#45;&gt;22 -->
 <g id="edge4" class="edge">
-<title>10-&gt;5</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M57.65,-137.4C49.26,-126.49 37.71,-111.47 29.33,-100.58"></path>
+<title>46-&gt;22</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M107.65,-137.4C99.26,-126.49 87.71,-111.47 79.33,-100.58"></path>
 </g>
-<!-- m10 -->
-<!-- 10&#45;&gt;m10 -->
-<!-- 15 -->
+<!-- m46 -->
+<!-- 46&#45;&gt;m46 -->
+<!-- 60 -->
 <g id="node7" class="node">
-<title>15</title>
-<ellipse fill="none" stroke="black" cx="118.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="118.5" y="-79.5" font-family="Helvetica,sans-Serif" font-size="20.00">15</text>
+<title>60</title>
+<ellipse fill="none" stroke="black" cx="168.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="168.5" y="-80.1" font-family="Helvetica,sans-Serif" font-size="18.00">60</text>
 </g>
-<!-- 10&#45;&gt;15 -->
+<!-- 46&#45;&gt;60 -->
 <g id="edge6" class="edge">
-<title>10-&gt;15</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M79.35,-137.4C87.74,-126.49 99.29,-111.47 107.67,-100.58"></path>
+<title>46-&gt;60</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M129.35,-137.4C137.74,-126.49 149.29,-111.47 157.67,-100.58"></path>
 </g>
-<!-- 50 -->
+<!-- 14 -->
 <g id="node8" class="node">
-<title>50</title>
-<ellipse fill="none" stroke="black" cx="184.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="184.5" y="-79.5" font-family="Helvetica,sans-Serif" font-size="20.00">50</text>
+<title>14</title>
+<ellipse fill="none" stroke="#006791" stroke-width="2.2" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-13.1" font-family="Helvetica,sans-Serif" font-size="18.00">14</text>
 </g>
-<!-- 60&#45;&gt;50 -->
+<!-- 22&#45;&gt;14 -->
 <g id="edge7" class="edge">
-<title>60-&gt;50</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M223.65,-137.4C215.26,-126.49 203.71,-111.47 195.33,-100.58"></path>
+<title>22-&gt;14</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M57.65,-70.4C49.26,-59.49 37.71,-44.47 29.33,-33.58"></path>
 </g>
-<!-- m60 -->
-<!-- 60&#45;&gt;m60 -->
-<!-- 70 -->
+<!-- m22 -->
+<!-- 22&#45;&gt;m22 -->
+<!-- e22R -->
+<!-- 22&#45;&gt;e22R -->
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<p><em>After a right rotation at <span class="math inline">\(75\)</span></em></p>
+<div class="cell" data-fig-width="3.4" data-fig-height="2" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="326" height="192" viewbox="0.00 0.00 311.00 179.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 175)">
+<title>G</title>
+<!-- 46 -->
+<g id="node1" class="node">
+<title>46</title>
+<ellipse fill="none" stroke="black" cx="151.5" cy="-152.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="151.5" y="-147.1" font-family="Helvetica,sans-Serif" font-size="18.00">46</text>
+</g>
+<!-- 22 -->
+<g id="node2" class="node">
+<title>22</title>
+<ellipse fill="none" stroke="black" cx="68.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="68.5" y="-80.1" font-family="Helvetica,sans-Serif" font-size="18.00">22</text>
+</g>
+<!-- 46&#45;&gt;22 -->
+<g id="edge1" class="edge">
+<title>46-&gt;22</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M137.42,-140.47C122.16,-128.52 97.94,-109.55 82.65,-97.58"></path>
+</g>
+<!-- m46 -->
+<!-- 46&#45;&gt;m46 -->
+<!-- 75 -->
+<g id="node4" class="node">
+<title>75</title>
+<ellipse fill="none" stroke="black" cx="234.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="234.5" y="-80.1" font-family="Helvetica,sans-Serif" font-size="18.00">75</text>
+</g>
+<!-- 46&#45;&gt;75 -->
+<g id="edge3" class="edge">
+<title>46-&gt;75</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M165.58,-140.47C180.84,-128.52 205.06,-109.55 220.35,-97.58"></path>
+</g>
+<!-- 14 -->
+<g id="node5" class="node">
+<title>14</title>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-13.1" font-family="Helvetica,sans-Serif" font-size="18.00">14</text>
+</g>
+<!-- 22&#45;&gt;14 -->
+<g id="edge4" class="edge">
+<title>22-&gt;14</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M57.65,-70.4C49.26,-59.49 37.71,-44.47 29.33,-33.58"></path>
+</g>
+<!-- m22 -->
+<!-- 22&#45;&gt;m22 -->
+<!-- e22R -->
+<!-- 22&#45;&gt;e22R -->
+<!-- 60 -->
+<g id="node8" class="node">
+<title>60</title>
+<ellipse fill="none" stroke="black" cx="184.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="184.5" y="-13.1" font-family="Helvetica,sans-Serif" font-size="18.00">60</text>
+</g>
+<!-- 75&#45;&gt;60 -->
+<g id="edge7" class="edge">
+<title>75-&gt;60</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M223.65,-70.4C215.26,-59.49 203.71,-44.47 195.33,-33.58"></path>
+</g>
+<!-- m75 -->
+<!-- 75&#45;&gt;m75 -->
+<!-- 90 -->
 <g id="node10" class="node">
-<title>70</title>
-<ellipse fill="none" stroke="black" cx="284.5" cy="-85.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="284.5" y="-79.5" font-family="Helvetica,sans-Serif" font-size="20.00">70</text>
+<title>90</title>
+<ellipse fill="none" stroke="black" cx="284.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="284.5" y="-13.1" font-family="Helvetica,sans-Serif" font-size="18.00">90</text>
 </g>
-<!-- 60&#45;&gt;70 -->
+<!-- 75&#45;&gt;90 -->
 <g id="edge9" class="edge">
-<title>60-&gt;70</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M245.35,-137.4C253.74,-126.49 265.29,-111.47 273.67,-100.58"></path>
+<title>75-&gt;90</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M245.35,-70.4C253.74,-59.49 265.29,-44.47 273.67,-33.58"></path>
 </g>
-<!-- 65 -->
-<g id="node11" class="node">
-<title>65</title>
-<ellipse fill="none" stroke="black" cx="234.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
-<text text-anchor="middle" x="234.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="20.00">65</text>
-</g>
-<!-- 70&#45;&gt;65 -->
-<g id="edge10" class="edge">
-<title>70-&gt;65</title>
-<path fill="none" stroke="black" stroke-width="1.2" d="M273.65,-70.4C265.26,-59.49 253.71,-44.47 245.33,-33.58"></path>
-</g>
-<!-- m70 -->
-<!-- 70&#45;&gt;m70 -->
-<!-- e70R -->
-<!-- 70&#45;&gt;e70R -->
 </g>
 </svg>
 </div>
@@ -1433,15 +1323,251 @@ Zechun (Jacob) Cao
 </div>
 </div>
 </div></div>
+<div class="fragment">
+<p><span class="math inline">\(75\)</span> is the lowest node out of range and its left child <span class="math inline">\(46\)</span> leans left, so this is the LL case. <span class="math inline">\(46\)</span> rises, <span class="math inline">\(75\)</span> drops to its right, and the orphan <span class="math inline">\(60\)</span> becomes <span class="math inline">\(75\)</span>’s left child.</p>
 </div>
+</section>
+<section id="your-turn-a-right-rotation" class="slide level2 long-title">
+<h2>Your Turn: A Right Rotation</h2>
+<div class="columns">
+<div class="column" style="width:46%;">
+<p><strong><em>Three nodes here are out of range. Which is the lowest, which case is it, and what does the tree look like after the rotation?</em></strong></p>
+<div class="cell" data-fig-width="3.1" data-fig-height="2.3" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="298" height="221" viewbox="0.00 0.00 411.00 297.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 293)">
+<title>G</title>
+<!-- 50 -->
+<g id="node1" class="node">
+<title>50</title>
+<ellipse fill="none" stroke="black" cx="251.5" cy="-270.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="251.5" y="-265.1" font-family="Helvetica,sans-Serif" font-size="18.00">50</text>
+</g>
+<!-- 28 -->
+<g id="node2" class="node">
+<title>28</title>
+<ellipse fill="none" stroke="black" cx="168.5" cy="-207.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="168.5" y="-202.1" font-family="Helvetica,sans-Serif" font-size="18.00">28</text>
+</g>
+<!-- 50&#45;&gt;28 -->
+<g id="edge1" class="edge">
+<title>50-&gt;28</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M237.04,-258.87C221.9,-247.75 198.25,-230.37 183.07,-219.21"></path>
+</g>
+<!-- m50 -->
+<!-- 50&#45;&gt;m50 -->
+<!-- 70 -->
+<g id="node4" class="node">
+<title>70</title>
+<ellipse fill="none" stroke="black" cx="334.5" cy="-207.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="334.5" y="-202.1" font-family="Helvetica,sans-Serif" font-size="18.00">70</text>
+</g>
+<!-- 50&#45;&gt;70 -->
+<g id="edge3" class="edge">
+<title>50-&gt;70</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M265.96,-258.87C281.1,-247.75 304.75,-230.37 319.93,-219.21"></path>
+</g>
+<!-- 16 -->
+<g id="node5" class="node">
+<title>16</title>
+<ellipse fill="none" stroke="black" cx="118.5" cy="-144.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="118.5" y="-139.1" font-family="Helvetica,sans-Serif" font-size="18.00">16</text>
+</g>
+<!-- 28&#45;&gt;16 -->
+<g id="edge4" class="edge">
+<title>28-&gt;16</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M157.15,-192.66C148.97,-182.68 137.97,-169.26 129.8,-159.29"></path>
+</g>
+<!-- m28 -->
+<!-- 28&#45;&gt;m28 -->
+<!-- 40 -->
+<g id="node7" class="node">
+<title>40</title>
+<ellipse fill="none" stroke="black" cx="218.5" cy="-144.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="218.5" y="-139.1" font-family="Helvetica,sans-Serif" font-size="18.00">40</text>
+</g>
+<!-- 28&#45;&gt;40 -->
+<g id="edge6" class="edge">
+<title>28-&gt;40</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M179.85,-192.66C188.03,-182.68 199.03,-169.26 207.2,-159.29"></path>
+</g>
+<!-- e70L -->
+<!-- 70&#45;&gt;e70L -->
+<!-- m70 -->
+<!-- 70&#45;&gt;m70 -->
+<!-- 85 -->
+<g id="node16" class="node">
+<title>85</title>
+<ellipse fill="none" stroke="black" cx="384.5" cy="-144.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="384.5" y="-139.1" font-family="Helvetica,sans-Serif" font-size="18.00">85</text>
+</g>
+<!-- 70&#45;&gt;85 -->
+<g id="edge15" class="edge">
+<title>70-&gt;85</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M345.85,-192.66C354.03,-182.68 365.03,-169.26 373.2,-159.29"></path>
+</g>
+<!-- 9 -->
+<g id="node8" class="node">
+<title>9</title>
+<ellipse fill="none" stroke="black" cx="68.5" cy="-81.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="68.5" y="-76.1" font-family="Helvetica,sans-Serif" font-size="18.00">9</text>
+</g>
+<!-- 16&#45;&gt;9 -->
+<g id="edge7" class="edge">
+<title>16-&gt;9</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M107.15,-129.66C98.97,-119.68 87.97,-106.26 79.8,-96.29"></path>
+</g>
+<!-- m16 -->
+<!-- 16&#45;&gt;m16 -->
+<!-- e16R -->
+<!-- 16&#45;&gt;e16R -->
+<!-- 6 -->
+<g id="node11" class="node">
+<title>6</title>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-13.1" font-family="Helvetica,sans-Serif" font-size="18.00">6</text>
+</g>
+<!-- 9&#45;&gt;6 -->
+<g id="edge10" class="edge">
+<title>9-&gt;6</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M57.15,-66.66C48.97,-56.68 37.97,-43.26 29.8,-33.29"></path>
+</g>
+<!-- m9 -->
+<!-- 9&#45;&gt;m9 -->
+<!-- e9R -->
+<!-- 9&#45;&gt;e9R -->
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:54%;">
+<div class="fragment">
+<p><span class="math inline">\(16\)</span>, <span class="math inline">\(28\)</span> and <span class="math inline">\(50\)</span> are all at <span class="math inline">\(-2\)</span>, and <span class="math inline">\(16\)</span> is the lowest. Its left child <span class="math inline">\(9\)</span> leans left — the <strong>LL</strong> case, so right-rotate at <span class="math inline">\(16\)</span>.</p>
+<div class="cell" data-fig-width="3.2" data-fig-height="1.8" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<svg width="307" height="173" viewbox="0.00 0.00 361.00 234.00" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" style="; max-width: none; max-height: none; display: block; margin: auto auto auto auto">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 230)">
+<title>G</title>
+<!-- 50 -->
+<g id="node1" class="node">
+<title>50</title>
+<ellipse fill="none" stroke="black" cx="201.5" cy="-207.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="201.5" y="-202.1" font-family="Helvetica,sans-Serif" font-size="18.00">50</text>
+</g>
+<!-- 28 -->
+<g id="node2" class="node">
+<title>28</title>
+<ellipse fill="none" stroke="black" cx="118.5" cy="-144.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="118.5" y="-139.1" font-family="Helvetica,sans-Serif" font-size="18.00">28</text>
+</g>
+<!-- 50&#45;&gt;28 -->
+<g id="edge1" class="edge">
+<title>50-&gt;28</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M187.04,-195.87C171.9,-184.75 148.25,-167.37 133.07,-156.21"></path>
+</g>
+<!-- m50 -->
+<!-- 50&#45;&gt;m50 -->
+<!-- 70 -->
+<g id="node4" class="node">
+<title>70</title>
+<ellipse fill="none" stroke="black" cx="284.5" cy="-144.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="284.5" y="-139.1" font-family="Helvetica,sans-Serif" font-size="18.00">70</text>
+</g>
+<!-- 50&#45;&gt;70 -->
+<g id="edge3" class="edge">
+<title>50-&gt;70</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M215.96,-195.87C231.1,-184.75 254.75,-167.37 269.93,-156.21"></path>
+</g>
+<!-- 9 -->
+<g id="node5" class="node">
+<title>9</title>
+<ellipse fill="none" stroke="black" cx="68.5" cy="-81.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="68.5" y="-76.1" font-family="Helvetica,sans-Serif" font-size="18.00">9</text>
+</g>
+<!-- 28&#45;&gt;9 -->
+<g id="edge4" class="edge">
+<title>28-&gt;9</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M107.15,-129.66C98.97,-119.68 87.97,-106.26 79.8,-96.29"></path>
+</g>
+<!-- m28 -->
+<!-- 28&#45;&gt;m28 -->
+<!-- 40 -->
+<g id="node7" class="node">
+<title>40</title>
+<ellipse fill="none" stroke="black" cx="168.5" cy="-81.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="168.5" y="-76.1" font-family="Helvetica,sans-Serif" font-size="18.00">40</text>
+</g>
+<!-- 28&#45;&gt;40 -->
+<g id="edge6" class="edge">
+<title>28-&gt;40</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M129.85,-129.66C138.03,-119.68 149.03,-106.26 157.2,-96.29"></path>
+</g>
+<!-- e70L -->
+<!-- 70&#45;&gt;e70L -->
+<!-- m70 -->
+<!-- 70&#45;&gt;m70 -->
+<!-- 85 -->
+<g id="node13" class="node">
+<title>85</title>
+<ellipse fill="none" stroke="black" cx="334.5" cy="-81.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="334.5" y="-76.1" font-family="Helvetica,sans-Serif" font-size="18.00">85</text>
+</g>
+<!-- 70&#45;&gt;85 -->
+<g id="edge12" class="edge">
+<title>70-&gt;85</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M295.85,-129.66C304.03,-119.68 315.03,-106.26 323.2,-96.29"></path>
+</g>
+<!-- 6 -->
+<g id="node8" class="node">
+<title>6</title>
+<ellipse fill="none" stroke="black" cx="18.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="18.5" y="-13.1" font-family="Helvetica,sans-Serif" font-size="18.00">6</text>
+</g>
+<!-- 9&#45;&gt;6 -->
+<g id="edge7" class="edge">
+<title>9-&gt;6</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M57.15,-66.66C48.97,-56.68 37.97,-43.26 29.8,-33.29"></path>
+</g>
+<!-- m9 -->
+<!-- 9&#45;&gt;m9 -->
+<!-- 16 -->
+<g id="node10" class="node">
+<title>16</title>
+<ellipse fill="none" stroke="black" cx="118.5" cy="-18.5" rx="18.5" ry="18.5"></ellipse>
+<text text-anchor="middle" x="118.5" y="-13.1" font-family="Helvetica,sans-Serif" font-size="18.00">16</text>
+</g>
+<!-- 9&#45;&gt;16 -->
+<g id="edge9" class="edge">
+<title>9-&gt;16</title>
+<path fill="none" stroke="black" stroke-width="1.2" d="M79.85,-66.66C88.03,-56.68 99.03,-43.26 107.2,-33.29"></path>
+</g>
+</g>
+</svg>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><span class="math inline">\(9\)</span> had no right subtree, so nothing is reattached. Fixing <span class="math inline">\(16\)</span> leaves <span class="math inline">\(28\)</span> and <span class="math inline">\(50\)</span> at <span class="math inline">\(-1\)</span>.</p>
+</div>
+</div></div>
 </section>
 <section id="what-you-can-do-now" class="slide level2">
 <h2>What You Can Do Now</h2>
 <ul>
 <li>Compute the balance factor of every node in a tree and say whether it is an AVL tree.</li>
-<li>Name the case — LL, LR, RL or RR — from where a new key landed relative to the lowest unbalanced node.</li>
-<li>Carry out a single right or left rotation, orphan included.</li>
-<li>Carry out a left-right or right-left double rotation.</li>
+<li>Find the <strong>lowest</strong> node whose balance factor is out of range.</li>
+<li>Recognise the LL case: the new key landed in the left subtree of the unbalanced node’s left child.</li>
+<li>Carry out a right rotation there, orphan included, and give the balance factors afterwards.</li>
 <li>Say why the <span class="math inline">\(\pm 1\)</span> condition holds the height at <span class="math inline">\(O(\log n)\)</span>, and so what <code>add</code>, <code>remove</code> and a search cost in the worst case.</li>
 </ul>
 
