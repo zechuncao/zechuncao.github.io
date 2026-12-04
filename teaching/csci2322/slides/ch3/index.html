@@ -1069,6 +1069,7 @@ The overlap counted twice and subtracted once
       var timer = null, boardTimer = null, current = null, shown = false, badge = null, board = null;
       var qr = null, corner = null;
       var toastEl = null, toastTimer = null, armed = 0;
+      var seen = {};                               // questions whose answer has gone up in this window
 
       // What the worker would have replied, for a deck nobody is voting on.
       function offlineState(on) {
@@ -1240,6 +1241,7 @@ The overlap counted twice and subtracted once
       function setShown(on, sec) {
         if (!sec) return;
         shown = on;
+        if (on) seen[sec.dataset.poll] = true;
         post("/reveal", { r: ROOM, k: key, q: sec.dataset.poll, on: on })
           .then(function (st) { if (current === sec) paint(sec, st); })
           .catch(function () { tick(); });
@@ -1257,6 +1259,34 @@ The overlap counted twice and subtracted once
       // it, and stayed out of the leaderboard until someone remembered to press v.
       // v is now only the manual path, for a slide that marks no answer.
       var ANSWER = ".answer, .pick";
+
+      // A slide you arrive at from the one after it is, to reveal, a slide you
+      // have already been through, so it shows every fragment on it. On a
+      // question slide the correct option IS a fragment, so stepping back onto a
+      // question the room had not answered yet -- overshoot the slide by one
+      // press and come back, which is what running to a question looks like --
+      // put the answer on the projector with the voting still open. The listener
+      // above does not catch that one either: reveal fires fragmentshown BEFORE
+      // slidechanged, so `current` is still the slide being left and the test
+      // below drops it. Landing on a question therefore puts its fragments back
+      // to none, and the answer goes up only when a press puts it up.
+      //
+      // Reveal clamps the index it is given, so ALL is any number past the last
+      // fragment. It is what a question the room has already seen the answer to
+      // is restored to -- the state reveal wanted -- and `seen` is why a walk
+      // back onto one does not blink: the answer is already up, and waiting for
+      // the worker to say so would hide it for the length of a round trip.
+      var NO_FRAGMENTS = -1, ALL_FRAGMENTS = 9999;
+
+      function fragmentsTo(sec, index) {
+        var at = Reveal.getIndices(sec);
+        Reveal.slide(at.h, at.v, index);
+      }
+
+      function fragmentIndex() {
+        var f = Reveal.getIndices().f;
+        return typeof f === "number" ? f : NO_FRAGMENTS;
+      }
 
       function answerFragment(el) {
         if (!el || !el.closest) return false;
@@ -1393,6 +1423,9 @@ The overlap counted twice and subtracted once
       function enter(sec) {
         current = sec;
         shown = false;
+        // Before the QR, the badge or the worker: the answer must not be on the
+        // screen for even one frame of a question that is about to open.
+        if (!seen[sec.dataset.poll]) fragmentsTo(sec, NO_FRAGMENTS);
         ensureQR();                                // up before the worker answers, or if it never does
         ensureBadge().textContent = "opening…";
         fitPill(sec);                              // after the panel exists, so it can be measured
@@ -1412,6 +1445,13 @@ The overlap counted twice and subtracted once
             // so the bars go straight up rather than waiting for a v that would
             // toggle them off.
             shown = Boolean(st.revealed || st.done);
+            // The answer is up on the phones, so put it back on the slide -- but
+            // not over a press that landed while this was in flight, which has
+            // already started walking the slide forward.
+            if (shown && !seen[sec.dataset.poll] && fragmentIndex() < 0) {
+              fragmentsTo(sec, ALL_FRAGMENTS);
+            }
+            if (shown) seen[sec.dataset.poll] = true;
             paint(sec, st);
             timer = setInterval(tick, 2500);
           })
